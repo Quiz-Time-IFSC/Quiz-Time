@@ -25,7 +25,7 @@
         <h1 class="auth-title"> Entrar na sua conta</h1> <!--título principal da tela. O que o usuário está fazendo aqui-->
         <p class="auth-subtitle"> Acesse com seu email institucional e sua senha.</p> <!-- texto de apoio, complementa o título--> 
 
-        <form id="form-login" method="post" action="#"> <!--method="post" evita que a senha apareça na URL/histórico do navegador. O action="#" é temporário-->
+        <form id="form-login" method="post" action="#" novalidate> <!--method="post" evita que a senha apareça na URL/histórico do navegador. O action="#" é temporário-->
 
         <input type="hidden" name="csrf_token" value=""> <!--campo reservado pro token CSRF que o back-end vai gerar. Protege contra requisições falsificadas vindas de outro site.-->
 

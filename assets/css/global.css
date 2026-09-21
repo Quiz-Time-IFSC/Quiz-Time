@@ -126,3 +126,55 @@ small,
     background-color: var(--badge-dificil-bg); /*fundo vermelho suave - identifica questão/quiz difícil*/
     color: var(--badge-dificil-text); /*texto vermelho escuro, contrasta com o fundo*/
 }
+
+/*logo do cabeçalho (reaproveitada em outras telas)*/
+.app-logo-mark {
+    display: inline-block; /*fica na mesma linha do texto abaixo*/
+    width: 32px; /*largura do quadrado*/
+    height: 32px; /*altura = largura, forma quadrado*/
+    border-radius: 6px; /*cantos arredondados*/
+    background-color: var(--color-primary); /*azul institucional*/
+    color: #ffffff; /*letra Q em branco*/
+    font-weight: 700; /*negrito*/
+    text-align: center; /*centraliza o Q na horizontal*/
+    line-height:32px; /*centraliza o Q na vertical*/
+} 
+
+.app-logo-text {
+    font-weight: 700; /*negrito, mesmo peso do quadrado*/
+}
+
+/*tag - pílula genérica (ex: curso do aluno)*/
+.tag {
+    display: inline-block; /*fica na mesma linha de outros elementos*/
+    background-color: var(--color-primary-light); /*fundo azul bem claro*/
+    color: var(--color-primary-hover); /*texto azul escuro, com contraste*/
+    border-radius: 12px; /*formato de pílula*/
+    padding: 0.25rem 0.75rem; /*respiro interno*/
+    font-size: 0.8rem; /*menor que o texto normal*/
+    font-weight: 600; /*semi-negrito*/
+}
+
+/*card de quiz - usado no dashboard e, em outras telas*/
+.quiz-card {
+    display: inline-block; /*permite vários cards lado a lado, quebrando linha sozinho*/
+    vertical-align: top; /*alinha os cards pelo topo, mesmo com alturas diferentes*/
+    width: 260PX; /*largura fixa. cabe mais ou menos cards conforme a tela*/
+    margin: 0 1rem 1rem 0; /*espaço a direita e embaixo de cada card*/
+    padding: 1.25rem; /*respiro interno do conteúdo do card*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 1px solid var(--color-border); /*contorno fino*/
+    border-radius: 8px; /*cantos arredondados*/
+}
+
+.quiz-card-titulo {
+    margin: 0.5rem 0 0.35rem; /*espaço acima e abaixo do título do quiz*/
+}
+
+.quiz-card-descricao {
+    margin: 0 0 0.75rem; /*espaço abaixo da descrição*/
+} 
+
+.quiz-card-meta {
+    margin: 0 0 0.9rem; /*espaço abaixo da linha "X questões - Y alunos" */
+}

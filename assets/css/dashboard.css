@@ -1,0 +1,41 @@
+/*estilos específicos da tela dashboard.php*/
+.dashboard-header {
+    background-color: var(--color-surface); /*fundo branco, destaca do fundo cinza da página*/
+    border-bottom: 1px solid var(--color-border); /*linha fina separando do conteúdo abaixo*/
+    padding: 1rem 1.5rem; /*respiro interno em volta da logo e busca*/ 
+    margin-bottom: 1.5rem; /*espaço entre o cabeçalho e o conteúdo*/
+}
+
+#input-busca {
+    display: inline-block; /*fica na mesma linha da logo, do lado dela*/
+    width: 320px; /*largura fixa do campo de busca*/
+    max-width: 100%; /*nunca ultrapassa a largura da tela (telas pequenas)*/
+    margin-left: 1rem; /*separa o campo do texto "QuizTime IFSC"*/
+    padding: 0.5rem 0.75rem; /*respiro interno do texto digitado*/
+    border: 1px solid var(--color-border); /*contorno fino, mesmo padrão dos inputs do login*/
+    border-radius: 6px; /*cantos arredondados*/
+    font-family: inherit; /*usa a mesma fonte do site, não a padrão do navegador*/
+    font-size: 1rem; /*tamanho de fonte do texto digitado*/
+}
+
+.dashboard-content {
+    padding: 0 1.5rem 2rem; /*respiro nas laterais e embaixo do conteúdo principal*/
+}
+
+.filtros-bar {
+    margin: 1rem 0; /*espaço acima e abaixo da barra de filtros*/
+}
+
+.filtros-bar select {
+    display: inline-block; /*fica lado a lado com os outros filtros*/
+    margin: 0 0.75rem 0.75rem 0; /*espaço à direita e embaixo de cada select*/
+    padding: 0.5rem 0.75rem; /*respiro interno do texto*/
+    border: 1px solid var(--color-border); /*contorno fino*/
+    border-radius: 6px; /*cantos arredondados*/
+    font-family: inherit; /*usa a fonte do site, não a padrão do navegador*/
+    background-color: var(--color-surface); /*fundo branco*/
+}
+
+.filtros-bar .btn {
+    vertical-align: top; /*alinha o botão pelo topo com os selects ao lado*/
+}

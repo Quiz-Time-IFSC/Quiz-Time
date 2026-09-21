@@ -1,0 +1,128 @@
+:root {
+    --color-primary: #0284c7; /* azul institucional — usado em botões, links e destaques */
+    --color-primary-hover: #0369a1; /* azul mais escuro — aparece quando o mouse passa por cima de um botão */
+    --color-primary-light: #e0f2fe; /*azul bem claro, fundo suave para elementos em destaque*/
+
+    --color-bg-page: #f8fafc; /*fundo geral da página - atras de tudo*/
+    --color-surface: #ffffff; /*fundo dos cards, formulários e modais. "a camada de cima"*/
+
+    /*bordas e cores de texto*/
+    --color-border: #e2e8f0; /*cinza claro para contornos e divisórias sutis (cards, inputs)*/
+    --color-text-main: #0f172a; /*cor principal do texto - títulos e conteúdo importante */
+    --color-text-muted: #64748b; /*cinza médio - subtítulos, legendas, texto secundário*/
+
+    /*cores de feedback — sucesso e erro*/
+    --color-success: #16a34a; /*verde forte. Usado no texto/ícone de acerto*/
+    --color-success-bg: #dcfce7; /*verde bem suave. Fundo atras de um acerto*/
+    --color-error: #dc2626; /*vermelho forte. Usado no texto/ícone de erro*/
+    --color-error-bg: #fee2e2; /*vermelho bem suave. Fundo atrás de um erro*/
+
+    /*aviso (warning)*/
+    --color-warning: #d97706; /*laranja forte. Usado no texto/ícone de aviso*/
+    --color-warning-bg: #fef3c7; /*laranja bem suave. Fundo atrás de um aviso*/
+
+    /*badges de dificuldade*/
+    --badge-facil-bg: #dcfce7; /*fundo verde suave - dificuldade fácil*/
+    --badge-facil-text: #15803d; /*texto verde escuro - dificuldade fácil*/
+    --badge-medio-bg: #fef3c7; /*fundo amarelo suave - dificuldade média*/
+    --badge-medio-text: #b45309; /*texto amarelo/laranja escuro - dificuldade média*/
+    --badge-dificil-bg: #fee2e2; /*fundo vermelho suave - dificuldade difícil*/
+    --badge-dificil-text: #b91c1c; /*texto vermelho escuro - dificuldade difícil*/
+}
+
+* {
+    /*faz o padding e borda ficarem dentro da largura definida, em vez de somarem por fora dela*/
+   box-sizing: border-box;
+}
+
+body {
+    margin: 0; /*remove a margem padrão que o navegador aplica ao redor do body*/
+    background-color: var(--color-bg-page); /*cor de fundo de toda a página,usando o token já definido lá em cima*/
+    color: var(--color-text-main); /*cor padrão do texto em qualquer lugar da página*/
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; /*fonte principal do site, com alternativas caso a inter não carregue*/ 
+    line-height: 1.5; /*espaçamento entre linhas de texto*/
+}
+
+h1 {
+    font-size: 1.75rem; /*28px - título principal da página*/
+    font-weight: 700;/*deixa o texto mais grosso (bold forte)*/
+}
+
+h2 {
+    font-size: 1.35rem; /*21.6px - subtítulo de seção*/
+    font-weight: 600; /*bold um pouco mais leve que h1*/
+}
+
+h3 {
+    font-size: 1.1rem; /*17.6px - título de card ou bloco menor*/
+    font-weight: 600;
+}
+
+small,
+.text-muted {
+    font-size: 0.875rem; /*texto menor que o padrão, para informações secundárias*/
+    color: var(--color-text-muted); /*cinza médio, deixa claro que não é o conteúdo principal*/
+}
+
+.btn {
+    display: inline-block; /*permite aplicar padding corretamente, mantendo o botão alinhado com o texto ao redor*/
+    border: none; /*remove a borda cinza padrão que o navegador colocou em botões*/
+    border-radius: 6px; /*arredonda os cantos do botão*/
+    padding: 0.6rem 1.2rem; /*espaço interno: 0.6 em cima/baixo, 1.2rem nos lados*/
+    font-size: 1rem; /*tamanho de fonte do texto do botão (16px)*/
+    font-family: inherit; /*usa a mesma fonte do resto do site, em vez da fonte padrão*/
+    cursor: pointer; /*muda o cursor para "mãozinha" ao passar o mouse, avisando que é clicável*/
+}
+
+.btn-primary {
+    background-color: var(--color-primary); /*fundo azul institucional - cor de destaque do botão principal*/
+    color: #ffffff; /*texto branco, para contrastar com o fundo azul*/
+}
+
+.btn-outline {
+    background-color: transparent; /*sem cor de fundo. Deixa aparecer o fundo da página por tras do botão*/
+    border: 1px solid var(--color-border); /*contorno fino e cinza claro, para o botão ainda parecer clicável*/
+    color: var(--color-text-main); /*texto na cor escura padrão, já não tem fundo colorido para contrastar*/
+}
+
+.btn-danger {
+    background-color: var(--color-error); /*fundo vermelho - sinaliza uma ação destrutiva irreversível*/
+    color: #ffffff; /*texto branco, para contrastar com o fundo vermelho*/
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover); /*escurece o azul quando o mouse passa por cima do botão*/
+}
+
+.btn:focus {
+    outline: 2px solid var(--color-primary); /*contorno azul visível ao redor do botão quando selecionado via tab*/
+    outline-offset: 2px; /*afasta um pouco o contorno da borda do botão, pra não ficar colado*/
+}
+
+.btn:disabled {
+    opacity: 0.6; /*deixa o botão "apagado", avisando visualmente que ele esta desativado*/
+    cursor: not-allowed; /*muda o cursor para indicar que essa ação não está disponível*/
+}
+
+.badge {
+    display: inline-block; /*permite aplicar padding sem quebrar o alinhamento com o texto ao redor*/
+    border-radius: 12px; /*cantos bem arredondados*/
+    padding: 0.25rem 0.6rem; /*espaço interno pequeno*/
+    font-size: 0.75rem; /*12px - texto bem pequeno*/
+    text-transform: uppercase; /*deixa o texto em caixa alta*/
+}
+
+.badge-facil {
+    background-color: var(--badge-facil-bg); /*fundo verde suave - identifica visualmente uma questão/quiz fácil*/
+    color: var(--badge-facil-text); /*texto verde escuro, com contraste suficiente sobre o fundo claro*/
+}
+
+.badge-medio {
+    background-color: var(--badge-medio-bg); /*fundo amarelo suave - identifica visualmente uma questão/quiz média*/
+    color: var(--badge-medio-text); /*texto laranja/amarelo escuro, contrasta com o fundo*/
+}
+
+.badge-dificil {
+    background-color: var(--badge-dificil-bg); /*fundo vermelho suave - identifica questão/quiz difícil*/
+    color: var(--badge-dificil-text); /*texto vermelho escuro, contrasta com o fundo*/
+}

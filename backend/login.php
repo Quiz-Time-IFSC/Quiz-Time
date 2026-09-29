@@ -34,7 +34,7 @@ $stmt->execute([
 
 $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$usuario || $senha !== $usuario["senha"]) {//(!$usuario || !password_verify($senha, $usuario["senha"])) {
+if (!$usuario || !password_verify($senha, $usuario["senha"])) {//(!$usuario || $senha !== $usuario["senha"]) {
     echo json_encode([
         "sucesso" => false,
         "mensagem" => "E-mail ou senha inválidos."

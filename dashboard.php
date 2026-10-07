@@ -12,7 +12,7 @@
     <header class="dashboard-header">
         <span class="app-logo-mark">Q</span> <!--selo azul com a letra Q-->
         <span class="app-logo-text">QuizTime IFSC</span>
-        <input type="text" id="input-busca" placeholder="Buscar quizzes..."> <!--campo de busca, ainda sem função-->
+        <input type="text" id="input-busca" placeholder="Buscar quizzes..." aria-label="Buscar quizzes"> 
     </header>
 
     <main class="dashboard-content">
@@ -22,7 +22,7 @@
 
         <!--barra de filtros (disciplina, dificuldade, botão de limpar)-->
         <div class="filtros-bar">
-            <select id="select-disciplina"> <!--gancho pro JS filtrar por disciplina-->
+            <select id="select-disciplina" aria-label="Filtrar por Disciplina"> <!--gancho pro JS filtrar por disciplina-->
                 <option value="">Disciplina</option>
                 <option value="Lógica de Programação">Lógica de Programação</option>
                 <option value="Programação Orientada a Objetos">Programação Orientada a Objetos</option>
@@ -32,7 +32,7 @@
                 <option value="Projetos de Sistema">Projetos de Sistema</option>
             </select>
 
-            <select id="select-dificuldade"> <!--gancho pro JS filtrar por dificuldade-->
+            <select id="select-dificuldade" aria-label="Filtrar por Dificuldade"> <!--gancho pro JS filtrar por dificuldade-->
                 <option value="">Dificuldade</option>
                 <option value="facil">Fácil</option>
                 <option value="medio">Médio</option>
@@ -42,7 +42,7 @@
             <button type="button" id="btn-limpar-filtros" class="btn btn-outline">Limpar filtros</button>
         </div>
 
-        <p id="contador-resultados" class="text-muted"></p> <!--JS escreve aqui quantos quizzes bateram no filtro-->
+        <p id="contador-resultados" class="text-muted" aria-live="polite"></p> <!--JS escreve aqui quantos quizzes bateram no filtro-->
 
         <div id="container-quizzes"></div> <!--o JS desenha os cards de quiz aqui dentro-->
     </main>

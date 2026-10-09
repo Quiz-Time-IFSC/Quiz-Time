@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do quiz - QuizTime IFSC</title>
+
+    <link rel="stylesheet" href="assets/css/global.css"> <!--tokens e componentes compartilhados-->
+    <link rel="stylesheet" href="assets/css/quiz.css"> <!--estilos específicos dessa tela-->
+</head>
+<body>
+    <header class="quiz-header">
+        <span class="app-logo-mark">Q</span>
+        <span class="app-logo-text">QuizTime IFSC</span>
+    </header>
+    
+    <main class="quiz-detalhes">
+        <a href="dashboard.php" class="link-voltar">&larr; Voltar para quizzes disponíveis</a>
+
+        <p><span class="tag"> Informática para Internet (CTII)</span></p> <!--curso do aluno-->
+
+        <div class="quiz-detalhes-tags">
+            <span class="tag"> Lógica de Programação</span>
+            <span class="badge badge-medio">Médio</span>
+        </div>
+
+        <h1>Estruturas condicionais e laços</h1> <!--por enquanto fixo. depois o PHP preenche conforme o ?id= da URL -->
+        <p class="quiz-detalhes-descricao">Este quiz avalia sua compreensão sobre estruturas condicionais (if/else, switch) e estruturas de repetição (for, while, do-while).</p>
+
+        <div class="quiz-meta">
+            <div class="quiz-meta-item">
+                <span class="text-muted">Questões</span>
+                <strong> 10 perguntas</strong>
+            </div>
+            <div class="quiz-meta-item">
+                <span class="text-muted">Tempo</span>
+                <strong>Sem limite</strong>
+            </div>
+            <div class="quiz-meta-item">
+                <span class="text-muted">Participação</span>
+                <strong>27 alunos já responderam</strong>
+            </div>
+        </div>
+
+        <section class="quiz-acao">
+            <form id="form-iniciar-quiz" method="post" action="responder.php">
+                <input type="hidden" name="csrf_token" value=""> <!--token CSRF: o backend preenche-->
+                <input type="hidden" name="id_quiz" value="12"> <!--fixo por enquanto. o PHP preenche conforme o ?id= da URL-->
+                <button type="submit" id="btn-iniciar-quiz" class="btn btn-primary">Iniciar quiz</button>
+            </form>
+            <p class="alert-security">Atenção: você terá apenas uma tentativa. Sua pontuação entrará no ranking deste quiz.</p>
+        </section>
+
+        <section class="quiz-regras">
+            <h2>Antes de começar</h2>
+            <ul>
+                <li>Você pode navegar livremente entre as questões antes de enviar.</li>
+                <li>Se sair do quiz antes de enviar, seu progresso será perdido.</li>
+                <li>Após o envio, suas respostas não poderão ser alteradas.</li>
+                <li>Seu resultado será comparado aos demais alunos no ranking deste quiz.</li>
+            </ul>
+        </section>
+    </main> 
+
+<script src="assets/js/quiz-init.js" defer></script> <!--evita envio duplo ao iniciar-->
+
+</body>
+</html>

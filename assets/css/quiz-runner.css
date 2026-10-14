@@ -1,0 +1,107 @@
+/*estilos da tela responder.php*/
+
+/*------------------------ cabeçalho: logo a esquerda e "Sair do quiz" a direita ------------------------------*/
+
+.runner-header {
+    display: flex; /*coloca o logo e o botão lado a lado*/
+    align-items: center; /*centraliza os dois na vertical*/
+    justify-content: space-between; /*logo na esquerda, botão na direita*/
+    padding: 0.75rem 1.5rem;/*espaço interno: cima/baixo 0.75rem, laterais 1.5rem*/
+    background-color: var(--color-surface); /*fundo branco (token do global.css)*/ 
+    border-bottom: 1px solid var(--color-border);/*linha fina separando o cabeçalho do conteúdo*/
+}
+
+.runner-logo {
+    display: flex; /*marca "Q" e nome na mesma linha*/
+    align-items: center;/*alinha a marca com o texto*/
+    gap: 0.5rem;/*espaço entre a marca e o nome*/
+}
+
+/*---------------------------- Área central da tela --------------------------------------*/
+.runner {
+    max-width: 720px;/*limita a largura para leitura confortável*/
+    margin: 0 auto;/*centraliza o bloco na tela*/
+    padding: 1.5rem 1rem;/*espaço interno: cima/baixo 1.5rem, laterais 1rem*/
+}
+
+
+.runner-topo h1 {
+    font-size: 1.25rem;/*título menor que o padrão, para não competir com o enunciado*/
+    margin: 0.25rem 0 0.75rem;/*espaço: 0.25rem em cima, 0.75rem embaixo*/
+}
+
+/*----------------------- barra de progresso: trilho cinza + parte preenchida azul ----------------------------*/
+.barra-trilho {
+    height: 8px; /*altura da barra*/
+    background-color: var(--color-border);/*cor do trilho vazio*/
+    border-radius: 4px;/*cantos arredondados*/
+    overflow: hidden;/*corta o preenchimento nos cantos do trilho*/
+}
+
+.barra-preenchida {
+    height: 100%;/*ocupa toda a altura do trilho*/
+    background-color: var(--color-primary);/*azul IFSC: a largura vem do style="width" e o JS altera*/
+}
+
+/*----------------------------- bolinhas de navegação entre as questões -----------------------------*/
+.questao-nav {
+    display: flex;/*bolinhas lado a lado*/
+    flex-wrap: wrap;/*quebra de linha em telas estreitas (360px)*/
+    gap: 0.4rem;/*espaço entre as bolinhas*/
+    margin: 1rem 0 1.5rem;/*espaço: 1rem em cima, 1.5rem embaixo*/
+}
+
+.questao-chip {
+    min-width: 2rem;/*área de clique mínima, boa para celular*/
+    padding: 0.3rem 0.5rem;/*espaço interno do botão*/
+    border: 1px solid var(--color-border);/*borda fina cinza*/
+    border-radius: 6px;/*cantos arredondados*/
+    background-color: var(--color-surface);/*fundo branco*/
+    color: var(--color-text-main);/*texto escuro (contraste)*/
+    font-size: 0.875rem;/*texto pequeno, cabe 10 bolinhas em linha*/
+    cursor: pointer;/*mãozinha, indica que é clicável*/
+}
+
+.questao-chip:hover {
+    background-color: var(--color-primary-light); /*azul claro ao passar o mouse*/
+}
+
+/*-------------------------------------------- enunciado e alternativas -----------------------------------------------*/
+#container-questao h2 {
+    font-size: 1.125rem; /*enunciado um pouco maior que o texto comum*/
+    margin: 0.5rem 0 1.25rem; /*espaço: 0.5rem em cima, 1.25rem embaixo (separa das alternativas)*/
+}
+
+.alternativa-item {
+    display: flex;/*rádio e texto na mesma linha*/
+    align-items: center; /*centraliza o rádio e o texto na vertical*/
+    gap: 0.75rem; /*espaço entre o rádio e o texto */
+    margin-bottom: 0.6rem; /*espaço entre uma alternativa e a próxima*/
+    padding: 0.75rem 1rem; /*espaço interno: área de clique confortável*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 2px solid var(--color-border); /*borda de 2px, igual a da selecionada, para o bloco não pular ao selecionar*/
+    border-radius: 8px; /*cantos arredondados*/
+    cursor: pointer; /*mãozinha: o bloco inteiro é clicável */
+}
+
+.alternativa-item:hover {
+    background-color: var(--color-bg-page); /*fundo levemente acinzentado ao passar o mouse*/
+}
+
+.alternativa-item.selected {
+    border-color: var(--color-primary); /*borda azul na alternativa escolhida*/
+    background-color: var(--color-primary-light); /*fundo azul claro, a classe selected vai ser colocada pelo JS*/
+}
+
+/*------------------------------------------- botões de ação: anterior / próxima / enviar -----------------------------------------------*/
+.runner-acoes {
+    display: flex; /*três botões lado a lado*/
+    flex-wrap: wrap; /*quebra de linha em telas estreitas (360px)*/
+    gap: 0.5rem;/*espaços entre os botões*/
+    margin-top: 1.5rem; /*espaço entre as alternativas e os botões*/
+}
+
+#btn-proxima {
+    margin-left: auto; /*empurra próxima e enviar para a direita. Anterior fica na esquerda*/
+}
+

@@ -74,5 +74,6 @@
             </div>
         </form>
     </main>
+    <script src="assets/js/quiz-engine.js" defer></script> <!--desenha as questões na tela--> 
 </body>
 </html>

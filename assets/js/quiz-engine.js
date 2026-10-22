@@ -36,6 +36,8 @@ let questoes = [
 ];
 
 let indiceAtual = 0; //posição da questão que está na tela (0 = a primeira)
+let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" da tela
+let btnProxima = document.getElementById('btn-proxima'); //botão "próxima" da tela
 
 function desenharQuestao() { //monta o html da questão que está em indiceAtual
     let questao = questoes[indiceAtual]; //pega a questão da vez dentro do array
@@ -57,6 +59,37 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
 
     let porcentagem = ((indiceAtual + 1) / total) * 100; //quanto da barra deve ficar azul
     document.getElementById('barra-progresso').setAttribute('style', 'width: ' + porcentagem + '%;'); //aplica a largura
+
+    //na primeira questão não existe "anterior": o botão fica desabilitado
+    if(indiceAtual == 0) {
+        btnAnterior.disabled = true;
+    } else {
+        btnAnterior.disabled = false;
+    }
+
+    //na última questão não existe "próxima": o botão fica desabilitado
+    if(indiceAtual == total - 1) { //o último índice é sempre o total menos 1 (3 questões = índices 0, 1 e 2)
+        btnProxima.disabled = true;
+    } else {
+        btnProxima.disabled = false;
+    }
 }
+
+function irParaAnterior() { //volta uma questão
+    if (indiceAtual > 0) { //proteção: nunca deixa o índice ficar negativo
+        indiceAtual = indiceAtual - 1; //recua uma posição no array
+        desenharQuestao(); //redesenha a tela com a nova questão
+    }
+}
+
+function irParaProxima() { //avança uma questão
+    if(indiceAtual < questoes.length - 1) { //proteção: não passa da última questão
+        indiceAtual = indiceAtual + 1; //avança uma posição no array
+        desenharQuestao(); //redesenha a tela com a nova questão
+    } 
+}
+
+btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anterior, roda irParaAnterior
+btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega

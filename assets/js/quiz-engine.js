@@ -47,15 +47,28 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
     let html = '<p id="indicador-questao" class="text-muted">Questão ' + (indiceAtual + 1) + ' de ' + total + '</p>';
     html += '<h2>' + questao.enunciado + '</h2>'; //no backend real, virá tratado com htmlspecialchars()
 
-    for (let i = 0; i < questao.alternativas.length; i++) { //uma volta para cada alternativa
+        for (let i = 0; i < questao.alternativas.length; i++) { //uma volta para cada alternativa
         let alternativa = questao.alternativas[i]; //a alternativa da volta atual
-        html += '<label class="alternativa-item btn-alternativa">' //label ligado ao rádio (acessibilidade)
-        html += '<input type="radio" name="resposta" value="' + alternativa.id + '">'; //o value é o id, nunca o gabarito
+
+        //por padrão a alternativa aparece sem marcação
+        let classeLabel = 'alternativa-item btn-alternativa';
+        let atributoChecked = '';
+        if (respostas[indiceAtual] == alternativa.id) { //se o aluno já escolheu esta alternativa antes...
+            classeLabel = classeLabel + ' selected'; //...ela volta com a borda azul
+            atributoChecked = ' checked'; //...e com o rádio marcado
+        }
+        html += '<label id="label-' + alternativa.id + '" class="' + classeLabel + '">'; //o id permite achar este label depois
+        html += '<input type="radio" id="alt-' + alternativa.id + '" name="resposta" value="' + alternativa.id + '"' + atributoChecked + '>'; //o value é o id, nunca o gabarito
         html += '<span>' + alternativa.texto + '</span>';
         html += '</label>';
     }
 
     document.getElementById('container-questao').innerHTML = html; //troca o conteúdo da tela de uma vez
+    
+    //o innerHTML criou rádios novos, então cada um precisa avisar o JS quando for clicado
+    for (let i = 0; i < questao.alternativas.length; i++) {
+        document.getElementById('alt-' + questao.alternativas[i].id).addEventListener('click', guardarResposta); //ao clicar, roda guardarResposta
+    }
 
     let porcentagem = ((indiceAtual + 1) / total) * 100; //quanto da barra deve ficar azul
     document.getElementById('barra-progresso').setAttribute('style', 'width: ' + porcentagem + '%;'); //aplica a largura
@@ -75,6 +88,21 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
     }
 }
 
+function guardarResposta() { //descobre qual rádio está marcado, guarda no array e pinta o bloco
+    let questao = questoes[indiceAtual]; //a questão que está na tela
+    for (let i = 0; i < questao.alternativas.length; i++) { //olha cada alternativa
+        let alternativa = questao.alternativas[i];
+        let radio = document.getElementById('alt-' + alternativa.id); //o rádio dela
+        let label = document.getElementById('label-' + alternativa.id); //o bloco dela
+        if (radio.checked == true) { //este é o escolhido
+            respostas[indiceAtual] = alternativa.id; //guarda o id na posição desta questão
+            label.className = 'alternativa-item btn-alternativa selected'; //borda azul
+        } else {
+            label.className = 'alternativa-item btn-alternativa'; //sem destaque
+        }
+    }
+}
+
 function irParaAnterior() { //volta uma questão
     if (indiceAtual > 0) { //proteção: nunca deixa o índice ficar negativo
         indiceAtual = indiceAtual - 1; //recua uma posição no array
@@ -91,5 +119,6 @@ function irParaProxima() { //avança uma questão
 
 btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anterior, roda irParaAnterior
 btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
+let respostas = []; //guarda a escolha do aluno: a posição é a da questão, o valor é o id da alternativa (ex.: [403, 408])
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega

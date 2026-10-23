@@ -70,8 +70,7 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
         document.getElementById('alt-' + questao.alternativas[i].id).addEventListener('click', guardarResposta); //ao clicar, roda guardarResposta
     }
 
-    let porcentagem = ((indiceAtual + 1) / total) * 100; //quanto da barra deve ficar azul
-    document.getElementById('barra-progresso').setAttribute('style', 'width: ' + porcentagem + '%;'); //aplica a largura
+    atualizarProgresso(); //barra e texto refletem quantas questões já foram respondidas
 
     //na primeira questão não existe "anterior": o botão fica desabilitado
     if(indiceAtual == 0) {
@@ -88,6 +87,18 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
     }
 
     desenharChips(); //atualiza os quadradinhos a cada questão nova
+}
+
+function atualizarProgresso() { //conta as questões respondidas e atualiza a barra e o texto
+    let respondidas = 0; //começa em zero
+    for (let i = 0; i < questoes.length; i++) { //olha cada questão
+        if(respostas[i] > 0) { //tem id de alternativa guardado: está respondida
+            respondidas = respondidas + 1; //soma um
+        }
+    }
+    let porcentagem = (respondidas / questoes.length) * 100; //quanto da barra deve ficar azul 
+    document.getElementById('barra-progresso').setAttribute('style', 'width: ' + porcentagem + '%;'); //aplica a largura
+    document.getElementById('contador-respondidas').innerHTML = respondidas + ' de ' + questoes.length + ' questões respondidas'; //texto do protótipo
 }
 
 function desenharChips() { //desenha um quadradinho por questão, com a cor do estado dela
@@ -117,7 +128,8 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
             label.className = 'alternativa-item btn-alternativa'; //sem destaque
         }
     }
-    desenharChips()
+    atualizarProgresso();
+    desenharChips();
 }
 
 function irParaAnterior() { //volta uma questão

@@ -22,8 +22,9 @@
             <p class="text-muted">Informática para Internet (CTII) </p>
             <h1>Estruturas condicionais e laços</h1>
 
+            <p id="contador-respondidas" class="text-muted"></p> <!-- o JS escreve aqui: "0 de 3 questões respondidas"-->
             <div class="barra-trilho">
-                <div id="barra-progresso" class="barra-preenchida" style="width: 50%;"></div> <!--o JS vai atualizar essa largura--> 
+                <div id="barra-progresso" class="barra-preenchida" style="width: 0%;"></div> <!--o JS vai atualizar essa largura--> 
             </div>
 
             <nav id="questao-nav" class="questao-nav" aria-label="Navegação entre as questões"></nav> <!--o JS desenha os quadradinhos aqui-->

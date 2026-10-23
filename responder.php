@@ -22,6 +22,8 @@
             <p class="text-muted">Informática para Internet (CTII) </p>
             <h1>Estruturas condicionais e laços</h1>
 
+            <p id="area-timer" class="text-muted">Tempo restante: <strong id="timer-display"></strong></p> <!--o timer.js escreve o relógio aqui-->
+
             <p id="contador-respondidas" class="text-muted"></p> <!-- o JS escreve aqui: "0 de 3 questões respondidas"-->
             <div class="barra-trilho">
                 <div id="barra-progresso" class="barra-preenchida" style="width: 0%;"></div> <!--o JS vai atualizar essa largura--> 
@@ -64,6 +66,7 @@
             </div>
         </form>
     </main>
+    <script src="assets/js/timer.js" defer></script> <!--relógio regressivo-->
     <script src="assets/js/quiz-engine.js" defer></script> <!--desenha as questões na tela--> 
 </body>
 </html>

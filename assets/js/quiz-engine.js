@@ -34,7 +34,7 @@ let questoes = [
         ]
     }
 ];
-
+let tempoLimiteSegundos = 30; //Em 30 só para testar; o real seria 600
 let indiceAtual = 0; //posição da questão que está na tela (0 = a primeira)
 let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" da tela
 let btnProxima = document.getElementById('btn-proxima'); //botão "próxima" da tela
@@ -173,7 +173,8 @@ function irParaProxima() { //avança uma questão
 
 btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anterior, roda irParaAnterior
 btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
-btnEnviar.addEventListener('click', enviarRespostas); //quando clicar em enviar, roda
+btnEnviar.addEventListener('click', enviarRespostas); //quando clicar em enviar, roda enviarRespostas
 let respostas = []; //guarda a escolha do aluno: a posição é a da questão, o valor é o id da alternativa (ex.: [403, 408])
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega
+iniciarTimer(); //liga o relógio (função do timer.js)

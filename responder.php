@@ -26,18 +26,7 @@
                 <div id="barra-progresso" class="barra-preenchida" style="width: 50%;"></div> <!--o JS vai atualizar essa largura--> 
             </div>
 
-            <nav class="questao-nav" aria-label="Navegação entre as questões">
-                <button type="button" class="questao-chip">1</button>
-                <button type="button" class="questao-chip">2</button>
-                <button type="button" class="questao-chip">3</button>
-                <button type="button" class="questao-chip">4</button>
-                <button type="button" class="questao-chip">5</button>
-                <button type="button" class="questao-chip">6</button>
-                <button type="button" class="questao-chip">7</button>
-                <button type="button" class="questao-chip">8</button>
-                <button type="button" class="questao-chip">9</button>
-                <button type="button" class="questao-chip">10</button>
-            </nav>
+            <nav id="questao-nav" class="questao-nav" aria-label="Navegação entre as questões"></nav> <!--o JS desenha os quadradinhos aqui-->
         </section>
 
         <form id="form-quiz" method="post" action="resultado.php"> <!--destino ainda a definir com o backend-->

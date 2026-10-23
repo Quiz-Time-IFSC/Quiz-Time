@@ -86,6 +86,22 @@ function desenharQuestao() { //monta o html da questão que está em indiceAtual
     } else {
         btnProxima.disabled = false;
     }
+
+    desenharChips(); //atualiza os quadradinhos a cada questão nova
+}
+
+function desenharChips() { //desenha um quadradinho por questão, com a cor do estado dela
+    let html = '';
+    for (let i = 0; i < questoes.length; i++) { //uma volta para cada questão
+        let classeChip = 'questao-chip'; //estado normal
+        if(i == indiceAtual) { //é a questão que está na tela
+            classeChip = classeChip + ' atual'; //azul
+        } else if(respostas[i] > 0) {
+            classeChip = classeChip + ' respondida'; //verde 
+        }
+        html += '<button type="button" class="' + classeChip + '">' + (i + 1) + '</button>'; //o +1 é porque o aluno lê a partir de 1
+    }
+    document.getElementById('questao-nav').innerHTML = html; //troca os quadradinhos de uma vez
 }
 
 function guardarResposta() { //descobre qual rádio está marcado, guarda no array e pinta o bloco
@@ -101,6 +117,7 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
             label.className = 'alternativa-item btn-alternativa'; //sem destaque
         }
     }
+    desenharChips()
 }
 
 function irParaAnterior() { //volta uma questão

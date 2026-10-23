@@ -66,6 +66,18 @@
     background-color: var(--color-primary-light); /*azul claro ao passar o mouse*/
 }
 
+.questao-chip.atual {
+    background-color: var(--color-primary-hover); /*azul escuro: contraste de texto branco acima de 4.5:1 (WCAG AA)*/
+    border: 1px solid var(--color-primary-hover); /*borda da mesma cor, para o quadrado não pular*/
+    color: #ffffff; /*número branco*/
+}
+
+.questao-chip.respondida {/*quadradinho de uma questão que já teve resposta*/
+    background-color: var(--color-success-bg); /*fundo verde suave*/
+    border: 1px solid var(--color-success); /*borda verde*/
+    color: var(--badge-facil-text); /*verde escuro: contraste com o fundo claro*/
+}
+
 /*-------------------------------------------- enunciado e alternativas -----------------------------------------------*/
 #container-questao h2 {
     font-size: 1.125rem; /*enunciado um pouco maior que o texto comum*/

@@ -31,9 +31,9 @@
         </section>
 
         <form id="form-quiz" method="post" action="resultado.php"> <!--destino ainda a definir com o backend-->
-            <input type="hidden" name="csrf_token" value=""> <!--token CSRF: o backend preenche-->
-            <input type="hidden" name="id_quiz" value="12"> <!--fixo por enquanto-->
-            <input type="hidden" name="tentativa_id" value=""> <!--id da tentativa: o backend preenche-->
+            <input type="hidden" id="campo-csrf" name="csrf_token" value="a8f9c1d2e3b4"> <!--valor de teste: o backend preenche-->
+            <input type="hidden" id="campo-quiz" name="id_quiz" value="12"> <!--fixo por enquanto-->
+            <input type="hidden" id="campo-tentativa" name="tentativa_id" value="854"> <!--valor de teste: o backend preenche-->
 
             <section id="container-questao">
                 <p id="indicador-questao" class="text-muted">Questão 5 de 10</p>
@@ -60,7 +60,7 @@
             <div class="runner-acoes">
                 <button type="button" id="btn-anterior" class="btn btn-outline">&larr; Anterior</button>
                 <button type="button" id="btn-proxima" class="btn btn-outline">Próxima &rarr;</button>
-                <button type="submit" id="btn-enviar" class="btn btn-primary">Enviar respostas</button>
+                <button type="button" id="btn-enviar" class="btn btn-primary">Enviar respostas</button>
             </div>
         </form>
     </main>

@@ -38,6 +38,7 @@ let questoes = [
 let indiceAtual = 0; //posição da questão que está na tela (0 = a primeira)
 let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" da tela
 let btnProxima = document.getElementById('btn-proxima'); //botão "próxima" da tela
+let btnEnviar = document.getElementById('btn-enviar'); //botão "enviar respostas" da tela
 
 function desenharQuestao() { //monta o html da questão que está em indiceAtual
     let questao = questoes[indiceAtual]; //pega a questão da vez dentro do array
@@ -131,6 +132,30 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
     atualizarProgresso();
     desenharChips();
 }
+function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-quiz.php)
+    btnEnviar.disabled = true; //envio único: desabilita na hora, para o duplo clique não enviar duas vezes
+    btnEnviar.innerHTML = 'Enviando...'; //avisa o aluno
+
+    let listaRespostas = []; //vai receber um item por questão respondida
+    for (let i = 0; i < questoes.length; i++) { //olha cada questão
+        if (respostas[i] > 0) { //só entra no pacote o que o aluno respondeu
+            listaRespostas[listaRespostas.length] = { //coloca o item na próxima posição livre da lista
+                questao_id: questoes[i].id, //id da questão
+                alternativa_id: respostas[i] //id da alternativa escolhida
+            };
+        }
+    }
+
+    let pacote = { //mesmos nomes de campo do contrato
+        tentativa_id: parseInt(document.getElementById('campo-tentativa').value), //parseInt: o campo guarda texto, o contrato quer número
+        quiz_id: parseInt(document.getElementById('campo-quiz').value),
+        csrf_token: document.getElementById('campo-csrf').value, //o token continua texto
+        respostas: listaRespostas
+    };
+
+    let textoJson = JSON.stringify(pacote); //transforma o objeto em texto JSON
+    alert(textoJson); //simulação: mostra o que seria enviado ao backend
+}
 
 function irParaAnterior() { //volta uma questão
     if (indiceAtual > 0) { //proteção: nunca deixa o índice ficar negativo
@@ -148,6 +173,7 @@ function irParaProxima() { //avança uma questão
 
 btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anterior, roda irParaAnterior
 btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
+btnEnviar.addEventListener('click', enviarRespostas); //quando clicar em enviar, roda
 let respostas = []; //guarda a escolha do aluno: a posição é a da questão, o valor é o id da alternativa (ex.: [403, 408])
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega

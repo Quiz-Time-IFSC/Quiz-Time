@@ -35,6 +35,7 @@ let questoes = [
     }
 ];
 let tempoLimiteSegundos = 30; //Em 30 só para testar; o real seria 600
+let quizEmAndamento = true; //true enquanto o aluno ainda não enviou: é isso que liga o aviso de saída
 let indiceAtual = 0; //posição da questão que está na tela (0 = a primeira)
 let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" da tela
 let btnProxima = document.getElementById('btn-proxima'); //botão "próxima" da tela
@@ -134,6 +135,7 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
 }
 function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-quiz.php)
     pararTimer(); //se o aluno enviou antes do fim, desliga o relógio: assim o envio não acontece duas vezes
+    quizEmAndamento = false; //já esta enviando: sair da página deixa de ser perigoso 
     btnEnviar.disabled = true; //envio único: desabilita na hora, para o duplo clique não enviar duas vezes
     btnEnviar.innerHTML = 'Enviando...'; //avisa o aluno
 
@@ -176,6 +178,15 @@ btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anteri
 btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
 btnEnviar.addEventListener('click', enviarRespostas); //quando clicar em enviar, roda enviarRespostas
 let respostas = []; //guarda a escolha do aluno: a posição é a da questão, o valor é o id da alternativa (ex.: [403, 408])
+
+function avisarSaida() { //o navegador chama esta função quando o aluno tenta sair da página
+    if(quizEmAndamento == true) { //só avisa se o quiz ainda não foi enviado
+        return 'Seu progresso não salvo será perdido.'; //qualquer texto aqui liga a caixa de confirmação do navegador(ele mostra a mensagem dele, não esta)
+    }
+    //sem return, o navegador deixa a página sair normalmente
+}
+
+window.onbeforeunload = avisarSaida; //liga o aviso: window é a janela do navegador
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega
 iniciarTimer(); //liga o relógio (função do timer.js)

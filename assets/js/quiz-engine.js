@@ -133,6 +133,7 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
     desenharChips();
 }
 function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-quiz.php)
+    pararTimer(); //se o aluno enviou antes do fim, desliga o relógio: assim o envio não acontece duas vezes
     btnEnviar.disabled = true; //envio único: desabilita na hora, para o duplo clique não enviar duas vezes
     btnEnviar.innerHTML = 'Enviando...'; //avisa o aluno
 

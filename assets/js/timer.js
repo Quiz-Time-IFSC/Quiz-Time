@@ -25,12 +25,21 @@ function mostrarTempo() {//escreve o tempo restante na tela, no formato 00:00
     }
 }
 
-function passarUmSegundo() {//roda uma vez por segundo
+function passarUmSegundo() { //roda uma vez por segundo
     tempoRestante = tempoRestante - 1; //um segundo a menos
     mostrarTempo(); //atualiza a tela
-    if(tempoRestante <= 0) {//acabou o tempo
-        pararTimer(); //desliga o relógio, para ele não continuar abaixo de zero
+    if(tempoRestante <= 0) {
+        pararTimer(); //desliga o relógio, para ele não continuar abaixo de zero.
+        tempoEsgotado(); //executa as regras do 00:00
     }
+}
+
+function tempoEsgotado() {
+    document.getElementById('container-questao').setAttribute('style', 'pointer-events: none;'); //1- nenhum clique chega nas alternativas
+    btnAnterior.disabled = true; //a navegação também trava
+    btnProxima.disabled = true;
+    document.getElementById('aviso-tempo').innerHTML = '<p class="alert-security">Tempo esgotado! Enviando suas respostas...</p>'; //3- avisa o aluno
+    enviarRespostas(); //2- envia o que foi marcado até agora (função do quiz-engine.js)
 }
 
 function pararTimer() {//desliga o relógio

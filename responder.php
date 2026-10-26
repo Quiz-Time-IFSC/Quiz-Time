@@ -30,6 +30,8 @@
             </div>
 
             <nav id="questao-nav" class="questao-nav" aria-label="Navegação entre as questões"></nav> <!--o JS desenha os quadradinhos aqui-->
+
+            <div id="aviso-tempo" aria-live="assertive"></div> <!--o timer.js escreve aqui o aviso de tempo esgotado; aria-live faz o eleitor de tela avisar na hora-->
         </section>
 
         <form id="form-quiz" method="post" action="resultado.php"> <!--destino ainda a definir com o backend-->

@@ -61,3 +61,33 @@
     font-size: 1.75rem; /*28px, destaque da tela*/
     font-weight: 700; /*negrito forte*/
 }
+
+.placar {/*linha com acertos e erros*/
+    margin-top: 1rem; /*espaço entre o anel e o placar*/
+}
+
+.placar-item {/*bloco com um número e a legenda embaixo*/
+    display: inline-block; /*acertos e erros ficam lado a lado*/
+    margin: 0 1rem; /*espaço entre os dois blocos*/
+}
+
+.placar-item strong {/*número do placar*/
+    display: block; /*o número ocupa a linha toda e a legenda cai para baixo dele*/
+    font-size: 1.25rem; /*número em destaque*/
+}
+
+.placar-acertos {/*número de acertos*/
+    color: var(--badge-facil-text);/*verde escuro: contraste bom sobre o fundo branco*/
+}
+
+.placar-erros {/*número de erros*/
+    color: var(--badge-dificil-text); /*vermelho escuro: contraste bom sobre o fundo branco*/
+}
+
+.posicao-ranking {
+    margin: 1.25rem 0 0; /*espaço em cima, separando do placar. sem espaço embaixo*/
+    padding-top: 1rem; /*espaço entre a linha divisória e o texto*/
+    border-top: 1px solid var(--color-border);/*linha fina cinza separando o placar da posição*/
+    font-size: 0.9rem; /*um pouco menor que o texto normal*/
+    font-weight: 600; /*semi-negrito, como no protótipo*/
+}

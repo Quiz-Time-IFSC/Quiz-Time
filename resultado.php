@@ -27,6 +27,17 @@
                     <span class="percentual-numero">80%</span> <!--número grande dentro do anel-->
                 </div>
             </div>
+            <div class="placar"> <!--acertos e erros lado a lado-->
+                <div class="placar-item"> <!--bloco dos acertos-->
+                    <strong class="placar-acertos">8</strong> <!--número de acertos, em verde-->
+                    <span class="text-muted">Acertos</span> <!--legenda-->
+                </div>
+                <div class="placar-item"> <!--bloco dos erros-->
+                    <strong class="placar-erros">2</strong> <!--número de erros, em vermelho-->
+                    <span class="text-muted">Erros</span> <!--legenda--> 
+                </div>
+            </div>
+            <p class="posicao-ranking"><span aria-hidden="true">🏆</span> Sua posição no ranking: 12º de 27 alunos</p> <!--vem do backend-->
         </section>
     </main>
 </body>

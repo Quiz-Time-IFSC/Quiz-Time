@@ -91,3 +91,14 @@
     font-size: 0.9rem; /*um pouco menor que o texto normal*/
     font-weight: 600; /*semi-negrito, como no protótipo*/
 }
+
+.resultado-acoes {/*área dos 3 botões*/
+    margin-top: 1rem; /*espaço entre o card e os botões*/
+}
+
+.resultado-acoes .btn {/*cada botão dentro dessa área*/
+    display: block; /*um botão por linha, ocupando a linha toda*/
+    width: 100%; /*largura do card*/
+    margin-bottom: 0.5rem; /*espaço entre um botão e o próximo*/
+    text-align: center; /*texto centralizado, já que o link não é um button*/
+}

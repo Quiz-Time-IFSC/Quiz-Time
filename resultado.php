@@ -39,6 +39,11 @@
             </div>
             <p class="posicao-ranking"><span aria-hidden="true">🏆</span> Sua posição no ranking: 12º de 27 alunos</p> <!--vem do backend-->
         </section>
+        <nav class="resultado-acoes" aria-label="Próximos passos"> <!--botões de navegação abaixo do card-->
+            <a class="btn btn-primary" href="ranking.php?id=12">Ver ranking completo</a> <!--ação principal, em azul. o id do quiz vai vir do backend-->
+            <a class="btn btn-outline" href="#gabarito">Ver gabarito detalhado</a> <!--leva à seção do gabarito, nessa mesma página-->
+            <a class="btn btn-outline" href="dashboard.php">Voltar ao dashboard</a> <!--volta à lista de quizzes-->
+        </nav>
     </main>
 </body>
 </html>

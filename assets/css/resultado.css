@@ -1,0 +1,63 @@
+/*resultado individual pós-envio*/
+.resultado {/*coluna central que todo o conteúdo da tela*/ 
+    max-width: 420px; /*largura máxima*/
+    margin: 0 auto; /*centraliza a coluna na tela*/
+    padding: 2rem 1rem; /*respiro em cima e embaixo. 1rem nas laterais para caber em 360px*/
+    text-align: center; /*centraliza textos e o ícone*/
+}
+
+.selo-curso {/*etiqueta escura com o nome do curso*/
+    display: inline-block; /*o fundo encolhe e cobre só o texto*/
+    padding: 0.25rem 0.75rem; /*espaço interno da etiqueta*/
+    border-radius: 12px; /*mesmo arredondamento dos badges do guia de estilo*/
+    background-color: var(--color-text-main); /*fundo escuro, como no protótipo*/
+    color: #ffffff; /*texto branco*/
+    font-size: 0.75rem; /*fonte pequena, como os badges*/
+    font-weight: 600;/*semi-negrito*/
+}
+
+.resultado-icone {/*círculo verde com o ✓ */
+    width: 56px; /*largura do círculo*/
+    height: 56px; /*altura igual a largura: forma um circulo perfeito*/
+    line-height: 56px; /*mesma altura do círculo: centraliza o ✓ na vertical */
+    margin: 1rem auto; /*espaço em cima e embaixo. auto centraliza na horizontal*/
+    border-radius: 50%; /*50% transforma o quadrado em círculo*/
+    background-color: var(--color-success-bg); /*verde suave*/
+    color: var(--badge-facil-text); /*verde escuro: contraste bom sobre o fundo claro*/
+    font-size: 1.5rem; /*tamanho do ✓ */
+}
+
+.resultado h1 {
+    margin: 0 0 0.25rem; /*sem espaço em cima. um pouco embaixo, para colar no nome do quiz*/
+}
+
+.card-resultado {/*card branco que guarda a nota*/
+    margin-top: 1.5rem; /*espaço entre o nome do quiz e o card*/
+    padding: 1.5rem; /*respiro interno do card*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 1px solid var(--color-border); /*contorno fino cinza*/
+    border-radius: 8px; /*cantos arredondados, igual ao quiz-card*/
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /*sombra suave, igual ao quiz-card*/
+}
+
+.grafico-percentual {/*anel verde: é um círculo com fundo em gradiente cônico*/
+    width: 120px; /*largura do círculo*/
+    height: 120px; /*altura igual a largura: círculo perfeito*/
+    margin: 0 auto; /*centraliza o anel dentro do card*/
+    padding: 10px; /*espessura do anel: o miolo fica 10px menor de cada lado*/
+    border-radius: 50%; /*transforma o quadrado em círculo*/
+    background: conic-gradient(var(--color-success) var(--percentual, 0%), var(--color-success-bg) 0); /*verde até a porcentagem, depois verde suave. O gradiente começa no topo e gira para a direita*/
+}
+
+.grafico-miolo { /*círculo branco no centro do anel*/
+    width: 100%; /*ocupa todo espaço que sobrou dentro do padding (100px)*/
+    height: 100%; /*mesma coisa na altura*/
+    border-radius: 50%; /*circulo*/
+    background-color: var(--color-surface); /*branco: cobre o gradiente e deixa só a borda do anel*/
+    line-height: 100px; /*mesma altura do miolo: centraliza o número na vertical*/
+}
+
+.percentual-numero {
+    font-size: 1.75rem; /*28px, destaque da tela*/
+    font-weight: 700; /*negrito forte*/
+}

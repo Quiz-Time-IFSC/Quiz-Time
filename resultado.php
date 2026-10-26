@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado - QuizTime IFSC</title>
+
+    <link rel="stylesheet" href="assets/css/global.css"> <!--tokens e componentes compartilhados-->
+    <link rel="stylesheet" href="assets/css/resultado.css"> <!--estilos específicos dessa tela-->
+</head>
+<body>
+    <header class="runner-header">
+        <div class="runner-logo">
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </div>
+    </header>
+
+    <main class="resultado"> <!--coluna central que guarda todo o conteúdo da tela-->
+        <p class="selo-curso">Informática para Internet (CTII)</p> <!--curso, em destaque escuro-->
+        <div class="resultado-icone" aria-hidden="true">✓</div> <!--círculo verde decorativo. O leitor da tela ignora-->
+        <h1>Quiz concluído!</h1> <!--título da tela-->
+        <p class="text-muted">Estruturas Condicionais e Laços</p> <!--nome do quiz. virá do backend-->
+        <section class="card-resultado"> <!--card branco que reúne a nota do aluno-->
+            <div class="grafico-percentual" style="--percentual: 80%;" role="img" aria-label="Percentual de acerto: 80%"> <!--anel: quanto fica verde vem do style (o backend troca o 80)-->
+                <div class="grafico-miolo"> <!--circulo branco no centro: esconde o meio e deixa só o anel-->
+                    <span class="percentual-numero">80%</span> <!--número grande dentro do anel-->
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

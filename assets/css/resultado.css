@@ -102,3 +102,49 @@
     margin-bottom: 0.5rem; /*espaço entre um botão e o próximo*/
     text-align: center; /*texto centralizado, já que o link não é um button*/
 }
+
+.gabarito {/*seção inteira do gabarito, abaixo dos botões*/
+    margin-top: 2rem; /*espaço entre os botões e o gabarito*/
+    text-align: left; /*enunciados e alternativas  alinhadas à esquerda (o .resultado centraliza tudo)*/
+}
+
+.gabarito h2 {/*título "gabarito detalhado"*/
+    margin: 0 0 0.5rem; /*sem espaço em cima, um pouco embaixo*/
+}
+
+.gabarito-questao h3 {/*enunciado dentro do card*/
+    margin: 0.25rem 0 1rem; /*pouco espaço em cima, mais embaixo para separar das alternativas*/
+}
+
+.gabarito-item {/*uma alternativa no gabarito*/
+    margin-bottom: 0.5rem; /*espaço entre uma alternativa e a próxima*/
+    padding: 0.6rem 0.9rem; /*espaço interno*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 2px solid var(--color-border); /*borda de 2px, igual a das alternativas coloridas*/
+    border-radius: 8px; /*cantos arredondados, igual ao das alternativas da tela de responder*/
+}
+
+.gabarito-item.correta {/*alternativa certa*/
+    background-color: var(--color-success-bg); /*fundo verde suave (guia de estilo)*/
+    border-color: var(--color-success); /*borda verde*/
+}
+
+.gabarito-item.incorreta { /*alternativa errada que o aluno marcou*/
+    background-color: var(--color-error-bg); /*fundo vermelho suave (guia de estilo)*/
+    border-color: var(--color-error); /*borda vermelha*/
+} 
+
+.gabarito-selo {/*texto "Sua resposta" / "Resposta correta"*/
+    display: block; /*fica numa linha própria, embaixo do texto da alternativa*/
+    margin-top: 0.15rem; /*pequeno espaço acima*/
+    font-size: 0.75rem; /*texto pequeno*/
+    font-weight: 600; /*semi-negrito*/
+}
+
+.gabarito-item.correta .gabarito-selo {
+    color: var(--badge-facil-text); /*texto do selo na alternativa certa*/
+}
+
+.gabarito-item.incorreta .gabarito-selo { /*texto do selo na alternativa errada*/
+    color: var(--badge-dificil-text); /*vermelho escuro: contraste sobre o fundo vermelho claro*/
+}

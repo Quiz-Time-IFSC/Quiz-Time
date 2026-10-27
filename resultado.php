@@ -44,6 +44,30 @@
             <a class="btn btn-outline" href="#gabarito">Ver gabarito detalhado</a> <!--leva à seção do gabarito, nessa mesma página-->
             <a class="btn btn-outline" href="dashboard.php">Voltar ao dashboard</a> <!--volta à lista de quizzes-->
         </nav>
+
+        <section id="gabarito" class="gabarito"> <!--o id é o destino do botão "ver gabarito detalhado" (href="#gabarito")-->
+            <h2>Gabarito detalhado</h2> <!--título da seção-->
+
+            <div class="card-resultado gabarito-questao"> <!--um card por questão, reaproveitando o card da nota-->
+                <p class="text-muted">Questão 1 de 3</p> <!--posição da questão-->
+                <h3>Qual estrutura de repetição é mais indicada quando não se sabe previamente quantas vezes o laço será executado, mas existe uma condição de parada?</h3> <!--enunciado. vai vir do backend-->
+
+                <div class="gabarito-item incorreta"> <!--alternativa que o aluno marcou e estava errada-->
+                    for 
+                    <span class="gabarito-selo">Sua resposta</span> <!--texto que acompanha a cor, para não depender só dela-->
+                </div>
+                <div class="gabarito-item"> <!--alternativa comum: sem destaque-->
+                    switch / case
+                </div>
+                <div class="gabarito-item correta"> <!--alternativa correta-->
+                    while 
+                    <span class="gabarito-selo">Resposta correta</span>
+                </div> 
+                <div class="gabarito-item"> <!--alternativa comum: sem destaque-->
+                    if / else 
+                </div>
+            </div>
+        </section>
     </main>
 </body>
 </html>

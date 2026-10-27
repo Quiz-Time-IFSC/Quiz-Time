@@ -67,6 +67,32 @@
                     if / else 
                 </div>
             </div>
+            <div class="card-resultado gabarito-questao"> <!--questão 2: o aluno acertou-->
+                <p class="text-muted">Questão 2 de 3</p> <!--posição da questão-->
+                <h3>Qual estrutura é mais indicada para escolher entre vários valores fixos de uma mesma variável?</h3> <!--enunciado. vai vir do backend-->
+
+                <div class="gabarito-item">for</div> <!--alternativa comum: sem destaque-->
+                <div class="gabarito-item">while</div> 
+                <div class="gabarito-item">do / while</div>
+                <div class="gabarito-item correta"> <!--alternativa correta e também marcada pelo aluno-->
+                    switch / case 
+                    <span class="gabarito-selo"> Sua resposta - correta</span> <!--quando o aluno acerta, o selo mostra as duas informações-->
+                </div>
+            </div>
+
+            <div class="card-resultado gabarito-questao"> <!--questão 3: o aluno não respondeu-->
+                <p class="text-muted">Questão 3 de 3</p> <!--posição da questão-->
+                <h3>Qual laço executa o bloco de código pelo menos uma vez, antes de testar a condição?</h3> <!--enunciado. vai vir do backend-->
+                <p class="text-muted">Você não respondeu essa questão.</p> <!--aviso para questão em branco: não há alternativa vermelha-->
+
+                <div class="gabarito-item">for</div>
+                <div class="gabarito-item">while</div>
+                <div class="gabarito-item correta"> <!--alternativa correta-->
+                    do / while 
+                    <span class="gabarito-selo">Resposta correta</span>
+                </div>
+                <div class="gabarito-item">switch / case</div>
+            </div>
         </section>
     </main>
 </body>

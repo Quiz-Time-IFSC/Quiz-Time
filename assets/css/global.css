@@ -193,7 +193,7 @@ small,
 
 }
 
-/*cabeçalho compartilhado das telas de quiz (responder.php e resultado.php)*/
+/*cabeçalho compartilhado das telas de quiz (responder.php, resultado.php e ranking.php)*/
 .runner-header {
     display: flex; /*coloca o logo e o botão lado a lado*/
     align-items: center; /*centraliza os dois na vertical*/
@@ -207,4 +207,15 @@ small,
     display: flex; /*marca "Q" e nome na mesma linha*/
     align-items: center;/*alinha a marca com o texto*/
     gap: 0.5rem;/*espaço entre a marca e o nome*/
+}
+
+/*selo escuro com o nome do curso (resultado.php e ranking.php)*/
+.selo-curso {/*etiqueta escura com o nome do curso*/
+    display: inline-block; /*o fundo encolhe e cobre só o texto*/
+    padding: 0.25rem 0.75rem; /*espaço interno da etiqueta*/
+    border-radius: 12px; /*mesmo arredondamento dos badges do guia de estilo*/
+    background-color: var(--color-text-main); /*fundo escuro, como no protótipo*/
+    color: #ffffff; /*texto branco*/
+    font-size: 0.75rem; /*fonte pequena, como os badges*/
+    font-weight: 600;/*semi-negrito*/
 }

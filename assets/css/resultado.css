@@ -6,15 +6,7 @@
     text-align: center; /*centraliza textos e o ícone*/
 }
 
-.selo-curso {/*etiqueta escura com o nome do curso*/
-    display: inline-block; /*o fundo encolhe e cobre só o texto*/
-    padding: 0.25rem 0.75rem; /*espaço interno da etiqueta*/
-    border-radius: 12px; /*mesmo arredondamento dos badges do guia de estilo*/
-    background-color: var(--color-text-main); /*fundo escuro, como no protótipo*/
-    color: #ffffff; /*texto branco*/
-    font-size: 0.75rem; /*fonte pequena, como os badges*/
-    font-weight: 600;/*semi-negrito*/
-}
+
 
 .resultado-icone {/*círculo verde com o ✓ */
     width: 56px; /*largura do círculo*/

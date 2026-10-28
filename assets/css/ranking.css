@@ -16,3 +16,48 @@
     margin: 0.75rem 0 0.25rem; /*espaço acima do selo. pouco embaixo, para colar na legenda*/
     font-size: 1.5rem; /*menor que o h1 padrão, porque o título é longo (nome do quiz)*/
 }
+
+.ranking-destaque {/*faixa azul com a posição do aluno*/
+    display: flex; /*posição, avatar, nome e notas na mesma linha*/
+    flex-wrap: wrap; /*em tela estreita (360px) os itens quebram para a linha de baixo*/
+    align-items: center; /*centraliza os itens na vertical*/
+    gap: 0.5rem 0.75rem; /*espaço entre os itens: 0.5rem entre linhas, 0.75rem entre colunas*/
+    margin: 1.5rem 0; /*espaço acima (legenda) e abaixo (tabela)*/
+    padding: 0.75rem 1rem; /*espaço interno da faixa*/
+    background-color: var(--color-primary-light); /*azul bem claro, como no protótipo*/
+    border: 2px solid var(--color-primary); /*borda azul que destaca a faixa*/
+    border-radius: 8px; /*cantos arredondados*/
+}
+
+.ranking-destaque-pos {/*12º*/
+    font-size: 1.25rem; /*número em destaque*/
+    font-weight: 700; /*negrito forte*/
+    color: var(--color-primary-hover); /*azul escuro*/
+}
+
+.ranking-destaque-nome {/*nome e etiqueta "Você"*/
+    margin-right: auto; /*empurra as notas para a direita, ocupando o espaço livre*/
+    font-weight: 600; /*semi-negrito*/
+}
+
+.ranking-destaque-pct {/*percentual de acertos*/
+    color: var(--badge-facil-text); /*verde escuro*/
+}
+
+.avatar {/*círculo com as iniciais do aluno (vai ser reaproveitado na tabela)*/
+    display: inline-block; /*permite largura e altura num elemento de texto*/
+    width: 32px; /*largura do círculo*/
+    height: 32px; /*altura igual a largura: círculo perfeito*/
+    line-height: 32px; /*mesma altura: centraliza as iniciais na vertical*/
+    border-radius: 50%; /*transforma o quadrado em círculo*/
+    background-color: var(--color-primary-light); /*azul bem claro: avatar dos outros alunos*/
+    color: var(--color-primary-hover); /*iniciais em azul escuro*/
+    font-size: 0.75rem; /*iniciais pequenas*/
+    font-weight: 700; /*negrito forte*/
+    text-align: center; /*centraliza as iniciais na horizontal*/
+}
+
+.avatar-voce {/*avatar do aluno logado: preenchido*/
+    background-color: var(--color-primary-hover); /*azul escuro: contraste de texto branco acima de 4.5:1 (WCAG AA)*/
+    color: #ffffff; /*iniciais brancas*/
+}

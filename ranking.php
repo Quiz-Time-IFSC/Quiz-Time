@@ -21,6 +21,14 @@
          <p class="selo-curso">Informática para Internet (CTII)</p> <!--curso, em destaque escuro-->
          <h1>Ranking &mdash; Estruturas Condicionais e Laços</h1> <!--título com o nome do quiz. vai vir do backend -->
          <p class="text-muted">Classificação geral dos alunos que já responderam este quiz</p> <!--legenda-->
+
+         <section class="ranking-destaque" aria-label="Sua posição no ranking"> <!--faixa azul com a posição do aluno logado-->
+            <span class="ranking-destaque-pos">12º</span> <!--posição do aluno. vai vir do backend (posicao_ranking)-->
+            <span class="avatar avatar-voce" aria-hidden="true">RF</span> <!--círculo com as iniciais. decorativo, o leitor de tela ignora-->
+            <span class="ranking-destaque-nome">Rafael Agra <span class="tag">Você</span></span> <!--nome do aluno e etiqueta "Você"-->
+            <span class="ranking-destaque-acertos">8 acertos</span> <!--quantidade de acertos-->
+            <strong class="ranking-destaque-pct">80%</strong> <!--percentual de acerto-->
+        </section>
     </main>
 </body>
 </html>

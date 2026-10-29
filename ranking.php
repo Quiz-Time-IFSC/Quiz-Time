@@ -29,6 +29,39 @@
             <span class="ranking-destaque-acertos">8 acertos</span> <!--quantidade de acertos-->
             <strong class="ranking-destaque-pct">80%</strong> <!--percentual de acerto-->
         </section>
+
+        <table class="ranking-tabela" aria-label="Classificação dos alunos"> <!--tabela do ranking. o aria-label da um nome para o leitor de tela-->
+            <tr> <!--linha de títulos-->
+                <th>Pos.</th>
+                <th>Aluno</th>
+                <th class="col-num">Acertos</th> <!--col-num alinha os números a direita-->
+                <th class="col-num">%</th>
+            </tr>
+            <tr> <!--1 lugar-->
+                <td>1º</td>
+                <td><span class="avatar" aria-hidden="true">AS</span>Ana Souza</td> <!--avatar decorativo + nome-->
+                <td class="col-num">10</td>
+                <td class="col-num">100%</td>
+            </tr>
+            <tr><!--2 lugar-->
+                <td>2º</td>
+                <td><span class="avatar" aria-hidden="true">BL</span>Bruno Lima</td>
+                <td class="col-num">9</td>
+                <td class="col-num">90%</td>
+            </tr>
+            <tr><!--3 lugar-->
+                <td>3º</td>
+                <td><span class="avatar" aria-hidden="true">CD</span>Carla Dias</td>
+                <td class="col-num">9</td>
+                <td class="col-num">90%</td>
+            </tr>
+            <tr class="linha-voce"> <!--linha do aluno logado: recebe destaque azul-->
+                <td>12º</td>
+                <td><span class="avatar avatar-voce" aria-hidden="true">RF</span>Rafael Agra<span class="tag">Você</span></td>
+                <td class="col-num">8</td>
+                <td class="col-num">80%</td>
+            </tr>
+        </table>
     </main>
 </body>
 </html>

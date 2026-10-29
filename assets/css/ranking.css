@@ -61,3 +61,35 @@
     background-color: var(--color-primary-hover); /*azul escuro: contraste de texto branco acima de 4.5:1 (WCAG AA)*/
     color: #ffffff; /*iniciais brancas*/
 }
+
+.ranking-tabela {/*tabela do ranking*/
+    width: 100%; /*ocupa toda a largura da coluna*/
+    border-collapse: collapse; /*junta as bordas das células, sem o vão padrão entre elas*/
+}
+
+.ranking-tabela th {/*títulos das colunas*/
+    padding: 0.5rem; /*respiro dentro da célula*/
+    border-bottom: 2px solid var(--color-border); /*linha mais grossa separando o título das linhas*/
+    color: var(--color-text-muted);
+    font-size: 0.75rem; /*texto pequeno*/
+    text-align: left; /*alinha à esquerda (o padrão do th é centralizado)*/
+}
+
+.ranking-tabela td {/*células das linhas*/
+    padding: 0.625rem 0.5rem; /*um pouco mais de altura que o título*/
+    border-bottom: 1px solid var(--color-border); /*linha fina separando cada aluno*/
+}
+
+.ranking-tabela .col-num {
+    text-align: right; /*números alinhados á direita ficam mais fáceis de comparar*/
+}
+
+.ranking-tabela .avatar {/*avatar dentro da célula do aluno*/
+    margin-right: 0.5rem; /*espaço entre o círculo e o nome*/
+    vertical-align: middle; /*alinha o círculo com o meio do texto*/
+}
+
+.linha-voce {
+    background-color: var(--color-primary-light); /*mesmo azul claro da faixa, para ligar as duas*/
+    font-weight: 600; /*semi-negrito*/
+}

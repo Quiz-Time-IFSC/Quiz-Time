@@ -92,3 +92,21 @@
     color: var(--badge-dificil-text); /*vermelho escuro*/
     font-weight: 700; 
 }
+
+.historico-vazio {/*mensagem para quando o histórico está vazio*/
+    margin-top: 1rem; /*espaço entre a tabela e a mensagem (só quando os dois aparecem juntos)*/
+    padding: 2rem 1rem; /*espaço interno: mais em cima e embaixo*/
+    background-color: var(--color-surface); /*fundo branco, como a caixa da tabela*/
+    border: 1px solid var(--color-border); /*borda fina cinza*/
+    border-radius: 8px; /*cantos arredondados*/
+    text-align: center; /*texto e botão centralizados*/
+}
+
+.historico-vazio h2 {
+    margin: 0 0 0.5rem; /*pouco espaço embaixo, para colar na fase de apoio*/
+    font-size: 1.125rem; /*menor que o título da página*/
+}
+
+.historico-vazio p {
+    margin: 0 0 1.25rem; /*espaço entre a frase e o botão*/
+}

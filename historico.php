@@ -21,6 +21,61 @@
         <p class="selo-curso">Informática para Internet (CTII)</p> <!--curso, em destaque escuro-->
         <h1>Meu histórico de quizzes</h1>
         <p class="text-muted">Resultados definitivos de todos os quizzes respondidos</p> <!--legenda-->
+
+        <div class="historico-filtros"> <!--barra com a busca e a ordenação-->
+            <input type="text" id="input-busca" placeholder="buscar quiz..." aria-label="Buscar quiz no histórico"> <!--campo de busca, ainda sem função. o arial-labelda um nome para o leitor de tela-->
+            <select id="select-ordenacao" aria-label="Ordenar histórico"> <!--gancho pro JS ordenar a tabela-->
+                <option value="recentes">Ordenar: Mais recentes</option>
+                <option value="percentual">Ordenar: Maior percentual</option>
+                <option value="nome">Ordenar: nome do quiz (A-Z)</option>
+            </select>
+        </div>
+        <div class="historico-tabela-area" role="region" aria-label="Tabela com o histórico de quizzes" tabindex="0"> <!--caixa da tabela. em tela estreita é ela que rola para o lado, não a página. tabindex permite rolar com o teclado-->
+            <table class="historico-tabela">
+                <tr> <!--linha de títulos-->
+                    <th>Quiz</th>
+                    <th>Disciplina</th>
+                    <th class="col-num">Acertos</th>
+                    <th class="col-num">%</th>
+                    <th class="col-num">Posição no ranking</th>
+                </tr>
+                <tr>
+                    <td class="quiz-nome">Estruturas Condicionais e Laços</td>
+                    <td><span class="tag">Lógica de Programação</span></td>
+                    <td class="col-num">8/10</td>
+                    <td class="col-num pct-alto">80%</td> <!--pct-alto: 70% ou mais, verde-->
+                    <td class="col-num posicao">12º de 27</td>
+                </tr>
+                <tr>
+                    <td class="quiz-nome">Classes, Objetos e Herança</td>
+                    <td><span class="tag">Programação Orientada a Objetos</span></td>
+                    <td class="col-num">7/8</td>
+                    <td class="col-num pct-alto">88%</td>
+                    <td class="col-num posicao">5º de 24</td>
+                </tr>
+                <tr>
+                   <td class="quiz-nome">Modelagem Relacional</td>
+                   <td><span class="tag">Banco de Dados</span></td>
+                   <td class="col-num">9/10</td>
+                   <td class="col-num pct-alto">90%</td>
+                   <td class="col-num posicao">3º de 29</td>
+                </tr>
+                <tr>
+                    <td class="quiz-nome">Criptografia e Boas Práticas</td>
+                    <td><span class="tag">Segurança da Informação</span></td>
+                    <td class="col-num">5/9</td>
+                    <td class="col-num pct-medio">56%</td> <!--pct-medio: de 50 a 69%, laranja-->
+                    <td class="col-num posicao">19º de 26</td>
+                </tr>
+                <tr>
+                    <td class="quiz-nome">Levantamento de Requisitos</td>
+                    <td><span class="tag">Projetos de Sistemas</span></td>
+                    <td class="col-num">6/15</td>
+                    <td class="col-num pct-baixo">40%</td> <!--pct-baixo: abaixo de 50%, vermelho-->
+                    <td class="col-num posicao">18º de 20</td>
+                </tr>
+            </table>
+        </div>
     </main>
 </body>
 </html>

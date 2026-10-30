@@ -93,3 +93,27 @@
     background-color: var(--color-primary-light); /*mesmo azul claro da faixa, para ligar as duas*/
     font-weight: 600; /*semi-negrito*/
 }
+
+.medalha {/*círculo com a posição, para os 3 primeiros colocados*/
+    display: inline-block; /*permite largura e altura num elemento de texto*/
+    width: 1.75rem; /*largura do círculo*/
+    height: 1.75rem; /*altura igual a largura: circulo perfeito*/
+    line-height: 1.75rem; /*mesma altura: centraliza o número na vertical*/
+    border-radius: 50%; /*transforma o quadrado em circulo*/
+    color: var(--color-text-main); /*número em cor escura: contyraste alto sobre as 3 cores*/
+    font-size: 0.875rem; /*número um pouco menor que o texto normal*/
+    font-weight: 700; /*negrito forte*/
+    text-align: center; /*centraliza o número na horizontal*/
+}
+
+.medalha-ouro {
+    background-color: #fcd34d; /*amarelo dourado*/
+}
+
+.medalha-prata {
+    background-color: #cbd5e1; /*cinza azulado*/
+}
+
+.medalha-bronze {
+    background-color: #fdba74; /*laranja claro*/
+}

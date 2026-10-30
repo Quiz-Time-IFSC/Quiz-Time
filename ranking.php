@@ -38,19 +38,19 @@
                 <th class="col-num">%</th>
             </tr>
             <tr> <!--1 lugar-->
-                <td>1º</td>
+                <td><span class="medalha medalha-ouro">1º</span></td> <!--1º lugar: círculo dourado-->
                 <td><span class="avatar" aria-hidden="true">AS</span>Ana Souza</td> <!--avatar decorativo + nome-->
                 <td class="col-num">10</td>
                 <td class="col-num">100%</td>
             </tr>
             <tr><!--2 lugar-->
-                <td>2º</td>
+                <td><span class="medalha medalha-prata">2º</span></td> <!--2º lugar: círculo prateado-->
                 <td><span class="avatar" aria-hidden="true">BL</span>Bruno Lima</td>
                 <td class="col-num">9</td>
                 <td class="col-num">90%</td>
             </tr>
             <tr><!--3 lugar-->
-                <td>3º</td>
+                <td><span class="medalha medalha-bronze">3º</span></td> <!--3º lugar: círculo bronze-->
                 <td><span class="avatar" aria-hidden="true">CD</span>Carla Dias</td>
                 <td class="col-num">9</td>
                 <td class="col-num">90%</td>

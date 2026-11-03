@@ -49,6 +49,33 @@
                     > <!--autocomplete="username": o email é o identificador da conta-->
                     <span id="erro-email" class="mensagem-erro"></span>
                 </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        autocomplete="new-password"
+                        required 
+                        placeholder="crie uma senha forte"
+                    > <!--autocomplete="new-password" avisa o navegador que é uma senha nova: ele pode sugerir uma senha forte e não preenche com a antiga-->
+                    <span class="dica-campo">Mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial (como ! @ # $).</span> <!--regra da senha forte (SDI), escrita antes do erro acontecer-->
+                    <span id="erro-senha" class="mensagem-erro"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmar-senha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmar-senha"
+                        name="confirmar_senha"
+                        autocomplete="new-password"
+                        required
+                        placeholder="Digite a senha novamente"
+                    > <!--evita que o aluno crie a conta com uma senha digitada errada-->
+                    <span id="erro-confirmar-senha" class="mensagem-erro"></span>
+                </div>
             </form>
         </div>
     </main>

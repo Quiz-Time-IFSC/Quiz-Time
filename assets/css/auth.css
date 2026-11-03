@@ -94,3 +94,7 @@
     font-size: 0.8rem; /*um pouco menor que o texto padrão (1rem)*/
     color: var(--color-error); /*reaproveitei o token de cor (vermelho) que já existe no :root do global.css*/
 }
+
+.auth-card .alert-security {/*aviso de segurança dentro do cartão de login/cadastro*/
+    margin-bottom: 1.5rem; /*espaço entre o aviso e o primeiro campo do formulário*/
+}

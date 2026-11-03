@@ -20,6 +20,36 @@
             <p class="auth-subtitle">Preencha os dados abaixo para acessar os quizzes.</p> <!--texto de apoio-->
 
             <p class="alert-security">O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS. Sua conta é pessoal e intransferível. Não reutilize senhas de outros serviços.</p> <!--aviso fixo de conscientização, exigido pelo SDI-->
+
+            <form id="form-cadastro" method="post" action="#" novalidate> <!--method="post" para a senha não aparecer na URL. action="#" é temporário, vitor vai definir o destino. novalidate desliga as mensagens do navegador, para usarmos as nossas-->
+                <input type="hidden" name="csrf_token" value=""> <!--reservado para o token CSRF que o backend vai gerar-->
+
+                <div class="form-group"> <!--agrupa o rótulo, o campo e a mensagem de erro-->
+                    <label for="nome">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        autocomplete="name"
+                        required 
+                        placeholder="Seu nome completo"
+                    > <!--autocomplete="name" ajuda o navegador a preencher o nome sozinho-->
+                    <span id="erro-nome" class="mensagem-erro"></span> <!--a mensagem de erro aparece aqui, escrita pelo javascript-->
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email institucional</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="username"
+                        required
+                        placeholder="seu.nome@ifsc.edu.br"
+                    > <!--autocomplete="username": o email é o identificador da conta-->
+                    <span id="erro-email" class="mensagem-erro"></span>
+                </div>
+            </form>
         </div>
     </main>
 </body>

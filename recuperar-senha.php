@@ -46,5 +46,6 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/recuperar-validation.js"></script>
 </body>
 </html>

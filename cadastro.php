@@ -93,5 +93,6 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/cadastro-validation.js"></script> <!--no fim da página, para o javascript só rodar depois que os campos já existem-->
 </body>
 </html>

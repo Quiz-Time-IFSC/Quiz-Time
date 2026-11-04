@@ -25,7 +25,7 @@
         <h1 class="auth-title"> Entrar na sua conta</h1> <!--título principal da tela. O que o usuário está fazendo aqui-->
         <p class="auth-subtitle"> Acesse com seu email institucional e sua senha.</p> <!-- texto de apoio, complementa o título--> 
         <p class="alert-security"> <!--mesmo aviso fixo do cadastro. O SDI exige que ele apareça no login e no cadastro, então reaproveita a classe .alert-security do global.css-->
-            O QuizTime IFSC nunca solicita sua senha por email, whatsapp ou SMS. Sua conta é pessoal e intrasferível: não compartilhe sua senha.
+            O QuizTime IFSC nunca solicita sua senha por email, whatsapp ou SMS. Sua conta é pessoal e intransferível: não compartilhe sua senha.
         </p>
 
         <form id="form-login" method="post" action="#" novalidate> <!--method="post" evita que a senha apareça na URL/histórico do navegador. O action="#" é temporário-->
@@ -66,6 +66,9 @@
 
         <div class="auth-links"> <!--agrupa links secundários que ficam abaixo do formulário, fora dele-->
             <a href="recuperar-senha.php">Esqueci minha senha</a>
+            <p class="auth-links-cadastro"> <!--parágrafo é elemento de bloco, então vai para a linha de baixo-->
+                Não tem conta? <a href="cadastro.php">Criar conta</a>
+            </p>
         </div>
     </div>
   </main>

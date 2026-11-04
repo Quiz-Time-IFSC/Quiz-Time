@@ -105,3 +105,29 @@
     color: var(--color-text-muted); /*cinza médio: é informação de apoio*/
     font-size: 0.8125rem; /*texto pequeno, um pouco menor que o rótulo*/
 }
+
+.grupo-aceite {/*bloco do checkbox de aceite + mensagem de erro*/
+    margin-bottom: 1.25rem; /*mesmo espaço que existe entre os outros campos*/
+}
+
+.campo-aceite {/*checkbox e texto lado a lado*/
+    display: flex; /*coloca o checkbox e o texto na mesma linha*/
+    align-items: flex-start; /*se o texto quebrar em duas linhas, o checkbox fica alinhado com a primeira*/
+    gap: 0.5rem; /*espaço entre o checkbox e o texto*/
+}
+
+.campo-aceite input {/*o checkbox*/
+    flex-shrink: 0; /*impede o checkbox de ser amassado quando o texto é longo*/
+    width: 1rem; /*tamanho fixo, um pouco maior que o padrão, mais fácil de clicar*/
+    height: 1rem;
+    margin-top: 0.15rem; /*alinha o checkbox com a altura da primeira linha de texto*/
+}
+
+.campo-aceite label {/*texto de aceite*/
+    font-size: 0.875rem; /*texto pequeno*/
+    color: var(--color-text-main); /*texto escuro*/
+}
+
+.campo-aceite a {/*link para os termos*/
+    color: var(--color-primary-hover); /*azul escuro: contraste de texto acima de 4.5:1 (WCAG AA)*/
+}

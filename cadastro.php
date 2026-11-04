@@ -76,7 +76,21 @@
                     > <!--evita que o aluno crie a conta com uma senha digitada errada-->
                     <span id="erro-confirmar-senha" class="mensagem-erro"></span>
                 </div>
+
+                <div class="grupo-aceite"> <!--agrupa o checkbox de consentimento e a mensagem de erro dele-->
+                    <div class="campo-aceite">
+                        <input type="checkbox" id="aceite-termos" name="aceite_termos" required> <!--checkbox obrigatório de consentimento (LGPD), exigido pelo SDI-->
+                        <label for="aceite-termos">Li e aceito os <a href="termos.php" target="_blank" rel="noopener">Termos de uso e a Política de Privacidade</a></label> <!--target="_blank" abre os termos em outra aba, para o aluno não perder o que já digitou. rel="noopener" é a proteção padrão para esse tipo de link-->
+                    </div>
+                    <span id="erro-aceite" class="mensagem-erro"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit">Criar conta</button> <!--reaproveita .btn, .btn-primary e .auth-submit (100% de largura), iguais ao botão do login-->
             </form>
+
+            <div class="auth-links"> <!--links secundários, abaixo do formulário-->
+                <a href="login.php">Já tem uma conta? Entrar</a>
+            </div>
         </div>
     </main>
 </body>

@@ -5,6 +5,7 @@
 const formRecuperar = document.getElementById('form-recuperar');
 const inputEmail = document.getElementById('email');
 const erroEmail = document.getElementById('erro-email');
+const mensagemEnviado = document.getElementById('mensagem-enviado');
 
 //quando a pessoa volta a digitar, o erro antigo some
 inputEmail.addEventListener('input', function () {
@@ -19,6 +20,7 @@ formRecuperar.addEventListener('submit', function (event) {
     const posicaoPonto = emailValor.lastIndexOf('.'); //posição do último ponto no texto
 
     erroEmail.textContent = ''; //começa sem erro
+    mensagemEnviado.style.display = 'none'; //esconde o aviso de um envio anterior antes de validar de novo
     let formularioValido = true;
 
     if(emailValor === '') {
@@ -34,5 +36,6 @@ formRecuperar.addEventListener('submit', function (event) {
         return; //para aqui se algo estiver errado
     }
 
+    mensagemEnviado.style.display = 'block'; //mostra o aviso neutro (o CSS deixa ele escondido até aqui)
     console.log('Formulário válido (envio real ainda não implementado)');
 });

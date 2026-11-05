@@ -41,6 +41,10 @@
                 <button type="submit" class="btn btn-primary auth-submit">Enviar instruções</button>
             </form>
 
+            <p id="mensagem-enviado" class="aviso-enviado" role="status"> <!--começa escondido (o CSS faz isso). O javascript mostra depois de um envio válido. role="status" faz o leitor de tela anunciar o texto quando ele aparece-->
+                Se o email informado estiver cadastrado, você receberá um link em instantes. Confira também a caixa de spam.
+            </p> <!--a mensagem é a mesma exista o email ou não: assim a tela não revela quem tem conta no sistema-->
+
             <div class="auth-links">
                 <a href="login.php">Voltar para o login</a>
             </div>

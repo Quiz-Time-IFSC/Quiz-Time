@@ -95,6 +95,18 @@
     color: var(--color-text-muted); /*o "não tem conta?" fica cinza. o link continua com a cor do .auth-links a*/
 }
 
+/*aviso que aparece depois do envio da recuperação de senha*/
+.aviso-enviado {
+    display: none; /*escondido por padrão. o javascript troca para block quando o envio é válido*/
+    margin-top: 1.25rem; /*espaço entre o botão e o aviso*/
+    padding: 0.75rem 1rem; /*espaço interno da caixa*/
+    border: 1px solid var(--color-primary); /*contorno azul, é um aviso informativo, não de erro*/
+    border-radius: 6px;
+    background-color: var(--color-primary-light); /*fundo azul bem claro, token do global.css*/
+    color: var(--color-primary-hover); /*texto azul escuro, com bom contraste sobre o fundo claro*/
+    font-size: 0.875rem;
+}
+
 .mensagem-erro {
     display: block; /*por padrão, <span> é inline. block faz ele se comportar como um bloco próprio, empurrando o que vier depois para a linha de baixo*/
     margin-top: 0.35rem; /*respiro entre o campo de input e o texto de erro*/

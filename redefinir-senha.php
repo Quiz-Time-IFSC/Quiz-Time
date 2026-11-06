@@ -59,5 +59,6 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/redefinir-validation.js"></script>
 </body>
 </html>

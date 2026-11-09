@@ -34,7 +34,7 @@
                         maxlength="6"
                         autocomplete="one-time-code"
                         placeholder="000000"
-                    ><!--inputmode="numeric" abre o teclado de números no celular. maxlength="6" limita a 6 caracteres. autocomplete="one-time-code" deixa o navegador sugerir o código recebi-->
+                    ><!--inputmode="numeric" abre o teclado de números no celular. maxlength="6" limita a 6 caracteres. autocomplete="one-time-code" deixa o navegador sugerir o código recebido-->
                     <span id="erro-codigo" class="mensagem-erro"></span>
                 </div>
 
@@ -43,11 +43,11 @@
 
             <div class="auth-links">
                 <a href="#" id="reenviar-codigo">Reenviar código</a> <!--href="#" é temporário: o reenvio depende do backend-->
-                <p class="auth-links-cadastro"> <!--reaproveita a linha secundária do login-->
-                    Não recebeu? Confira a caixa de spam. <a href="login.php">Voltar para o login</a>
-                </p>
+                <p class="auth-links-cadastro">Não recebeu? Confira a caixa de spam.</p><!--reaproveita a linha secundária do login-->
+                <p class="auth-links-cadastro"><a href="login.php">Voltar para o login</a></p>
             </div>
         </div>
     </main> 
+    <script src="assets/js/verificar-validation.js"></script>
 </body>
 </html>

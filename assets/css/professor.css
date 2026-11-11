@@ -23,3 +23,31 @@
    margin: 1rem 0; /*espaço acima e abaixo do botão*/
    text-decoration: none; /*remove o sublinhado padrão de links*/
 }
+
+.filtros-cursos {
+   margin-bottom: 1.5rem; /*espaço entre as abas e a lista de quizzes*/
+}
+
+.aba-curso {
+   display: inline-block; /*abas lado a lado, mesma técnica dos selects do dashboard*/
+   margin: 0 0.5rem 0.5rem 0; /*espaço a direita e embaixo de cada aba*/
+   padding: 0.4rem 0.9rem; /*respiro interno*/
+   border: 1px solid var(--color-border); /*contorno fino*/
+   border-radius: 999px; /*cantos totalmente arredondados: formato de pílula*/
+   background-color: var(--color-surface); /*fundo branco*/
+   color: var(--color-text-main); /*texto escuro*/
+   font-family: inherit; /*usa a fonte do site, não a padrão do botão*/
+   font-size: 0.875rem; /*texto pequeno*/
+   cursor: pointer; /*mãozinha ao passar o mouse*/
+}
+
+.aba-curso.ativo {
+   background-color: var(--color-text-main); /*aba selecionada: fundo escuro*/
+   color: var(--color-surface); /*texto branco*/
+   border-color: var(--color-text-main); /*borda da mesma cor do fundo*/
+}
+
+.aba-curso:focus {
+   outline: 2px solid var(--color-primary); /*anel de foco visível para quem navega por tab*/
+   outline-offset: 2px;
+}

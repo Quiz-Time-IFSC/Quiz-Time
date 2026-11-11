@@ -23,6 +23,15 @@
 
         <!--link com aparência de botão: leva ao wizard de criação (criar-quiz.php esta na mesma pasta professor/)-->
         <a href="criar-quiz.php" class="btn btn-primary">+ Criar novo quiz</a>
+
+        <!--filtro por curso: cada botão guarda o nome do curso em data-curso, para o JS ler depois-->
+        <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
+            <button type="button" class="aba-curso ativo" data-curso="todos">Todos os cursos</button>
+            <button type="button" class="aba-curso" data-curso="ADS">ADS</button>
+            <button type="button" class="aba-curso" data-curso="Ciência da Computação">Ciência da Computação</button>
+            <button type="button" class="aba-curso" data-curso="Informática para Internet">Informática para Internet</button>
+            <button type="button" class="aba-curso" data-curso="Gestão da TI">Gestão da TI</button>
+        </nav>
     </main>
 </body>
 </html>

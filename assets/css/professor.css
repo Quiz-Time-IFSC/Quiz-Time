@@ -1,2 +1,15 @@
 /* professor.css
    Estilos das telas do instrutor (meus-quizzes e wizard de criação) */
+.professor-header {
+   background-color: var(--color-surface); /*fundo branco, igual ao topbar do aluno*/
+   border-bottom: 1px solid var(--color-border); /*linha fina separando do conteúdo*/
+   padding: 1rem 1.5rem; /*respiro interno*/
+   margin-bottom: 1.5rem; /*espaço até o conteúdo*/
+}
+
+.professor-usuario {
+   display: block; /*desce para a linha de baixo em telas estreitas, sem quebrar o layout*/
+   margin-top: 0.5rem; /*separa do logo*/
+   font-size: 0.875rem; /*tamanho de texto "meta"*/
+   font-weight: 600; /*destaca o nome*/
+}

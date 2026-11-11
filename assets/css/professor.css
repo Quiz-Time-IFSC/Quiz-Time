@@ -13,3 +13,13 @@
    font-size: 0.875rem; /*tamanho de texto "meta"*/
    font-weight: 600; /*destaca o nome*/
 }
+
+.professor-content {
+   padding: 0 1.5rem 2rem; /*respiro nas laterais e embaixo, igual ao .dashboard-content do aluno*/
+}
+
+.professor-content .btn {
+   display: inline-block; /*permite padding e margem em um link (<a>), que por padrão é em linha*/
+   margin: 1rem 0; /*espaço acima e abaixo do botão*/
+   text-decoration: none; /*remove o sublinhado padrão de links*/
+}

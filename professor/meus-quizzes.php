@@ -17,9 +17,12 @@
         <span class="professor-usuario">Prof. Marcos André</span> <!--nome fixo por enquanto. o PHP vai preencher depois com a sessão-->
     </header>
 
-    <main>
+    <main class="professor-content">
         <h1>Meus quizzes</h1>
         <p>Gerencie os quizzes que você criou, organizados por curso.</p>
+
+        <!--link com aparência de botão: leva ao wizard de criação (criar-quiz.php esta na mesma pasta professor/)-->
+        <a href="criar-quiz.php" class="btn btn-primary">+ Criar novo quiz</a>
     </main>
 </body>
 </html>

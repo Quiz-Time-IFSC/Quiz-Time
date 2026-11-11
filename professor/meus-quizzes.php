@@ -22,7 +22,7 @@
         <p>Gerencie os quizzes que você criou, organizados por curso.</p>
 
         <!--link com aparência de botão: leva ao wizard de criação (criar-quiz.php esta na mesma pasta professor/)-->
-        <a href="criar-quiz.php" class="btn btn-primary">+ Criar novo quiz</a>
+        <a href="criar-quiz.php" class="btn btn-primary btn-criar">+ Criar novo quiz</a>
 
         <!--filtro por curso: cada botão guarda o nome do curso em data-curso, para o JS ler depois-->
         <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
@@ -32,6 +32,29 @@
             <button type="button" class="aba-curso" data-curso="Informática para Internet">Informática para Internet</button>
             <button type="button" class="aba-curso" data-curso="Gestão da TI">Gestão da TI</button>
         </nav>
+        <!--grupo de um curso: data-curso igual ao das abas, para o JS saber qual grupo mostrar ou esconder-->
+        <section class="grupo-curso" data-curso="ADS">
+            <h2>Análise e Desenvolvimento de Sistemas (ADS) <span class="grupo-contagem">2 quizzes</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">LP</span> Lógica de Programação - Estruturas Condicionais e Laços</h3>
+                <p class="quiz-meta">10 perguntas - 27 alunos responderam - público</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">BD</span> Banco de Dados - Modelagem Relacional</h3>
+                <p class="quiz-meta">6 perguntas cadastradas - ainda não publicado</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-rascunho">Rascunho</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Continuar editando</a>
+                </div>
+            </article>
+        </section>
     </main>
 </body>
 </html>

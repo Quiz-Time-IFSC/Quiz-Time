@@ -55,6 +55,33 @@
                 </div>
             </article>
         </section>
+        <section class="grupo-curso" data-curso="Informática para Internet">
+            <h2>Informática para Internet (CTII) <span class="grupo-contagem">1 quiz</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">DW</span> Desenvolvimento Web - HTML, CSS e Requisições HTTP</h3>
+                <p class="quiz-meta">12 perguntas - 22 alunos responderam - público</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="grupo-curso" data-curso="Ciência da Computação">
+            <h2>Ciência da Computação <span class="grupo-contagem">1 quiz</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">LP</span> Lógica de Programação - Algoritmos e Complexidade</h3>
+                <p class="quiz-meta">9 perguntas - 18 alunos responderam - privado</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+        </section>
     </main>
 </body>
 </html>

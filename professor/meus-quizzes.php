@@ -26,11 +26,11 @@
 
         <!--filtro por curso: cada botão guarda o nome do curso em data-curso, para o JS ler depois-->
         <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
-            <button type="button" class="aba-curso ativo" data-curso="todos">Todos os cursos</button>
-            <button type="button" class="aba-curso" data-curso="ADS">ADS</button>
-            <button type="button" class="aba-curso" data-curso="Ciência da Computação">Ciência da Computação</button>
-            <button type="button" class="aba-curso" data-curso="Informática para Internet">Informática para Internet</button>
-            <button type="button" class="aba-curso" data-curso="Gestão da TI">Gestão da TI</button>
+            <button type="button" class="aba-curso ativo" data-curso="todos" aria-pressed="true">Todos os cursos</button>
+            <button type="button" class="aba-curso" data-curso="ADS" aria-pressed="false">ADS</button>
+            <button type="button" class="aba-curso" data-curso="Ciência da Computação" aria-pressed="false">Ciência da Computação</button>
+            <button type="button" class="aba-curso" data-curso="Informática para Internet" aria-pressed="false">Informática para Internet</button>
+            <button type="button" class="aba-curso" data-curso="Gestão da TI" aria-pressed="false">Gestão da TI</button>
         </nav>
         <!--grupo de um curso: data-curso igual ao das abas, para o JS saber qual grupo mostrar ou esconder-->
         <section class="grupo-curso" data-curso="ADS">

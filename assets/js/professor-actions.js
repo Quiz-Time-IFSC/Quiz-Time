@@ -23,6 +23,17 @@ function trocarAba() {
             grupos[j].className = 'grupo-curso oculto';
         }
     }
+
+    //passa por cada aba: só a clicada fica "ativa"
+    for(var k = 0; k < abas.length; k++) {
+        if(abas[k] == this) {
+            abas[k].className = 'aba-curso ativo';
+            abas[k].setAttribute('aria-pressed', 'true');
+        } else {
+            abas[k].className = 'aba-curso';
+            abas[k].setAttribute('aria-pressed','false'); 
+        }
+    }
 }
 
 //liga a função a cada aba: percorre a lista com for

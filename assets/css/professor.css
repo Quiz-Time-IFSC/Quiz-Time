@@ -113,3 +113,7 @@
 .oculto {
    display: none; /*esconde o elemento e libera o espaço dele na página*/
 }
+
+.mensagem-vazia {
+   color: var(--color-text-muted); /*cinza, é só um aviso*/
+}

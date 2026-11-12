@@ -32,6 +32,9 @@
             <button type="button" class="aba-curso" data-curso="Informática para Internet" aria-pressed="false">Informática para Internet</button>
             <button type="button" class="aba-curso" data-curso="Gestão da TI" aria-pressed="false">Gestão da TI</button>
         </nav>
+
+        <!--aviso quando nenhum grupo aparece. aria-live faz o leitor de tela anunciar a mudança-->
+        <p id="mensagem-vazia" class="mensagem-vazia" aria-live="polite"></p>
         <!--grupo de um curso: data-curso igual ao das abas, para o JS saber qual grupo mostrar ou esconder-->
         <section class="grupo-curso" data-curso="ADS">
             <h2>Análise e Desenvolvimento de Sistemas (ADS) <span class="grupo-contagem">2 quizzes</span></h2>

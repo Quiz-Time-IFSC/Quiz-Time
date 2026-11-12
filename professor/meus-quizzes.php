@@ -83,5 +83,6 @@
             </article>
         </section>
     </main>
+    <script src="../assets/js/professor-actions.js" defer></script> <!--../ por causa da pasta professor/; defer espera o HtML carregar antes de rodar-->
 </body>
 </html>

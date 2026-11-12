@@ -5,9 +5,6 @@
 var abas = document.querySelectorAll('.aba-curso');
 var grupos = document.querySelectorAll('.grupo-curso');
 
-console.log('Abas encontradas:', abas.length);
-console.log('Grupos encontrados:', grupos.length);
-
 //função chamada quando uma aba é clicada
 function trocarAba() {
     var cursoEscolhido = this.getAttribute('data-curso');

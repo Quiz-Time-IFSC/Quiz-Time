@@ -109,3 +109,7 @@
    background-color: var(--badge-medio-bg); /*reaproveitando o amarelo dos tokens*/
    color: var(--badge-medio-text);
 }
+
+.oculto {
+   display: none; /*esconde o elemento e libera o espaço dele na página*/
+}

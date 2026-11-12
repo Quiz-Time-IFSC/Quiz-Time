@@ -10,9 +10,19 @@ console.log('Grupos encontrados:', grupos.length);
 
 //função chamada quando uma aba é clicada
 function trocarAba() {
-    //"this" é o botão que recebeu o clique
     var cursoEscolhido = this.getAttribute('data-curso');
-    console.log('Curso escolhido:', cursoEscolhido);
+
+    //passa por cada grupo e decide se ele fica visível ou escondido
+    for (var j = 0; j < grupos.length; j++) {
+        var cursoDoGrupo = grupos[j].getAttribute('data-curso');
+
+        //mostra se a aba é "todos" ou se o curso do grupo é o escolhido
+        if(cursoEscolhido == 'todos' || cursoDoGrupo == cursoEscolhido) {
+            grupos[j].className = 'grupo-curso';
+        } else {
+            grupos[j].className = 'grupo-curso oculto';
+        }
+    }
 }
 
 //liga a função a cada aba: percorre a lista com for

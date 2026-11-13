@@ -115,3 +115,7 @@
 .historico-vazio p {
     margin: 0 0 1.25rem; /*espaço entre a frase e o botão*/
 }
+
+.oculto {/*esconde o elemento (usado pelo filtro de busca)*/
+    display: none; /*o elemento some da tela e não ocupa espaço*/
+}

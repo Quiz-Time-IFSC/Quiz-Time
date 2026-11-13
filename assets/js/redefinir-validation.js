@@ -67,7 +67,7 @@ formRedefinir.addEventListener('submit', function (event) {
         erroConfirmar.textContent = 'Confirme sua nova senha.';
         formularioValido = false;
     } else if(confirmarValor !== senhaValor) {
-        erroConfirmar.textContent = 'As senhas não são iguais';
+        erroConfirmar.textContent = 'As senhas não são iguais.';
         formularioValido = false;
     }
 
@@ -76,6 +76,4 @@ formRedefinir.addEventListener('submit', function (event) {
     }
 
     console.log('Formulário válido (envio real ainda não implementado)');
-})
-
-
+});

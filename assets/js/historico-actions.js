@@ -4,12 +4,13 @@
 //pega o campo de busca e todas as linhas de quiz da tabela
 var campoBusca = document.getElementById('input-busca');
 var linhas = document.querySelectorAll('.linha-quiz'); 
+var selectOrdenacao = document.getElementById('select-ordenacao'); //seletor "ordenar"
 
 //função chamada toda vez que o aluno digita no campo de busca
 function filtrarLinhas() {
     //texto digitado: sem espaços nas pontas e em minúsculas, para "Mod" e "mod" valerem igual
     var termo = campoBusca.value.trim().toLowerCase();
-    
+
     var linhasVisiveis = 0; //conta quantas linhas ficaram à mostra
 
     //passa por cada linha de quiz e decide se ela fica visível ou escondida
@@ -35,5 +36,19 @@ function filtrarLinhas() {
     }
 }
 
+//função chamada quando o aluno escolhe outra opção no seletor "Ordenar"
+function ordenarLinhas() {
+    var criterio = selectOrdenacao.value; //recentes, percentual ou nome
+    console.log('ordenar por:', criterio);
+
+    //mostra o que cada linha guarda nos atributos data-*
+    for(var j= 0; j < linhas.length; j++) {
+        console.log('linha',j,'| ordem:', linhas[j].getAttribute('data-ordem'), '| percentual:', linhas[j].getAttribute('data-percentual'));
+    }
+}
+
 //liga a função ao evento "input", que dispara a cada tecla digitada
 campoBusca.addEventListener('input', filtrarLinhas);
+
+//"change" dispara quando a opção escolhida muda(o "input" é para campos de texto)
+selectOrdenacao.addEventListener('change', ordenarLinhas);

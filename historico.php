@@ -23,7 +23,7 @@
         <p class="text-muted">Resultados definitivos de todos os quizzes respondidos</p> <!--legenda-->
 
         <div class="historico-filtros"> <!--barra com a busca e a ordenação-->
-            <input type="text" id="input-busca" placeholder="buscar quiz..." aria-label="Buscar quiz no histórico"> <!--campo de busca, ainda sem função. o arial-label da um nome para o leitor de tela-->
+            <input type="text" id="input-busca" placeholder="Buscar quiz..." aria-label="Buscar quiz no histórico"> <!--campo de busca, ainda sem função. o arial-label da um nome para o leitor de tela-->
             <select id="select-ordenacao" aria-label="Ordenar histórico"> <!--gancho pro JS ordenar a tabela-->
                 <option value="recentes">Ordenar: Mais recentes</option>
                 <option value="percentual">Ordenar: Maior percentual</option>

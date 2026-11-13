@@ -46,6 +46,11 @@
     border-radius: 8px; /*cantos arredondados*/
 }
 
+.historico-tabela-area:focus {/*quando a caixa recebe o foco do teclado (Tab)*/
+    outline: 2px solid var(--color-primary); /*contorno azul de 2px: mostra onde o teclado está*/
+    outline-offset: 2px; /*afasta o contorno da borda, para não colar na caixa*/
+}
+
 .historico-tabela {/*tabela do histórico*/
     width: 100%; /*ocupa toda a largura da caixa*/
     border-collapse: collapse; /*junta as bordas das células, sem o vão padrão entre elas*/

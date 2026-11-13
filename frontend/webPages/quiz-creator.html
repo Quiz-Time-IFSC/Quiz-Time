@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Criar Quiz - QuizTime IFSC</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <main class="auth-wrap">
+
+        <div class="auth-card">
+
+            
+            <h1 class="auth-title">
+                Criar Quiz
+            </h1>
+
+            <p class="auth-subtitle">
+                Crie um quiz adicionando as atividades que os alunos deverão responder.
+            </p>
+
+            <section>
+
+                <h2>Informações do Quiz</h2>
+
+                <div class="form-group">
+
+                    <label for="titulo">
+                        Título
+                    </label>
+
+                    <input
+                        type="text"
+                        id="titulo"
+                        name="titulo"
+                        placeholder="Ex.: Introdução à Programação"
+                    >
+
+                    <span
+                        id="erro-titulo"
+                        class="mensagem-erro"
+                    ></span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="descricao">
+                        Descrição
+                    </label>
+
+                    <textarea
+                        id="descricao"
+                        name="descricao"
+                        rows="4"
+                        placeholder="Descreva brevemente este quiz."
+                    ></textarea>
+
+                </div>
+
+            </section>
+
+            <section>
+
+                <h2>Atividades</h2>
+
+                <p class="text-muted">
+                    Adicione as atividades que farão parte do quiz.
+                </p>
+
+                <button
+                    type="button"
+                    id="adicionarAtividade"
+                    class="btn btn-primary"
+                >
+                    + Adicionar atividade
+                </button>
+
+                <div id="listaAtividades"></div>
+
+                <div id="semAtividades">
+
+                    <h3>
+                        Nenhuma atividade adicionada
+                    </h3>
+
+                    <p class="text-muted">
+                        Clique em "Adicionar atividade" para começar.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section id="previewSection">
+
+                <h2>Pré-visualização</h2>
+
+                <div id="previewQuiz"></div>
+
+            </section>
+
+            <span
+                id="mensagemQuiz"
+                class="mensagem-erro"
+            ></span>
+
+            <div>
+
+                <button
+                    type="button"
+                    id="visualizarQuiz"
+                    class="btn btn-outline"
+                >
+                    Visualizar
+                </button>
+
+                <button
+                    type="button"
+                    id="salvarQuiz"
+                    class="btn btn-primary"
+                >
+                    Salvar Quiz
+                </button>
+
+            </div>
+
+            <div class="auth-links">
+
+                <a href="home.html">
+                    Voltar para a página inicial
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="../js/quiz-creator.js"></script>
+
+</body>
+
+</html>

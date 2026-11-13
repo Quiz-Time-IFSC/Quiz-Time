@@ -81,7 +81,7 @@
 }
 
 .ranking-tabela .col-num {
-    text-align: right; /*números alinhados á direita ficam mais fáceis de comparar*/
+    text-align: right; /*números alinhados à direita ficam mais fáceis de comparar*/
 }
 
 .ranking-tabela .avatar {/*avatar dentro da célula do aluno*/
@@ -100,7 +100,7 @@
     height: 1.75rem; /*altura igual a largura: circulo perfeito*/
     line-height: 1.75rem; /*mesma altura: centraliza o número na vertical*/
     border-radius: 50%; /*transforma o quadrado em circulo*/
-    color: var(--color-text-main); /*número em cor escura: contyraste alto sobre as 3 cores*/
+    color: var(--color-text-main); /*número em cor escura: contraste alto sobre as 3 cores*/
     font-size: 0.875rem; /*número um pouco menor que o texto normal*/
     font-weight: 700; /*negrito forte*/
     text-align: center; /*centraliza o número na horizontal*/

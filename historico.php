@@ -27,7 +27,7 @@
             <select id="select-ordenacao" aria-label="Ordenar histórico"> <!--gancho pro JS ordenar a tabela-->
                 <option value="recentes">Ordenar: Mais recentes</option>
                 <option value="percentual">Ordenar: Maior percentual</option>
-                <option value="nome">Ordenar: nome do quiz (A-Z)</option>
+                <option value="nome">Ordenar: Nome do quiz (A-Z)</option>
             </select>
         </div>
         <div class="historico-tabela-area" role="region" aria-label="Tabela com o histórico de quizzes" tabindex="0"> <!--caixa da tabela. em tela estreita é ela que rola para o lado, não a página. tabindex permite rolar com o teclado-->

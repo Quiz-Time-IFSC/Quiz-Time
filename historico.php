@@ -39,35 +39,35 @@
                     <th class="col-num">%</th>
                     <th class="col-num">Posição no ranking</th>
                 </tr>
-                <tr>
+                <tr class="linha-quiz">
                     <td class="quiz-nome">Estruturas Condicionais e Laços</td>
                     <td><span class="tag">Lógica de Programação</span></td>
                     <td class="col-num">8/10</td>
                     <td class="col-num pct-alto">80%</td> <!--pct-alto: 70% ou mais, verde-->
                     <td class="col-num posicao">12º de 27</td>
                 </tr>
-                <tr>
+                <tr class="linha-quiz">
                     <td class="quiz-nome">Classes, Objetos e Herança</td>
                     <td><span class="tag">Programação Orientada a Objetos</span></td>
                     <td class="col-num">7/8</td>
                     <td class="col-num pct-alto">88%</td>
                     <td class="col-num posicao">5º de 24</td>
                 </tr>
-                <tr>
+                <tr class="linha-quiz">
                    <td class="quiz-nome">Modelagem Relacional</td>
                    <td><span class="tag">Banco de Dados</span></td>
                    <td class="col-num">9/10</td>
                    <td class="col-num pct-alto">90%</td>
                    <td class="col-num posicao">3º de 29</td>
                 </tr>
-                <tr>
+                <tr class="linha-quiz">
                     <td class="quiz-nome">Criptografia e Boas Práticas</td>
                     <td><span class="tag">Segurança da Informação</span></td>
                     <td class="col-num">5/9</td>
                     <td class="col-num pct-medio">56%</td> <!--pct-medio: de 50 a 69%, laranja-->
                     <td class="col-num posicao">19º de 26</td>
                 </tr>
-                <tr>
+                <tr class="linha-quiz">
                     <td class="quiz-nome">Levantamento de Requisitos</td>
                     <td><span class="tag">Projetos de Sistemas</span></td>
                     <td class="col-num">6/15</td>
@@ -82,5 +82,6 @@
             <a class="btn btn-primary" href="dashboard.php">Ver quizzes disponíveis</a> <!--leva para a lista de quizzes-->
         </section>  
     </main>
+    <script src="assets/js/historico-actions.js" defer></script>
 </body>
 </html>

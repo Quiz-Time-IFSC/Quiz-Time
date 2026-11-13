@@ -39,11 +39,35 @@ function filtrarLinhas() {
 //função chamada quando o aluno escolhe outra opção no seletor "Ordenar"
 function ordenarLinhas() {
     var criterio = selectOrdenacao.value; //recentes, percentual ou nome
-    console.log('ordenar por:', criterio);
 
-    //mostra o que cada linha guarda nos atributos data-*
-    for(var j= 0; j < linhas.length; j++) {
-        console.log('linha',j,'| ordem:', linhas[j].getAttribute('data-ordem'), '| percentual:', linhas[j].getAttribute('data-percentual'));
+    //copia as linhas para uma lista comum, que podemos reordenar
+    var lista = [];
+    for(var j = 0; j < linhas.length; j++) {
+        lista.push(linhas[j]);
+    }
+
+    //sort() reordena a lista usando uma função que compara duas linhas (a e b):
+    //número negativo = "a" vem antes de "b"; positivo = "b" vem antes de "a"
+    lista.sort(function (a, b) {
+        if(criterio == 'percentual') {
+            //maior percentual primeiro: b menos a
+            return Number(b.getAttribute('data-percentual')) - Number(a.getAttribute('data-percentual'));
+        }
+        if(criterio == 'nome') {
+            //ordem alfabética (A-Z), respeitando os acentos do português
+            var nomeA = a.querySelector('.quiz-nome').textContent;
+            var nomeB = b.querySelector('.quiz-nome').textContent;
+            return nomeA.localeCompare(nomeB, 'pt-BR');
+        }
+        //"recentes": a ordem original, guardada em data-ordem (1 é a mais recente)
+        return Number(a.getAttribute('data-ordem')) - Number(b.getAttribute('data-ordem'));
+    });
+
+    //appendChild move a linha para o fim da tabela. repetindo na ordem da lista, a tabela ficou ordenada
+    //a linha de títulos não entra na lista, então continua no topo
+    var tabela = lista[0].parentNode;
+    for(var k = 0; k < lista.length; k++) {
+        tabela.appendChild(lista[k]);
     }
 }
 

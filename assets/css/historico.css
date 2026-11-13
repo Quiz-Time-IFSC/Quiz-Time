@@ -116,6 +116,12 @@
     margin: 0 0 1.25rem; /*espaço entre a frase e o botão*/
 }
 
+.mensagem-sem-resultado {/*aviso de "nenhum quiz encontrado"*/
+    margin-top: 1rem; /*espaço entre a tabela e o aviso*/
+    color: var(--color-text-muted); /*cinza médio*/
+    text-align: center; /*centralizado, como a mensagem do histórico vazio*/
+}
+
 .oculto {/*esconde o elemento (usado pelo filtro de busca)*/
     display: none; /*o elemento some da tela e não ocupa espaço*/
 }

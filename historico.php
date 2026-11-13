@@ -76,6 +76,9 @@
                 </tr>
             </table>
         </div>
+        
+        <p id="mensagem-sem-resultado" class="mensagem-sem-resultado" aria-live="polite"></p> <!--o JS escreve aqui quando a busca não acha nenhum quiz. aria-live faz o leitor de tela avisar a mudança-->
+        
         <section class="historico-vazio"> <!--aparece no lugar da tabela quando o aluno ainda não respondeu nenhum quiz. depois o PHP escolhe qual dos dois mostrar-->
             <h2>Você ainda não respondeu nenhum quiz</h2>
             <p class="text-muted">Quando você finalizar um quiz, o resultado aparece aqui.</p>

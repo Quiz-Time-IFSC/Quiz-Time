@@ -9,6 +9,8 @@ var linhas = document.querySelectorAll('.linha-quiz');
 function filtrarLinhas() {
     //texto digitado: sem espaços nas pontas e em minúsculas, para "Mod" e "mod" valerem igual
     var termo = campoBusca.value.trim().toLowerCase();
+    
+    var linhasVisiveis = 0; //conta quantas linhas ficaram à mostra
 
     //passa por cada linha de quiz e decide se ela fica visível ou escondida
     for(var i = 0; i < linhas.length; i++) {
@@ -18,9 +20,18 @@ function filtrarLinhas() {
         //indexOf devolve -1 quando o termo não aparece dentro do nome
         if(nomeDoQuiz.indexOf(termo) !== -1) {
             linhas[i].className = 'linha-quiz';
+            linhasVisiveis = linhasVisiveis + 1;
         } else {
             linhas[i].className = 'linha-quiz oculto';
         }
+    }
+
+    //se nenhuma linha ficou visível, avisa. senão, limpa o aviso
+    var mensagem = document.getElementById('mensagem-sem-resultado');
+    if(linhasVisiveis == 0) {
+        mensagem.innerHTML = 'Nenhum quiz encontrado.';
+    } else {
+        mensagem.innerHTML = '';
     }
 }
 

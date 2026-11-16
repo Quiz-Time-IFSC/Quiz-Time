@@ -1,7 +1,7 @@
 /*estilos específicos da tela detalhes-quiz.php*/
 .quiz-header {
     background-color: var(--color-surface); /*fundo branco, destaca do fundo da página*/
-    border-bottom: 1px solid var(--color-border); /*linhfina separando do conteúdo*/
+    border-bottom: 1px solid var(--color-border); /*linha fina separando do conteúdo*/
     padding: 1rem 1.5rem; /*respiro em volta da logo*/
 }
 

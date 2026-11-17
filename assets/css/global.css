@@ -96,6 +96,10 @@ small,
     background-color: var(--color-primary-hover); /*escurece o azul quando o mouse passa por cima do botão*/
 }
 
+.btn-danger:hover {
+    background-color: var(--badge-dificil-text); /*vermelho mais escuro ao passar o mouse*/
+}
+
 .btn:focus {
     outline: 2px solid var(--color-primary); /*contorno azul visível ao redor do botão quando selecionado via tab*/
     outline-offset: 2px; /*afasta um pouco o contorno da borda do botão, pra não ficar colado*/

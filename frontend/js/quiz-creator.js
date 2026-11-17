@@ -1129,7 +1129,7 @@ salvarQuiz.addEventListener(
                     "../../backend/cadastro-quiz.php",
                     {
                         method: "POST",
-
+                        credentials: "same-origin",
                         headers: {
                             "Content-Type":
                                 "application/json"

@@ -39,3 +39,10 @@
 .filtros-bar .btn {
     vertical-align: top; /*alinha o botão pelo topo com os selects ao lado*/
 }
+
+/*selo "já respondido" no card do quiz (o aluno já usou a única tentativa)*/
+.badge-respondido {
+    background-color: var(--color-primary-light); /*azul bem claro, o mesmo fundo dos selos azuis do site*/
+    color: var(--color-primary-hover); /*azul escuro #075985: contraste bom sobre o fundo claro*/
+    margin-left: 0.25rem; /*espaço entre o selo e o badge de dificuldade ao lado*/
+}

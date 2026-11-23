@@ -1,3 +1,7 @@
+<?php 
+//temporário: no backend, isso vira uma consulta ao banco (esse aluno já tem tentativa nesse quiz?)
+$jaRespondido = false; //troque para true para ver a tela do aluno que ja fez o quiz
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -11,6 +15,7 @@
 <body>
     <header class="quiz-header">
         <span class="app-logo-mark">Q</span>
+
         <span class="app-logo-text">QuizTime IFSC</span>
     </header>
     
@@ -42,13 +47,21 @@
             </div>
         </div>
 
-        <section class="quiz-acao">
-            <form id="form-iniciar-quiz" method="post" action="responder.php">
-                <input type="hidden" name="csrf_token" value=""> <!--token CSRF: o backend preenche-->
-                <input type="hidden" name="id_quiz" value="12"> <!--fixo por enquanto. o PHP preenche conforme o ?id= da URL-->
-                <button type="submit" id="btn-iniciar-quiz" class="btn btn-primary">Iniciar quiz</button>
-            </form>
-            <p class="alert-security">Atenção: você terá apenas uma tentativa. Sua pontuação entrará no ranking deste quiz.</p>
+            <section class="quiz-acao">
+            <?php if ($jaRespondido): ?>
+            <!--aluno que já fez o quiz: o botão fica desabilitado e o motivo aparece em texto-->
+            <button type="button" id="btn-iniciar-quiz" class="btn btn-primary" disabled aria-describedby="aviso-ja-respondido">Iniciar quiz</button>
+            <a href="resultado.php?id=501" class="btn btn-outline">Ver meu resultado</a> <!--501 fixo por enquanto: é o id da tentativa dele-->
+            <p id="aviso-ja-respondido" class="alert-security" role="note">Você já respondeu este quiz. Cada quiz tem apenas uma tentativa.</p>
+            <?php else: ?>
+                <form id="form-iniciar-quiz" method="post" action="responder.php">
+                    <input type="hidden" name="csrf_token" value=""> <!--token CSRF: o backend preenche-->
+                    <input type="hidden" name="id_quiz" value="12"> <!--fixo por enquanto. o PHP preenche conforme o ?id= da URL-->
+                    <button type="submit" id="btn-iniciar-quiz" class="btn btn-primary">Iniciar quiz</button>
+                </form>
+                <p class="alert-security">Atenção: você terá apenas uma tentativa. Sua pontuação entrará no ranking deste quiz.</p>
+                <p id="erro-iniciar" class="alert-security" role="alert" hidden></p> <!--mensagem de erro ao iniciar: o JS preenche e mostra-->
+            <?php endif; ?>
         </section>
 
         <section class="quiz-regras">

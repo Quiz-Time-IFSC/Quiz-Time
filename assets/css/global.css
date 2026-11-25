@@ -180,3 +180,15 @@ small,
 .quiz-card-meta {
     margin: 0 0 0.9rem; /*espaço abaixo da linha "X questões - Y alunos" */
 }
+
+/*aviso de conscientização (segurança e regras  importantes) - componente do guia*/
+.alert-security {
+    margin: 0.75rem 0 0; /*espaço acima, encostado no bloco de cima*/
+    padding: 0.6rem 0.9rem; /*respiro interno*/
+    background-color: var(--color-warning-bg); /*fundo amarelo suave*/
+    border: 1px solid var(--color-warning); /*contorno laranja fino*/
+    border-radius: 6px; /*cantos arredondados*/
+    color: var(--badge-medio-text); /*laranja escuro*/
+    font-size: 0.875rem; /*um pouco menor que o texto normal*/
+
+}

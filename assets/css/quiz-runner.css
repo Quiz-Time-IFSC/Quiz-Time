@@ -1,21 +1,8 @@
 /*estilos da tela responder.php*/
 
-/*------------------------ cabeçalho: logo a esquerda e "Sair do quiz" a direita ------------------------------*/
+/*------------------------ cabeçalho: as regras ficam no global.css (compartilhado com resultado.php) ------------------------*/
 
-.runner-header {
-    display: flex; /*coloca o logo e o botão lado a lado*/
-    align-items: center; /*centraliza os dois na vertical*/
-    justify-content: space-between; /*logo na esquerda, botão na direita*/
-    padding: 0.75rem 1.5rem;/*espaço interno: cima/baixo 0.75rem, laterais 1.5rem*/
-    background-color: var(--color-surface); /*fundo branco (token do global.css)*/ 
-    border-bottom: 1px solid var(--color-border);/*linha fina separando o cabeçalho do conteúdo*/
-}
 
-.runner-logo {
-    display: flex; /*marca "Q" e nome na mesma linha*/
-    align-items: center;/*alinha a marca com o texto*/
-    gap: 0.5rem;/*espaço entre a marca e o nome*/
-}
 
 /*---------------------------- Área central da tela --------------------------------------*/
 .runner {

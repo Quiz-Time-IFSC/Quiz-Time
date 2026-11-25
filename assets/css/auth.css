@@ -1,4 +1,4 @@
-/*auth.css - estilos específicos da tela de login (tela 1) do QuizTime IFSC*/
+/*auth.css - estilos compartilhados das telas de autenticação (login e cadastro) do QuizTime IFSC*/
 /*este arquivo depende do global.css ja estar carregado antes, pois reaproveita as variáveis de cor definidas no :root de la*/
 .auth-wrap {
     min-height: 100vh; /*a área ocupada, no mínimo, a altura inteira da tela (100% "viewport height"),mesmo se o conteúdo for pequeno*/
@@ -86,6 +86,13 @@
 .auth-links {
     margin-top: 1.5rem; /*espaço entre o botão entrar e o link, pra eles não ficarem colados*/
     text-align: center; /*centraliza o link horizontalmente dentro do card*/
+}
+
+/*linha "não tem conta? criar conta", abaixo do "esqueci minha senha"*/
+.auth-links-cadastro {
+    margin: 0.75rem 0 0; /*só espaço em cima*/
+    font-size: 0.875rem;
+    color: var(--color-text-muted); /*o "não tem conta?" fica cinza. o link continua com a cor do .auth-links a*/
 }
 
 .mensagem-erro {

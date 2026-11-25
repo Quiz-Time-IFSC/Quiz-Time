@@ -94,6 +94,19 @@
     font-weight: 600; /*semi-negrito*/
 }
 
+.linha-separador td {/*célula com as reticências entre 10º e o aluno*/
+    padding: 0.25rem 0.5rem; /*mais baixa que as linhas de aluno, porque não tem informação*/
+    color: var(--color-text-muted); /*cinza médio: é só um aviso discreto*/
+    font-weight: 700; /*negrito, para as reticências não sumirem*/
+    letter-spacing: 0.25rem; /*afasta os 3 pontos uns dos outros*/
+    text-align: center; /*centraliza as reticências na largura toda*/
+}
+
+.ranking-resumo {
+    margin: 0 0 1rem;/*respiro embaixo, antes da tabela*/
+    font-size: 0.875rem; /*texto pequeno, é um complemento da faixa*/
+}
+
 .medalha {/*círculo com a posição, para os 3 primeiros colocados*/
     display: inline-block; /*permite largura e altura num elemento de texto*/
     width: 1.75rem; /*largura do círculo*/

@@ -67,7 +67,7 @@
 .form-group input {
     width: 100%; /*campo ocupa toda a largura disponível dentro do cartão*/
     padding: 0.65rem 0.85rem; /*espaço interno, pra não ficar apertado*/
-    border: 1px solid var(--color-border); /*contorno fino cinza, reaproveitando o token*/
+    border: 1px solid var(--color-border-strong); /*contorno fino cinza, reaproveitando o token*/
     border-radius: 6px;
     font-size: 1rem;
     font-family: inherit; /*usa a mesma fonte do site, em vez da fonte padrão do navegador para inputs*/

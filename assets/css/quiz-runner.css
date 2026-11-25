@@ -41,7 +41,7 @@
 .questao-chip {
     min-width: 2rem;/*área de clique mínima, boa para celular*/
     padding: 0.3rem 0.5rem;/*espaço interno do botão*/
-    border: 1px solid var(--color-border);/*borda fina cinza*/
+    border: 1px solid var(--color-border-strong);/*borda fina cinza*/
     border-radius: 6px;/*cantos arredondados*/
     background-color: var(--color-surface);/*fundo branco*/
     color: var(--color-text-main);/*texto escuro (contraste)*/
@@ -78,7 +78,7 @@
     margin-bottom: 0.6rem; /*espaço entre uma alternativa e a próxima*/
     padding: 0.75rem 1rem; /*espaço interno: área de clique confortável*/
     background-color: var(--color-surface); /*fundo branco*/
-    border: 2px solid var(--color-border); /*borda de 2px, igual a da selecionada, para o bloco não pular ao selecionar*/
+    border: 2px solid var(--color-border-strong); /*borda de 2px, igual a da selecionada, para o bloco não pular ao selecionar*/
     border-radius: 8px; /*cantos arredondados*/
     cursor: pointer; /*mãozinha: o bloco inteiro é clicável */
 }

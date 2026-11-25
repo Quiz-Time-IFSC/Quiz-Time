@@ -27,7 +27,7 @@
 .historico-filtros input,
 .historico-filtros select {/*estilo comum da busca e do seletor*/
     padding: 0.5rem 0.75rem; /*espaço interno*/
-    border: 1px solid var(--color-border); /*borda fina cinza*/
+    border: 1px solid var(--color-border-strong); /*borda fina escura*/
     border-radius: 6px; /*cantos arredondados*/
     background-color: var(--color-surface); /*fundo branco*/
     color: var(--color-text-main); /*texto escuro*/

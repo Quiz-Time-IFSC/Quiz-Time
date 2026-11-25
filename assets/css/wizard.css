@@ -1,7 +1,7 @@
 /* wizard.css
    Estilos do assistente de criação de quiz (professor/criar-quiz.php) */
 .wizard {
-   max-width: 720px; /*coluna central estreita, como no protótipo*/
+   max-width: 720px; /*coluna central estreita*/
    margin: 0 auto; /*centraliza a coluna na tela*/
 }
 
@@ -68,6 +68,7 @@
    margin: 1.5rem 0 0; /*espaço acima do grupo*/
    padding: 0; /*sem respiro interno*/
    border: 0; /*sem moldura*/
+   min-width: 0; /*fieldset vem com min-width: min-content do navegador; sem isto ele não encolhe no celular e empurra o botão "Remover" para fora da tela*/
 }
 
 .campo-grupo legend {
@@ -104,7 +105,7 @@
 /*botões no rodapé da etapa, alinhados à direita*/
 .wizard-acoes {
    display: flex; /*botões lado a lado*/
-   justify-content: flex-end; /*encostados na direita, como no protótipo*/
+   justify-content: flex-end; /*encostados na direita*/
    gap: 0.75rem; /*espaço entre os botões*/
    margin-top: 1.5rem; /*espaço acima dos botões*/
 }
@@ -253,30 +254,6 @@
    list-style: none; /*sem numeração do navegador: o número vem no texto*/
 }
 
-.pergunta-item {
-   margin-bottom: 0.5rem; /*espaço entre os cartões*/
-   padding: 0.75rem 1rem; /*respiro interno*/
-   border: 1px solid var(--color-border); /*contorno discreto*/
-   border-radius: 8px; /*cantos arredondados*/
-   background-color: var(--color-surface); /*fundo branco*/
-}
-
-.pergunta-enunciado {
-   margin: 0 0 0.5rem; /*espaço até as alternativas*/
-   font-weight: 600; /*enunciado em destaque*/
-}
-
-.pergunta-alternativas {
-   margin: 0; /*sem margem extra*/
-   padding: 0; /*sem recuo*/
-   list-style: none; /*sem marcadores: a letra vem no texto*/
-}
-
-.alternativa-correta {
-   color: var(--color-primary-hover); /*a correta aparece em azul escuro*/
-   font-weight: 600; /*e em negrito*/
-}
-
 /*aviso de sucesso depois de adicionar a pergunta*/
 .wizard-status {
    margin: 1rem 0 0; /*espaço acima do aviso*/
@@ -288,30 +265,13 @@
 .editor-acoes {
    display: flex; /*botões lado a lado*/
    flex-wrap: wrap; /*em tela estreita, quebram para a linha de baixo*/
+   justify-content: flex-end; /*botões encostados na direita*/
    gap: 0.75rem; /*espaço entre os botões*/
    margin-top: 1rem; /*espaço acima dos botões*/
 }
 
 .editor-acoes .btn[hidden] {
    display: none; /*o .btn define display e anularia o atributo hidden, então reforçamos aqui*/
-}
-
-/*botões de cada pergunta da lista*/
-.pergunta-acoes {
-   display: flex; /*botões em linha*/
-   flex-wrap: wrap; /*quebram no celular*/
-   gap: 0.5rem; /*espaço entre os botões*/
-   margin-top: 0.75rem; /*espaço depois das alternativas*/
-}
-
-.pergunta-acoes .btn {
-   padding: 0.375rem 0.75rem; /*botões compactos*/
-   font-size: 0.875rem; /*texto pequeno*/
-}
-
-.pergunta-acoes .btn:disabled {
-   opacity: 0.5; /*Subir na primeira e Descer na última: esmaecidos*/
-   cursor: not-allowed;
 }
 
 /*janela de publicação (elemento dialog)*/
@@ -360,6 +320,349 @@
 /*textos digitados pelo professor: palavras muito longas quebram em vez de estourar a tela*/
 .pergunta-enunciado,
 .pergunta-alternativas li,
+#confirmacao-titulo,
 #confirmacao-texto {
    overflow-wrap: anywhere;
+}
+
+/*grade de opções: 2 colunas em tela larga, 1 coluna no celular (os cursos ficam 2x2)*/
+.opcoes-grade {
+   display: grid; /*liga o layout em grade*/
+   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /*cada coluna tem no mínimo 16rem (ou a tela toda, se for menor), e o navegador decide quantas cabem: 2 em tela larga, 1 no celular*/
+   gap: 0.5rem; /*espaço entre os cartões*/
+}
+
+.opcoes-grade .opcao-card {
+   margin-bottom: 0; /*o espaço já vem do gap*/
+}
+
+/*linha ligando uma etapa à seguinte*/
+.etapa-item:not(:last-child)::after {
+   content: ''; /*pseudo-elemento só com a forma da linha, sem texto*/
+   flex: 0 0 2rem; /*linha de 2rem de largura, que não encolhe nem cresce*/
+   height: 2px; /*espessura da linha*/
+   margin-left: 0.5rem; /*espaço entre o texto da etapa e a linha*/
+   background-color: var(--color-border-strong); /*cinza: etapa ainda não concluída*/
+}
+
+.etapa-concluida:not(:last-child)::after {
+   background-color: var(--color-primary); /*linha azul depois de uma etapa já concluída*/
+}
+
+/*celular: as etapas quebram de linha, então as linhas de ligação ficariam soltas; some com elas*/
+@media (max-width: 720px) {
+   .etapa-item:not(:last-child)::after {
+      display: none;
+   }
+}
+
+/*selo "Curso → Disciplina" das etapas 2 e 3*/
+.wizard-trilha {
+   max-width: 100%; /*nunca passa da largura da tela*/
+   margin: 0 0 0.75rem; /*espaço até o título*/
+   overflow-wrap: anywhere; /*nomes longos quebram em vez de estourar no celular*/
+}
+
+/*dica embaixo do grupo de dificuldade*/
+.wizard-dica {
+   margin: 0.5rem 0 0; /*espaço até os cartões de dificuldade*/
+   font-size: 0.875rem; /*texto pequeno*/
+}
+
+/*dificuldade marcada ganha a cor do badge correspondente*/
+.dificuldade-opcoes .opcao-card:has(input[value="facil"]:checked) {
+   border-color: var(--badge-facil-text); /*borda verde escuro*/
+   background-color: var(--badge-facil-bg); /*fundo verde suave*/
+}
+
+.dificuldade-opcoes .opcao-card:has(input[value="medio"]:checked) {
+   border-color: var(--badge-medio-text); /*borda laranja escuro*/
+   background-color: var(--badge-medio-bg); /*fundo amarelo suave*/
+}
+
+.dificuldade-opcoes .opcao-card:has(input[value="dificil"]:checked) {
+   border-color: var(--badge-dificil-text); /*borda vermelho escuro*/
+   background-color: var(--badge-dificil-bg); /*fundo vermelho suave*/
+}
+
+/*botão "+ Criar nova disciplina": parece um link*/
+.btn-link-novo {
+   padding: 0.5rem 0; /*área de clique um pouco maior que o texto*/
+   border: none; /*sem borda de botão*/
+   background: none; /*sem fundo*/
+   color: var(--color-primary-hover); /*azul escuro: contraste AA*/
+   font: inherit; /*mesma fonte da página*/
+   font-size: 0.875rem;
+   font-weight: 600;
+   cursor: pointer;
+}
+
+.btn-link-novo:hover {
+   text-decoration: underline; /*avisa que é clicável*/
+}
+
+.btn-link-novo:focus-visible {
+   outline: 2px solid var(--color-primary); /*foco visível para quem usa teclado*/
+   outline-offset: 2px;
+}
+
+/*campo + botões da nova disciplina na mesma linha (quebram no celular)*/
+.nova-disciplina-linha {
+   display: flex;
+   flex-wrap: wrap; /*no celular os botões descem*/
+   gap: 0.5rem;
+}
+
+.campo .nova-disciplina-linha input[type="text"] {
+   flex: 1 1 12rem; /*o campo cresce, mas nunca fica menor que 12rem*/
+   width: auto; /*anula o width:100% do .campo, para os botões caberem ao lado*/
+   min-width: 0;
+}
+
+/*cabeçalho da lista: "Perguntas do quiz" à esquerda e "N perguntas cadastradas" à direita*/
+.perguntas-cabecalho {
+   display: flex;
+   flex-wrap: wrap; /*no celular a contagem desce para a linha de baixo*/
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 0.25rem 1rem;
+   margin-top: 1.5rem;
+}
+
+.perguntas-cabecalho h2 {
+   margin: 0; /*o espaço vem do cabeçalho*/
+}
+
+/*uma pergunta salva: número, texto e botões de ícone na mesma linha*/
+.pergunta-item {
+   display: flex;
+   flex-wrap: wrap; /*se faltar espaço (celular), os botões descem*/
+   align-items: center;
+   gap: 0.75rem;
+   margin-bottom: 0.5rem;
+   padding: 0.75rem 1rem;
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+   background-color: var(--color-surface);
+}
+
+.pergunta-item-editando {
+   border-color: var(--color-primary); /*pergunta que está no editor: borda azul*/
+   background-color: var(--color-primary-light);
+}
+
+.pergunta-numero {
+   flex: 0 0 auto;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   width: 1.75rem; /*círculo com o número da pergunta*/
+   height: 1.75rem;
+   border-radius: 50%;
+   background-color: var(--color-primary-light);
+   color: var(--color-primary-hover);
+   font-size: 0.8rem;
+   font-weight: 700;
+}
+
+.pergunta-item-editando .pergunta-numero {
+   background-color: var(--color-surface); /*na pergunta destacada o círculo vira branco, para aparecer*/
+}
+
+.pergunta-corpo {
+   flex: 1 1 10rem; /*ocupa o espaço que sobra; abaixo de 10rem os botões descem*/
+   min-width: 0;
+}
+
+.pergunta-enunciado {
+   margin: 0;
+   font-weight: 600;
+   overflow-wrap: anywhere;
+}
+
+.pergunta-meta {
+   margin: 0.125rem 0 0;
+   color: var(--badge-facil-text); /*verde escuro: contraste AA*/
+   font-size: 0.8rem;
+   font-weight: 600;
+}
+
+/*botões de ícone da pergunta*/
+.pergunta-acoes {
+   display: flex;
+   flex: 0 0 auto;
+   gap: 0.25rem;
+   margin-left: auto; /*encosta os botões na direita*/
+}
+
+.pergunta-acoes .btn-icone {
+   min-width: 2.25rem; /*área de clique confortável*/
+   padding: 0.375rem 0.5rem;
+   font-size: 1rem;
+   line-height: 1;
+}
+
+.pergunta-acoes .btn-icone:disabled {
+   opacity: 0.4; /*↑ na primeira e ↓ na última: esmaecidos*/
+   cursor: not-allowed;
+}
+
+/*editor em modo de edição: cartão azul claro, como no protótipo*/
+#editor-pergunta.editor-editando {
+   padding: 0 1rem 1rem;
+   border: 1px solid var(--color-primary);
+   border-radius: 8px;
+   background-color: var(--color-primary-light);
+}
+
+/*alternativa: botão remover compacto (×)*/
+.alternativa-linha .btn {
+   min-width: 2.25rem;
+   padding: 0.5rem; /*substitui o padding antigo do "Remover"*/
+   font-size: 1.1rem;
+   line-height: 1;
+}
+
+/*rodapé da etapa 3: "Salvar rascunho" à esquerda, Voltar e Publicar à direita*/
+.wizard-acoes-rascunho {
+   justify-content: space-between; /*um grupo em cada ponta*/
+   flex-wrap: wrap; /*no celular, o rascunho fica numa linha e os outros descem*/
+}
+
+.wizard-acoes-direita {
+   display: flex;
+   gap: 0.75rem;
+   margin-left: auto; /*no celular, quando quebra de linha, continua encostado na direita*/
+}
+
+/*link "+ Adicionar pergunta": centralizado embaixo da lista, como no protótipo*/
+.nova-pergunta-centro {
+   margin-top: 1rem;
+   text-align: center;
+}
+
+/*texto só para leitor de tela (some da vista, mas continua na página)*/
+.visualmente-oculto {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   margin: -1px;
+   padding: 0;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border: 0;
+}
+
+/*resumo do modal: vira uma caixa com contorno, embaixo das opções*/
+.modal-resumo {
+   margin: 1.25rem 0 0;
+   padding: 0.75rem 1rem;
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+}
+
+/*tela de confirmação: tudo centralizado, como no protótipo*/
+.confirmacao {
+   text-align: center;
+}
+
+.confirmacao-icone {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 4rem;
+   height: 4rem;
+   margin: 1rem auto;
+   border-radius: 50%;
+   background-color: var(--badge-facil-bg); /*verde suave*/
+   color: var(--badge-facil-text); /*verde escuro: contraste AA*/
+   font-size: 2rem;
+   font-weight: 700;
+}
+
+.confirmacao h1 {
+   margin-bottom: 0.5rem;
+}
+
+.confirmacao-quiz {
+   margin: 0 0 0.25rem;
+   font-weight: 600;
+}
+
+/*cartão com o resumo: rótulo à esquerda, valor à direita*/
+.confirmacao-resumo {
+   display: grid;
+   grid-template-columns: auto 1fr;
+   gap: 0.5rem 1rem;
+   margin: 1.5rem 0;
+   padding: 1rem;
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+   text-align: left;
+}
+
+.confirmacao-resumo dt {
+   color: var(--color-text-muted);
+}
+
+.confirmacao-resumo dd {
+   margin: 0;
+   font-weight: 600;
+   overflow-wrap: anywhere;
+}
+
+/*pílula da visibilidade: verde para Público, neutra para Privado*/
+.pill-visibilidade {
+   display: inline-block;
+   padding: 0.125rem 0.625rem;
+   border-radius: 999px;
+   background-color: var(--badge-facil-bg);
+   color: var(--badge-facil-text);
+   font-size: 0.875rem;
+   font-weight: 600;
+}
+
+.pill-visibilidade.pill-privado {
+   border: 1px solid var(--color-border-strong);
+   background-color: var(--color-surface);
+   color: var(--color-text-muted); 
+}
+
+/*botão que ocupa a linha toda (os dois da confirmação)*/
+.btn-bloco {
+   display: block;
+   box-sizing: border-box;
+   width: 100%;
+   margin-top: 0.75rem;
+   text-align: center;
+   text-decoration: none;
+}
+
+/*texto secundário sobre fundo azul claro*/
+.opcao-card:has(input:checked) .opcao-detalhe,
+#editor-pergunta.editor-editando .campo-dica,
+.pergunta-item-editando .pergunta-meta {
+   color: var(--color-primary-hover);
+}
+
+/*celular: o resumo (modal e confirmação) empilha o rótulo em cima do valor; em duas colunas o valor ficava estreito e quebrava "Desenvol-vimento" no meio*/
+@media (max-width: 480px) {
+   .modal-resumo,
+   .confirmacao-resumo {
+      grid-template-columns: 1fr;
+      gap: 0.125rem;
+   }
+
+   .modal-resumo dd,
+   .confirmacao-resumo dd {
+      margin-bottom: 0.5rem;
+   }
+}
+
+/*a bolinha de "marcar a correta" é pequena demais para tocar no celular; aumenta a área*/
+.alternativa-linha input[type="radio"] {
+   width: 1.25rem;
+   height: 1.25rem;
+   flex: 0 0 auto;
 }

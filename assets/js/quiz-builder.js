@@ -3,6 +3,7 @@
 //tudo o que o professor escolhe vai sendo guardado nesse objeto, etapa por etapa
 const quiz = {
     curso: '',
+    cursoNome: '', //nome completo do curso, como aparece no cartão (ex.: "Análise e Desenvolvimento de Sistemas (ADS)")
     disciplina: '',
     titulo: '',
     descricao: '',
@@ -97,11 +98,85 @@ function mostrarDisciplinas(curso) {
 for (let i = 0; i < radiosCurso.length; i++) {
     radiosCurso[i].addEventListener('change', function () {
         quiz.curso = this.value;
+        quiz.cursoNome = this.parentNode.textContent.trim(); //texto do cartão (o label que envolve o radio)
         quiz.disciplina = ''; //a disciplina antiga não vale para o curso novo
         erroEtapa1.hidden = true;
+        fecharFormNovaDisciplina(); //trocou de curso: fecha o formulário de nova disciplina, se estava aberto
         mostrarDisciplinas(this.value);
     });
 }
+
+//NOVA DISCIPLINA (só na memória: quando o backend existir, isso vira um envio ao servidor)
+
+const btnNovaDisciplina = document.getElementById('btn-nova-disciplina');
+const formNovaDisciplina = document.getElementById('form-nova-disciplina');
+const campoNovaDisciplina = document.getElementById('campo-nova-disciplina');
+const erroNovaDisciplina = document.getElementById('erro-nova-disciplina');
+
+//fecha o formulário, limpa o campo e volta a mostrar o botão "+ Criar nova disciplina"
+function fecharFormNovaDisciplina() {
+    formNovaDisciplina.hidden = true;
+    btnNovaDisciplina.hidden = false;
+    campoNovaDisciplina.value = '';
+    erroNovaDisciplina.hidden = true;
+}
+
+btnNovaDisciplina.addEventListener('click', function () {
+    btnNovaDisciplina.hidden = true; //o botão some, o formulário aparece no lugar
+    formNovaDisciplina.hidden = false;
+    campoNovaDisciplina.focus(); //o cursor já vai para o campo
+});
+
+document.getElementById('btn-cancelar-disciplina').addEventListener('click', function () {
+    fecharFormNovaDisciplina();
+    btnNovaDisciplina.focus(); //devolve o foco ao botão que abriu o formulário
+});
+
+//adiciona a disciplina digitada ao curso escolhido e já a deixa marcada
+function salvarNovaDisciplina() {
+    const nome = campoNovaDisciplina.value.trim();
+    const disciplinas = disciplinasPorCurso[quiz.curso];
+
+    if (nome.length < 3) {
+        erroNovaDisciplina.textContent = 'Digite um nome com pelo menos 3 caracteres.';
+        erroNovaDisciplina.hidden = false;
+        campoNovaDisciplina.focus();
+        return;
+    }
+    for (let i = 0; i < disciplinas.length; i++) {
+        if (disciplinas[i].nome.toLowerCase() === nome.toLowerCase()) {
+            erroNovaDisciplina.textContent = 'Este curso já tem uma disciplina com esse nome.';
+            erroNovaDisciplina.hidden = false;
+            campoNovaDisciplina.focus();
+            return;
+        }
+    }
+
+    disciplinas.push({ nome: nome, quizzes: 0 }); //entra na lista, sem nenhum quiz ainda
+    mostrarDisciplinas(quiz.curso); //redesenha a lista, já com a nova
+
+    const radios = listaDisciplinas.querySelectorAll('input[type="radio"]');
+    const novo = radios[radios.length - 1]; //a nova é a última da lista
+    novo.checked = true; //deixa marcada
+    quiz.disciplina = nome; //e guardada
+    erroEtapa1.hidden = true;
+
+    fecharFormNovaDisciplina();
+    novo.focus(); //o professor vê qual ficou selecionada
+}
+
+document.getElementById('btn-salvar-disciplina').addEventListener('click', salvarNovaDisciplina);
+
+//Enter no campo também adiciona (não há <form>, então o Enter não faz nada sozinho)
+campoNovaDisciplina.addEventListener('keydown', function (evento) {
+    if (evento.key === 'Enter') {
+        evento.preventDefault();
+        salvarNovaDisciplina();
+    }
+});
+campoNovaDisciplina.addEventListener('input', function () {
+    erroNovaDisciplina.hidden = true; //voltou a digitar: o erro some
+});
 
 //mostra uma mensagem de erro na etapa 1 e leva o foco para o primeiro campo a corrigir
 function mostrarErroEtapa1(texto, campo) {
@@ -132,13 +207,15 @@ const secoesEtapa = [
 ];
 const itensEtapa = document.querySelectorAll('.etapa-item'); //os três itens do indicador
 
-//mostra só a etapa pedida (1, 2 ou 3) e atualiza o indicador
 function irParaEtapa(numero) {
     for (let i = 0; i < secoesEtapa.length; i++) {
         secoesEtapa[i].hidden = (i + 1 !== numero); //só a etapa pedida fica visível
 
         itensEtapa[i].classList.remove('etapa-atual', 'etapa-concluida');
         itensEtapa[i].removeAttribute('aria-current');
+
+        //etapas que ficaram para trás mostram ✓ no círculo; as outras mostram o número
+        itensEtapa[i].querySelector('.etapa-numero').textContent = (i + 1 < numero) ? '✓' : String(i + 1);
 
         if (i + 1 < numero) {
             itensEtapa[i].classList.add('etapa-concluida'); //etapas que ficaram para trás
@@ -147,6 +224,12 @@ function irParaEtapa(numero) {
             itensEtapa[i].classList.add('etapa-atual'); //etapa de agora
             itensEtapa[i].setAttribute('aria-current', 'step'); //leitor de tela anuncia "etapa atual"
         }
+    }
+
+    //selo "Curso → Disciplina" das etapas 2 e 3 (textContent: seguro, nunca lido como HTML)
+    const trilhas = document.querySelectorAll('.wizard-trilha');
+    for (let i = 0; i < trilhas.length; i++) {
+        trilhas[i].textContent = quiz.cursoNome + ' → ' + quiz.disciplina;
     }
 
     //leva o foco para o título da nova etapa (leitor de tela anuncia onde o professor está)
@@ -240,7 +323,8 @@ function criarLinhaAlternativa() {
     const btnRemover = document.createElement('button');
     btnRemover.type = 'button';
     btnRemover.className = 'btn btn-outline';
-    btnRemover.textContent = 'Remover';
+    btnRemover.textContent = '×'; 
+    btnRemover.title = 'Remover alternativa'; //dica ao passar o mouse
     btnRemover.addEventListener('click', function () {
         linha.remove(); //tira a linha da tela
         atualizarAlternativas();
@@ -360,63 +444,68 @@ function lerPerguntaDoEditor() {
     };
 }
 
-//cria um botão de ação de uma pergunta (Subir, Descer, Editar, Remover)
-function criarBotaoAcao(texto, rotulo, acao, aoClicar) {
+//cria um botão de ícone de uma pergunta (↑ ↓ ✎ 🗑): o aria-label diz ao leitor de tela o que ele faz
+function criarBotaoAcao(icone, rotulo, acao, aoClicar) {
     const botao = document.createElement('button');
     botao.type = 'button';
-    botao.className = 'btn btn-outline';
-    botao.textContent = texto;
-    botao.setAttribute('aria-label', rotulo); //o leitor de tela diz qual pergunta o botão afeta
+    botao.className = 'btn btn-outline btn-icone';
+    botao.textContent = icone;
+    botao.setAttribute('aria-label', rotulo); //o leitor de tela lê o rótulo, não o ícone
+    botao.title = rotulo; //dica que aparece ao passar o mouse
     botao.dataset.acao = acao; //marca o botão para o JS achá-lo depois (data-acao)
     botao.addEventListener('click', aoClicar);
     return botao;
 }
 
-//desenha a lista de perguntas do zero, a partir de quiz.perguntas
+//desenha a lista de perguntas do zero, a partir de quiz.perguntas (uma linha compacta por pergunta)
 function renderizarPerguntas() {
-    listaPerguntas.innerHTML = '';
+    listaPerguntas.textContent = ''; //esvazia a lista antes de desenhar de novo
 
     for (let i = 0; i < quiz.perguntas.length; i++) {
         const pergunta = quiz.perguntas[i];
 
         const item = document.createElement('li');
         item.className = 'pergunta-item';
+        if (i === indiceEmEdicao) {
+            item.classList.add('pergunta-item-editando'); //a pergunta que está no editor fica destacada
+        }
+
+        const numero = document.createElement('span');
+        numero.className = 'pergunta-numero';
+        numero.textContent = i + 1;
+
+        const corpo = document.createElement('div');
+        corpo.className = 'pergunta-corpo';
 
         const enunciado = document.createElement('p');
         enunciado.className = 'pergunta-enunciado';
-        enunciado.textContent = (i + 1) + '. ' + pergunta.enunciado; //textContent: nunca lido como HTML
+        enunciado.textContent = pergunta.enunciado; //textContent: nunca lido como HTML
 
-        const alternativas = document.createElement('ul');
-        alternativas.className = 'pergunta-alternativas';
+        const meta = document.createElement('p');
+        meta.className = 'pergunta-meta';
+        meta.textContent = '✓ Resposta correta definida · ' + pergunta.alternativas.length + ' alternativas';
 
-        for (let j = 0; j < pergunta.alternativas.length; j++) {
-            const alt = document.createElement('li');
-            alt.textContent = LETRAS[j] + ') ' + pergunta.alternativas[j];
-            if (j === pergunta.correta) {
-                alt.className = 'alternativa-correta';
-                alt.textContent += ' (correta)'; //além da cor, o texto indica a correta
-            }
-            alternativas.appendChild(alt);
-        }
+        corpo.appendChild(enunciado);
+        corpo.appendChild(meta);
 
         const acoes = document.createElement('div');
         acoes.className = 'pergunta-acoes';
 
-        const btnSubir = criarBotaoAcao('Subir', 'Subir a pergunta ' + (i + 1), 'subir', function () {
+        const btnSubir = criarBotaoAcao('↑', 'Subir a pergunta ' + (i + 1), 'subir', function () {
             moverPergunta(i, -1);
         });
         btnSubir.disabled = (i === 0); //a primeira não sobe
 
-        const btnDescer = criarBotaoAcao('Descer', 'Descer a pergunta ' + (i + 1), 'descer', function () {
+        const btnDescer = criarBotaoAcao('↓', 'Descer a pergunta ' + (i + 1), 'descer', function () {
             moverPergunta(i, 1);
         });
         btnDescer.disabled = (i === quiz.perguntas.length - 1); //a última não desce
 
-        const btnEditar = criarBotaoAcao('Editar', 'Editar a pergunta ' + (i + 1), 'editar', function () {
+        const btnEditar = criarBotaoAcao('✎', 'Editar a pergunta ' + (i + 1), 'editar', function () {
             editarPergunta(i);
         });
 
-        const btnRemover = criarBotaoAcao('Remover', 'Remover a pergunta ' + (i + 1), 'remover', function () {
+        const btnRemover = criarBotaoAcao('🗑', 'Remover a pergunta ' + (i + 1), 'remover', function () {
             removerPergunta(i);
         });
 
@@ -425,25 +514,48 @@ function renderizarPerguntas() {
         acoes.appendChild(btnEditar);
         acoes.appendChild(btnRemover);
 
-        item.appendChild(enunciado);
-        item.appendChild(alternativas);
+        item.appendChild(numero);
+        item.appendChild(corpo);
         item.appendChild(acoes);
         listaPerguntas.appendChild(item);
     }
 
-    contagemPerguntas.textContent = '(' + quiz.perguntas.length + ')';
-    mensagemSemPerguntas.hidden = (quiz.perguntas.length > 0); //some a mensagem quando há perguntas
+    const total = quiz.perguntas.length;
+    contagemPerguntas.textContent = total + (total === 1 ? ' pergunta cadastrada' : ' perguntas cadastradas');
+    mensagemSemPerguntas.hidden = (total > 0); //some a mensagem quando há perguntas
+    atualizarEditor(); //e confere se o editor deve aparecer ou ficar escondido
 }
 
 //EDITAR, REMOVER E MOVER PERGUNTAS
 
 const tituloEditor = document.getElementById('titulo-editor');
 const tituloListaPerguntas = document.getElementById('titulo-lista-perguntas');
+const editorPergunta = document.getElementById('editor-pergunta'); //caixa do editor (ganha destaque quando está editando)
 const btnAddPergunta = document.getElementById('btn-add-pergunta');
 const btnCancelarEdicao = document.getElementById('btn-cancelar-edicao');
 const erroPublicar = document.getElementById('erro-publicar');
 
 let indiceEmEdicao = -1; //-1 = criando pergunta nova. 0, 1, 2... = editando essa pergunta
+
+let criandoNova = false; //true quando o professor abriu o editor pelo "+ Adicionar pergunta"
+
+const btnNovaPergunta = document.getElementById('btn-nova-pergunta');
+const areaNovaPergunta = document.getElementById('area-nova-pergunta');
+
+//decide o que aparece: o editor (sem perguntas, editando ou criando) ou só o link "+ Adicionar pergunta"
+function atualizarEditor() {
+    const mostrar = (quiz.perguntas.length === 0 || indiceEmEdicao !== -1 || criandoNova);
+    editorPergunta.hidden = !mostrar;
+    areaNovaPergunta.hidden = mostrar; //o link some enquanto o editor está aberto
+    //"Cancelar" só faz sentido se há para onde voltar (editando, ou já existem perguntas)
+    btnCancelarEdicao.hidden = (quiz.perguntas.length === 0 && indiceEmEdicao === -1);
+}
+
+btnNovaPergunta.addEventListener('click', function () {
+    criandoNova = true;
+    atualizarEditor();
+    campoEnunciado.focus(); //o cursor já vai para o enunciado
+});
 
 //sai do modo de edição e deixa o editor pronto para uma pergunta nova
 function cancelarEdicao() {
@@ -453,14 +565,17 @@ function cancelarEdicao() {
     indiceEmEdicao = -1;
     resetarEditor();
     tituloEditor.textContent = 'Nova pergunta';
-    btnAddPergunta.textContent = '+ Adicionar pergunta ao quiz';
+    btnAddPergunta.textContent = 'Salvar pergunta';
     btnCancelarEdicao.hidden = true;
+    editorPergunta.classList.remove('editor-editando'); //tira o destaque do editor
+    renderizarPerguntas(); //e da pergunta na lista
 }
 
 //joga a pergunta escolhida de volta no editor para o professor alterar
 function editarPergunta(indice) {
     const pergunta = quiz.perguntas[indice];
     indiceEmEdicao = indice;
+    criandoNova = false; //editar uma existente substitui o que estava sendo digitado como nova
 
     campoEnunciado.value = pergunta.enunciado;
     listaAlternativas.innerHTML = '';
@@ -474,8 +589,10 @@ function editarPergunta(indice) {
     }
     atualizarAlternativas();
 
-    tituloEditor.textContent = 'Editando a pergunta ' + (indice + 1);
-    btnAddPergunta.textContent = 'Salvar alterações';
+    tituloEditor.textContent = 'Pergunta ' + (indice + 1) + ' — editando';
+    btnAddPergunta.textContent = 'Salvar pergunta'; //o mesmo texto do modo "nova pergunta"
+    editorPergunta.classList.add('editor-editando'); //destaca o editor
+    renderizarPerguntas(); //destaca a pergunta na lista
     btnCancelarEdicao.hidden = false;
     erroEtapa3.hidden = true;
     statusPergunta.textContent = '';
@@ -483,6 +600,14 @@ function editarPergunta(indice) {
 }
 
 btnCancelarEdicao.addEventListener('click', function () {
+    if (criandoNova) {
+        criandoNova = false; //cancelou uma pergunta nova: fecha o editor sem salvar
+        resetarEditor();
+        atualizarEditor();
+        statusPergunta.textContent = 'Nova pergunta cancelada.';
+        btnNovaPergunta.focus(); //devolve o foco ao link que abriu o editor
+        return;
+    }
     cancelarEdicao();
     statusPergunta.textContent = 'Edição cancelada.';
 });
@@ -532,6 +657,7 @@ btnAddPergunta.addEventListener('click', function () {
         mensagem = 'Pergunta ' + (indiceEmEdicao + 1) + ' atualizada.';
     }
 
+    criandoNova = false; //salvou: o editor volta a se esconder
     renderizarPerguntas();
     cancelarEdicao(); //se estava editando, volta ao modo "nova pergunta"
     resetarEditor(); //editor limpo para a próxima
@@ -539,7 +665,12 @@ btnAddPergunta.addEventListener('click', function () {
     erroEtapa3.hidden = true;
     erroPublicar.hidden = true;
     statusPergunta.textContent = mensagem;
-    campoEnunciado.focus();
+        //se o editor continua aberto (ainda sem perguntas), foca o enunciado; senão, foca o link "+ Adicionar pergunta"
+    if (!editorPergunta.hidden) {
+        campoEnunciado.focus();
+    } else {
+        btnNovaPergunta.focus();
+    }
 });
 
 //quando o professor volta a digitar, o aviso de sucesso antigo some
@@ -568,6 +699,11 @@ document.getElementById('btn-continuar-3').addEventListener('click', function ()
     abrirModalPublicacao(); //tudo certo: abre a janela de publicação
 });
 
+//"Salvar rascunho": PROVISÓRIO, só no front-end. quando o backend existir, isso vira um envio ao servidor
+document.getElementById('btn-rascunho').addEventListener('click', function () {
+    document.getElementById('status-rascunho').textContent = 'Rascunho salvo.';
+});
+
 renderizarPerguntas(); //estado inicial: lista vazia com a mensagem
 
 //MODAL DE PUBLICAÇÃO
@@ -584,13 +720,13 @@ const rotulosDificuldade = {
 
 //preenche o resumo com o que o professor montou e abre a janela
 function abrirModalPublicacao() {
-    document.getElementById('resumo-curso').textContent = quiz.curso;
-    document.getElementById('resumo-disciplina').textContent = quiz.disciplina;
-    document.getElementById('resumo-titulo').textContent = quiz.titulo;
-    document.getElementById('resumo-dificuldade').textContent = rotulosDificuldade[quiz.dificuldade];
+    //o texto do Público cita o curso completo (textContent: seguro, nunca lido como HTML)
+    document.getElementById('descricao-publico').textContent =
+        'Qualquer aluno matriculado em ' + quiz.cursoNome + ' poderá visualizar e responder este quiz.';
 
-    const total = quiz.perguntas.length;
-    document.getElementById('resumo-perguntas').textContent = total + (total === 1 ? ' pergunta' : ' perguntas');
+    document.getElementById('resumo-titulo').textContent = quiz.titulo;
+    document.getElementById('resumo-curso-disciplina').textContent = quiz.cursoNome + ' · ' + quiz.disciplina;
+    document.getElementById('resumo-perguntas').textContent = quiz.perguntas.length;
 
     modalPublicacao.showModal(); //abre como janela modal: prende o foco dentro dela e escurece o fundo
 }
@@ -630,15 +766,24 @@ function mostrarConfirmacao() {
         secoesEtapa[i].hidden = true; //esconde as três etapas
         itensEtapa[i].classList.remove('etapa-atual');
         itensEtapa[i].classList.add('etapa-concluida'); //as três etapas aparecem como concluídas
+        itensEtapa[i].querySelector('.etapa-numero').textContent = '✓'; //as três mostram ✓
         itensEtapa[i].removeAttribute('aria-current');
     }
     document.querySelector('.wizard-cancelar').hidden = true; //não faz mais sentido "cancelar"
 
-    const total = quiz.perguntas.length;
-    const rotuloVisibilidade = (quiz.visibilidade === 'publico') ? 'Público' : 'Privado';
-    document.getElementById('confirmacao-texto').textContent =
-        '"' + quiz.titulo + '" foi criado com ' + total + (total === 1 ? ' pergunta' : ' perguntas') +
-        ' e está como ' + rotuloVisibilidade + '.';
+    //título, frase e cartão-resumo (textContent: tudo seguro, nunca lido como HTML)
+    const publico = (quiz.visibilidade === 'publico');
+    document.getElementById('confirmacao-titulo').textContent = quiz.titulo;
+    document.getElementById('confirmacao-texto').textContent = publico
+        ? 'Os alunos já podem responder este quiz'
+        : 'Apenas os alunos que você convidar poderão responder este quiz';
+    document.getElementById('confirmacao-curso').textContent = quiz.cursoNome;
+    document.getElementById('confirmacao-disciplina').textContent = quiz.disciplina;
+    document.getElementById('confirmacao-perguntas').textContent = quiz.perguntas.length;
+
+    const pill = document.getElementById('confirmacao-visibilidade');
+    pill.textContent = publico ? 'Público' : 'Privado';
+    pill.classList.toggle('pill-privado', !publico); //Privado ganha a cor neutra
 
     confirmacao.hidden = false;
     const titulo = confirmacao.querySelector('h1');

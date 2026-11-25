@@ -10,13 +10,17 @@
     <link rel="stylesheet" href="../assets/css/wizard.css"> <!--estilos específicos do assistente de criação-->
 </head>
 <body>
-    <header class="professor-header">
-        <span class="app-logo-mark">Q</span> <!--selo azul, igual ao do aluno-->
-        <span class="app-logo-text">QuizTime IFSC</span>
-        <span class="tag">Instrutor</span> <!--selo que identifica o perfil, como no protótipo-->
-        <span class="professor-usuario">Prof. Marcos André</span> <!--nome fixo por enquanto. o PHP vai preencher depois com a sessão-->
+    <header class="app-header">
+        <a href="meus-quizzes.php" class="app-logo">
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </a>
+        <span class="tag">Instrutor</span>
+        <div class="app-header-direita">
+            <span class="app-usuario-nome">Prof. Marcos André</span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Prof. Marcos André">MA</span>
+        </div>
     </header>
-
     <main class="professor-content wizard">
         <a href="meus-quizzes.php" class="wizard-cancelar">&larr; Cancelar criação</a>
 
@@ -34,16 +38,30 @@
 
             <fieldset class="campo-grupo">
                 <legend>Selecione o curso</legend>
-                <label class="opcao-card"><input type="radio" name="curso" value="ADS"> Análise e Desenvolvimento de Sistemas (ADS)</label>
-                <label class="opcao-card"><input type="radio" name="curso" value="Ciência da Computação"> Ciência da Computação</label>
-                <label class="opcao-card"><input type="radio" name="curso" value="Informática para Internet"> Informática para Internet (CTII)</label>
-                <label class="opcao-card"><input type="radio" name="curso" value="Gestão da TI"> Gestão da Tecnologia da Informação</label>
+                <div class="opcoes-grade"> <!--grade de 2 colunas: os cursos ficam 2x2-->
+                    <label class="opcao-card"><input type="radio" name="curso" value="ADS"> Análise e Desenvolvimento de Sistemas (ADS)</label>
+                    <label class="opcao-card"><input type="radio" name="curso" value="Ciência da Computação"> Ciência da Computação</label>
+                    <label class="opcao-card"><input type="radio" name="curso" value="Informática para Internet"> Informática para Internet (CTII)</label>
+                    <label class="opcao-card"><input type="radio" name="curso" value="Gestão da TI"> Gestão da Tecnologia da Informação</label>
+                </div>
             </fieldset>
 
             <!--disciplinas do curso escolhido: o JS preenche a lista e mostra este grupo-->
             <fieldset id="grupo-disciplina" class="campo-grupo" hidden>
                 <legend id="legenda-disciplina">Selecione a disciplina</legend>
                 <div id="lista-disciplinas"></div>
+
+                <button type="button" id="btn-nova-disciplina" class="btn-link-novo">+ Criar nova disciplina para este curso</button>
+
+                <div id="form-nova-disciplina" class="campo nova-disciplina" hidden> <!--aparece ao clicar no botão acima-->
+                    <label for="campo-nova-disciplina">Nome da nova disciplina</label>
+                    <div class="nova-disciplina-linha">
+                        <input type="text" id="campo-nova-disciplina" maxlength="80" autocomplete="off">
+                        <button type="button" id="btn-salvar-disciplina" class="btn btn-primary">Adicionar</button>
+                        <button type="button" id="btn-cancelar-disciplina" class="btn btn-outline">Cancelar</button>
+                    </div>
+                    <p id="erro-nova-disciplina" class="wizard-erro" role="alert" hidden></p>
+                </div>
             </fieldset>
 
             <p id="erro-etapa-1" class="wizard-erro" role="alert" hidden></p> <!--mensagem de erro da etapa 1-->
@@ -56,6 +74,7 @@
 
                 <!--ETAPA 2: informações do quiz (começa escondida, o JS mostra)-->
         <section id="wizard-step-2" class="wizard-etapa" hidden>
+            <p class="tag wizard-trilha"></p> <!--selo "Curso → Disciplina": o JS preenche com o que foi escolhido na etapa 1-->
             <h1>Informações do quiz</h1>
             <p class="text-muted">Dê um título ao quiz e escolha o nível de dificuldade.</p>
 
@@ -76,7 +95,9 @@
                     <label class="opcao-card"><input type="radio" name="dificuldade" value="medio"> Médio</label>
                     <label class="opcao-card"><input type="radio" name="dificuldade" value="dificil"> Difícil</label>
                 </div>
-            </fieldset>
+            </fieldset> 
+
+            <p class="campo-dica wizard-dica">A dificuldade ajuda os alunos a escolherem quizzes adequados ao seu nível.</p>
 
             <p id="erro-etapa-2" class="wizard-erro" role="alert" hidden></p>
 
@@ -88,13 +109,23 @@
 
                 <!--ETAPA 3: perguntas-->
         <section id="wizard-step-3" class="wizard-etapa" hidden>
+            <p class="tag wizard-trilha"></p> <!--mesmo selo, repetido na etapa 3-->
             <h1>Perguntas</h1>
             <p class="text-muted">Escreva a pergunta, preencha as alternativas e marque a correta.</p>
 
             <!--lista das perguntas já adicionadas ao quiz-->
-            <h2 id="titulo-lista-perguntas">Perguntas do quiz <span id="contagem-perguntas" class="campo-dica">(0)</span></h2>
+            <div class="perguntas-cabecalho"> <!--título à esquerda, contagem à direita-->
+                <h2 id="titulo-lista-perguntas">Perguntas do quiz</h2>
+                <span id="contagem-perguntas" class="campo-dica">0 perguntas cadastradas</span>
+            </div>
             <p id="mensagem-sem-perguntas" class="text-muted">Nenhuma pergunta adicionada ainda.</p>
             <ol id="lista-perguntas" class="lista-perguntas"></ol>
+
+            <p id="status-pergunta" class="wizard-status" role="status"></p> <!--aviso de pergunta adicionada/removida, lido pelo leitor de tela-->
+
+            <div id="area-nova-pergunta" class="nova-pergunta-centro"> <!--com perguntas salvas, o editor fica escondido e este link o abre-->
+                <button type="button" id="btn-nova-pergunta" class="btn-link-novo">+ Adicionar pergunta</button>
+            </div>
 
             <div id="editor-pergunta">
                 <h2 id="titulo-editor" class="editor-titulo">Nova pergunta</h2>
@@ -104,77 +135,89 @@
                 </div>
 
                 <fieldset class="campo-grupo">
-                    <legend>Alternativas <span class="campo-dica">(de 2 a 5, marque a correta)</span></legend>
+                    <legend>Alternativas <span class="campo-dica">(marque a correta)</span></legend>
                     <div id="lista-alternativas"></div> <!--o JS monta as linhas-->
                     <button type="button" id="btn-add-alternativa" class="btn btn-outline">+ Adicionar alternativa</button>
+                    <p class="campo-dica wizard-dica">Mínimo de 2 e máximo de 5 alternativas por pergunta</p>
                 </fieldset>
 
                 <p id="erro-etapa-3" class="wizard-erro" role="alert" hidden></p>
 
-                <p id="status-pergunta" class="wizard-status" role="status"></p> <!--aviso de pergunta adicionada, lido pelo leitor de tela-->
-
                 <div class="editor-acoes">
-                    <button type="button" id="btn-add-pergunta" class="btn btn-primary">+ Adicionar pergunta ao quiz</button>
-                    <button type="button" id="btn-cancelar-edicao" class="btn btn-outline" hidden>Cancelar edição</button>
+                    <button type="button" id="btn-cancelar-edicao" class="btn btn-outline" hidden>Cancelar</button>
+                    <button type="button" id="btn-add-pergunta" class="btn btn-primary">Salvar pergunta</button>
                 </div>
 
             </div>
 
             <p id="erro-publicar" class="wizard-erro" role="alert" hidden></p>
 
-            <div class="wizard-acoes">
-                <button type="button" id="btn-voltar-3" class="btn btn-outline">&larr; Voltar</button>
-                <button type="button" id="btn-continuar-3" class="btn btn-primary">Revisar e publicar &rarr;</button>
+            <p id="status-rascunho" class="wizard-status" role="status"></p> <!--aviso do "Salvar rascunho"-->
+
+            <div class="wizard-acoes wizard-acoes-rascunho">
+                <button type="button" id="btn-rascunho" class="btn btn-outline">Salvar rascunho</button>
+                <div class="wizard-acoes-direita"> <!--Voltar e Publicar ficam juntos, à direita-->
+                    <button type="button" id="btn-voltar-3" class="btn btn-outline">&larr; Voltar</button>
+                    <button type="button" id="btn-continuar-3" class="btn btn-primary">Publicar quiz</button>
+                </div>
             </div>
         </section>
 
         <!--MODAL DE PUBLICAÇÃO: janela nativa (dialog), aberta pelo JS-->
         <dialog id="modal-publicacao" class="modal" aria-labelledby="modal-titulo">
             <h2 id="modal-titulo">Publicar quiz</h2>
-            <p class="text-muted">Confira o resumo e escolha quem poderá ver este quiz.</p>
-
-            <dl class="modal-resumo">
-                <dt>Curso</dt>
-                <dd id="resumo-curso"></dd>
-                <dt>Disciplina</dt>
-                <dd id="resumo-disciplina"></dd>
-                <dt>Título</dt>
-                <dd id="resumo-titulo"></dd>
-                <dt>Dificuldade</dt>
-                <dd id="resumo-dificuldade"></dd>
-                <dt>Perguntas</dt>
-                <dd id="resumo-perguntas"></dd>
-            </dl>
+            <p class="text-muted">Defina quem pode acessar este quiz</p>
 
             <fieldset class="campo-grupo">
-                <legend>Visibilidade</legend>
+                <legend class="visualmente-oculto">Visibilidade do quiz</legend> <!--só para leitor de tela: o protótipo não mostra este título-->
                 <label class="opcao-card">
-                    <input type="radio" name="visibilidade" value="privado" checked>
-                    <strong>Privado</strong>
-                    <span class="opcao-detalhe">Não aparece na lista dos alunos.</span>
+                    <input type="radio" name="visibilidade" value="publico" checked> <!--Público vem marcado, como no protótipo-->
+                    <strong>Público</strong>
+                    <span id="descricao-publico" class="opcao-detalhe"></span> <!--o JS escreve o nome do curso-->
                 </label>
                 <label class="opcao-card">
-                    <input type="radio" name="visibilidade" value="publico">
-                    <strong>Público</strong>
-                    <span class="opcao-detalhe">Aparece para os alunos do curso.</span>
+                    <input type="radio" name="visibilidade" value="privado">
+                    <strong>Privado</strong>
+                    <span class="opcao-detalhe">Apenas os alunos que você convidar individualmente terão acesso a este quiz.</span>
                 </label>
             </fieldset>
 
+            <dl class="modal-resumo">
+                <dt>Quiz</dt>
+                <dd id="resumo-titulo"></dd>
+                <dt>Curso · Disciplina</dt>
+                <dd id="resumo-curso-disciplina"></dd>
+                <dt>Perguntas cadastradas</dt>
+                <dd id="resumo-perguntas"></dd>
+            </dl>
+
             <div class="wizard-acoes">
                 <button type="button" id="btn-cancelar-publicacao" class="btn btn-outline">Cancelar</button>
-                <button type="button" id="btn-confirmar-publicacao" class="btn btn-primary">Publicar quiz</button>
+                <button type="button" id="btn-confirmar-publicacao" class="btn btn-primary">Confirmar publicação &rarr;</button>
             </div>
         </dialog>
 
-        <!--TELA DE CONFIRMAÇÃO: aparece depois de publicar (o JS mostra)-->
-        <section id="wizard-confirmacao" class="wizard-etapa" hidden>
-            <h1>Quiz criado com sucesso!</h1>
+                <!--TELA DE CONFIRMAÇÃO: aparece depois de publicar (o JS mostra e preenche)-->
+        <section id="wizard-confirmacao" class="wizard-etapa confirmacao" hidden>
+            <div class="confirmacao-icone" aria-hidden="true">✓</div> <!--decorativo: o título já diz que deu certo-->
+            <h1>Quiz publicado com sucesso!</h1>
+            <p id="confirmacao-titulo" class="confirmacao-quiz"></p>
             <p id="confirmacao-texto" class="text-muted"></p>
 
-            <div class="wizard-acoes">
-                <a href="meus-quizzes.php" class="btn btn-outline">Ver meus quizzes</a>
-                <a href="criar-quiz.php" class="btn btn-primary">Criar outro quiz</a>
-            </div>
+            <dl class="confirmacao-resumo">
+                <dt>Curso</dt>
+                <dd id="confirmacao-curso"></dd>
+                <dt>Disciplina</dt>
+                <dd id="confirmacao-disciplina"></dd>
+                <dt>Perguntas</dt>
+                <dd id="confirmacao-perguntas"></dd>
+                <dt>Visibilidade</dt>
+                <dd><span id="confirmacao-visibilidade" class="pill-visibilidade"></span></dd>
+            </dl>
+
+            <!--PROVISÓRIO: os dois levam a Meus quizzes. quando o backend existir, "Ver quiz publicado" vai para a página do quiz criado-->
+            <a href="meus-quizzes.php" class="btn btn-primary btn-bloco">Ver quiz publicado</a>
+            <a href="meus-quizzes.php" class="btn btn-outline btn-bloco">Voltar para Meus Quizzes</a>
         </section>
     </main>
 

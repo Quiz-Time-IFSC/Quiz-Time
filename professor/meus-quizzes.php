@@ -10,12 +10,27 @@
 <link rel="stylesheet" href="../assets/css/professor.css">
 </head>
 <body>
-     <header class="professor-header">
-        <span class="app-logo-mark">Q</span> <!--selo azul, igual ao do aluno-->
-        <span class="app-logo-text">QuizTime IFSC</span>
-        <span class="tag">Instrutor</span> <!--selo que identifica o perfil, como no protótipo-->
-        <span class="professor-usuario">Prof. Marcos André</span> <!--nome fixo por enquanto. o PHP vai preencher depois com a sessão-->
+    <header class="app-header">
+        <a href="meus-quizzes.php" class="app-logo"> <!--o logo leva para a tela inicial do professor-->
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </a>
+        <span class="tag">Instrutor</span>
+        <div class="app-header-direita">
+            <span class="app-usuario-nome">Prof. Marcos André</span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Prof. Marcos André">MA</span> <!--duas classes: o círculo do global + a cor escura-->
+        </div>
     </header>
+
+    <div class="app-layout">
+        <nav class="app-sidebar" aria-label="Menu do instrutor">
+            <ul>
+                <li><a href="#">Dashboard</a></li> <!--ainda sem tela: destino a definir-->
+                <li><a href="meus-quizzes.php" aria-current="page">Meus Quizzes</a></li>
+                <li><a href="#">Alunos</a></li> <!--ainda sem tela: destino a definir-->
+                <li><a href="#">Perfil</a></li> <!--ainda sem tela: destino a definir-->
+            </ul>
+        </nav>
 
     <main class="professor-content">
         <h1>Meus quizzes</h1>
@@ -113,6 +128,7 @@
             </article>
         </section>
     </main>
+    </div>
     <script src="../assets/js/professor-actions.js" defer></script> <!--../ por causa da pasta professor/; defer espera o HtML carregar antes de rodar-->
 </body>
 </html>

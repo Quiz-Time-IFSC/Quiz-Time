@@ -1,21 +1,9 @@
 /* professor.css
    Estilos das telas do instrutor (meus-quizzes e wizard de criação) */
-.professor-header {
-   background-color: var(--color-surface); /*fundo branco, igual ao topbar do aluno*/
-   border-bottom: 1px solid var(--color-border); /*linha fina separando do conteúdo*/
-   padding: 1rem 1.5rem; /*respiro interno*/
-   margin-bottom: 1.5rem; /*espaço até o conteúdo*/
-}
-
-.professor-usuario {
-   display: block; /*desce para a linha de baixo em telas estreitas, sem quebrar o layout*/
-   margin-top: 0.5rem; /*separa do logo*/
-   font-size: 0.875rem; /*tamanho de texto "meta"*/
-   font-weight: 600; /*destaca o nome*/
-}
-
 .professor-content {
-   padding: 0 1.5rem 2rem; /*respiro nas laterais e embaixo, igual ao .dashboard-content do aluno*/
+   flex: 1; /*na tela com menu lateral, ocupa o espaço que sobra ao lado dele*/
+   min-width: 0; /*deixa o conteúdo encolher sem estourar a tela*/
+   padding: 1.5rem 1.5rem 2rem; /*o espaço de cima antes vinha da margem do cabeçalho*/
 }
 
 .btn-criar {

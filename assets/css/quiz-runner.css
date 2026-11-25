@@ -104,3 +104,23 @@
     margin-left: auto; /*empurra próxima e enviar para a direita. Anterior fica na esquerda*/
 }
 
+/*grupo do canto direito do cabeçalho: avatar + botão sair*/
+.runner-header-direita {
+    display: flex; /*avatar e botão lado a lado*/
+    align-items: center; /*alinha os dois na vertical*/
+    gap: 0.75rem; /*espaço entre eles*/
+}
+
+/*botão "Sair do quiz": contorno vermelho, como no protótipo (ação que descarta o progresso)*/
+.btn-sair {
+    background-color: transparent; /*sem preenchimento*/
+    border: 1px solid var(--badge-dificil-text); /*contorno vermelho escuro*/
+    color: var(--badge-dificil-text); /*texto vermelho escuro: contraste AA sobre o fundo branco*/
+    padding: 0.4rem 0.9rem; /*mais compacto que o botão padrão*/
+    font-size: 0.875rem; /*texto pequeno, como os atalhos do cabeçalho*/
+}
+
+.btn-sair:hover {
+    background-color: var(--color-error-bg); /*fundo vermelho suave ao passar o mouse*/
+}
+

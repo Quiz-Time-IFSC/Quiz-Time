@@ -14,7 +14,10 @@
             <span class="app-logo-mark">Q</span>
             <span class="app-logo-text">QuizTime IFSC</span>
         </div>
-        <a href="dashboard.php" class="btn btn-outline">Sair do quiz</a>
+        <div class="runner-header-direita"> <!--avatar e botão sair, lado a lado no canto direito-->
+            <span class="avatar-usuario" role="img" aria-label="Rafael Agra">RF</span>
+            <a href="dashboard.php" class="btn btn-sair"><span aria-hidden="true">&times;</span> Sair do quiz</a> <!--o × é decorativo: o leitor de tela lê só "Sair do quiz"-->
+        </div>
     </header>
 
     <main class="runner">
@@ -34,7 +37,7 @@
             <div id="aviso-tempo" aria-live="assertive"></div> <!--o timer.js escreve aqui o aviso de tempo esgotado; aria-live faz o eleitor de tela avisar na hora-->
         </section>
 
-        <form id="form-quiz" method="post" action="resultado.php"> <!--destino ainda a definir com o backend-->
+        <form id="form-quiz" method="post" action="resultado.php" autocomplete="off"> <!--off: o navegador não restaura os campos marcados ao voltar/recarregar, porque quem manda no que está marcado é o JS-->
             <input type="hidden" id="campo-csrf" name="csrf_token" value="a8f9c1d2e3b4"> <!--valor de teste: o backend preenche-->
             <input type="hidden" id="campo-quiz" name="id_quiz" value="12"> <!--fixo por enquanto-->
             <input type="hidden" id="campo-tentativa" name="tentativa_id" value="854"> <!--valor de teste: o backend preenche-->

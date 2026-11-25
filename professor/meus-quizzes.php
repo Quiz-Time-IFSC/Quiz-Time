@@ -44,8 +44,15 @@
                 <p class="quiz-meta">10 perguntas - 27 alunos responderam - público</p>
                 <div class="quiz-acoes">
                     <span class="badge badge-publicado">Publicado</span>
-                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <button type="button" class="btn btn-outline" disabled aria-describedby="bloqueado-1">Editar</button> <!--desabilitado: o quiz já tem respostas. o aria-describedby liga o botão ao texto de explicação logo abaixo-->
                     <a href="#" class="btn btn-outline">Ver resultados</a>
+                    <button type="button" class="btn btn-danger btn-desativar">Desativar</button> <!--desativar tira o quiz da vista dos alunos, sem apagar o histórico deles-->
+                </div>
+                <p id="bloqueado-1" class="quiz-bloqueado">Edição bloqueada: este quiz já tem respostas de alunos.</p> <!--visível para todos, porque um botão desabilitado não recebe foco e o leitor de tela poderia não ler a explicação-->
+                <div class="quiz-confirmar oculto" role="alert"> <!--escondido por padrão (oculto). o JS mostra quando o professor clica em desativar. role="alert" faz o leitor de tela anunciar a pergunta quando ela aparece-->
+                    <p>Desativar este quiz? Ele deixa de aparecer para os alunos, mas o histórico deles continua.</p>
+                    <button type="button" class="btn btn-danger btn-confirmar">Sim, desativar</button>
+                    <button type="button" class="btn btn-outline btn-cancelar">Cancelar</button>
                 </div>
             </article>
 
@@ -55,6 +62,12 @@
                 <div class="quiz-acoes">
                     <span class="badge badge-rascunho">Rascunho</span>
                     <a href="criar-quiz.php" class="btn btn-outline">Continuar editando</a>
+                    <button type="button" class="btn btn-danger btn-desativar">Desativar</button>
+                </div>
+                <div class="quiz-confirmar oculto" role="alert"> <!--escondido por padrão (oculto). o JS mostra quando o professor clica em Desativar. role="alert" faz o leitor de tela anunciar a pergunta quando ela aparece-->
+                    <p>Desativar este quiz? Ele deixa de aparecer para os alunos, mas o histórico deles continua.</p>
+                    <button type="button" class="btn btn-danger btn-confirmar">Sim, desativar</button>
+                    <button type="button" class="btn btn-outline btn-cancelar">Cancelar</button>
                 </div>
             </article>
         </section>
@@ -66,8 +79,15 @@
                 <p class="quiz-meta">12 perguntas - 22 alunos responderam - público</p>
                 <div class="quiz-acoes">
                     <span class="badge badge-publicado">Publicado</span>
-                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <button type="button" class="btn btn-outline" disabled aria-describedby="bloqueado-2">Editar</button>
                     <a href="#" class="btn btn-outline">Ver resultados</a>
+                    <button type="button" class="btn btn-danger btn-desativar">Desativar</button>
+                </div>
+                <p id="bloqueado-2" class="quiz-bloqueado">Edição bloqueada: este quiz já tem respostas de alunos.</p>
+                <div class="quiz-confirmar oculto" role="alert"> <!--escondido por padrão (oculto). o JS mostra quando o professor clica em Desativar. role="alert" faz o leitor de tela anunciar a pergunta quando ela aparece-->
+                    <p>Desativar este quiz? Ele deixa de aparecer para os alunos, mas o histórico deles continua.</p>
+                    <button type="button" class="btn btn-danger btn-confirmar">Sim, desativar</button>
+                    <button type="button" class="btn btn-outline btn-cancelar">Cancelar</button>
                 </div>
             </article>
         </section>
@@ -80,8 +100,15 @@
                 <p class="quiz-meta">9 perguntas - 18 alunos responderam - privado</p>
                 <div class="quiz-acoes">
                     <span class="badge badge-publicado">Publicado</span>
-                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <button type="button" class="btn btn-outline" disabled aria-describedby="bloqueado-3">Editar</button>
                     <a href="#" class="btn btn-outline">Ver resultados</a>
+                    <button type="button" class="btn btn-danger btn-desativar">Desativar</button>
+                </div>
+                <p id="bloqueado-3" class="quiz-bloqueado">Edição bloqueada: este quiz já tem respostas de alunos.</p>
+                <div class="quiz-confirmar oculto" role="alert"> <!--escondido por padrão (oculto). o JS mostra quando o professor clica em Desativar. role="alert" faz o leitor de tela anunciar a pergunta quando ela aparece-->
+                    <p>Desativar este quiz? Ele deixa de aparecer para os alunos, mas o histórico deles continua.</p>
+                    <button type="button" class="btn btn-danger btn-confirmar">Sim, desativar</button>
+                    <button type="button" class="btn btn-outline btn-cancelar">Cancelar</button>
                 </div>
             </article>
         </section>

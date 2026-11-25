@@ -72,6 +72,7 @@ small,
     font-size: 1rem; /*tamanho de fonte do texto do botão (16px)*/
     font-family: inherit; /*usa a mesma fonte do resto do site, em vez da fonte padrão*/
     cursor: pointer; /*muda o cursor para "mãozinha" ao passar o mouse, avisando que é clicável*/
+    text-decoration: none; /*tira o sublinhado padrão quando o .btn é usado em um link <a>*/
 }
 
 .btn-primary {
@@ -159,7 +160,8 @@ small,
 .quiz-card {
     display: inline-block; /*permite vários cards lado a lado, quebrando linha sozinho*/
     vertical-align: top; /*alinha os cards pelo topo, mesmo com alturas diferentes*/
-    width: 260PX; /*largura fixa. cabe mais ou menos cards conforme a tela*/
+    width: 260px; /*largura fixa. cabe mais ou menos cards conforme a tela*/
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     margin: 0 1rem 1rem 0; /*espaço a direita e embaixo de cada card*/
     padding: 1.25rem; /*respiro interno do conteúdo do card*/
     background-color: var(--color-surface); /*fundo branco*/

@@ -1,0 +1,119 @@
+/*classificação geral do quiz*/
+.ranking {/*coluna central que guarda todo conteúdo da tela*/
+    max-width: 640px; /*mais larga que a do resultado, porque vai ter uma tabela*/
+    margin: 0 auto; /*centraliza a coluna na tela*/
+    padding: 1.5rem 1rem; /*respiro em cima e embaixo. 1rem nas laterais para caber em 360px*/
+}
+
+.ranking-voltar {/*link "voltar para o resultado"*/
+    display: block;/*o link ocupa a linha toda, para o selo do curso ficar na linha de baixo*/
+    margin-bottom: 1rem; /*espaço entre o link e o selo do curso*/
+    color: var(--color-text-muted); /*cinza médio: é uma ação secundária*/
+    font-size: 0.875rem; /*texto pequeno*/
+}
+
+.ranking h1 {
+    margin: 0.75rem 0 0.25rem; /*espaço acima do selo. pouco embaixo, para colar na legenda*/
+    font-size: 1.5rem; /*menor que o h1 padrão, porque o título é longo (nome do quiz)*/
+}
+
+.ranking-destaque {/*faixa azul com a posição do aluno*/
+    display: flex; /*posição, avatar, nome e notas na mesma linha*/
+    flex-wrap: wrap; /*em tela estreita (360px) os itens quebram para a linha de baixo*/
+    align-items: center; /*centraliza os itens na vertical*/
+    gap: 0.5rem 0.75rem; /*espaço entre os itens: 0.5rem entre linhas, 0.75rem entre colunas*/
+    margin: 1.5rem 0; /*espaço acima (legenda) e abaixo (tabela)*/
+    padding: 0.75rem 1rem; /*espaço interno da faixa*/
+    background-color: var(--color-primary-light); /*azul bem claro, como no protótipo*/
+    border: 2px solid var(--color-primary); /*borda azul que destaca a faixa*/
+    border-radius: 8px; /*cantos arredondados*/
+}
+
+.ranking-destaque-pos {/*12º*/
+    font-size: 1.25rem; /*número em destaque*/
+    font-weight: 700; /*negrito forte*/
+    color: var(--color-primary-hover); /*azul escuro*/
+}
+
+.ranking-destaque-nome {/*nome e etiqueta "Você"*/
+    margin-right: auto; /*empurra as notas para a direita, ocupando o espaço livre*/
+    font-weight: 600; /*semi-negrito*/
+}
+
+.ranking-destaque-pct {/*percentual de acertos*/
+    color: var(--badge-facil-text); /*verde escuro*/
+}
+
+.avatar {/*círculo com as iniciais do aluno (vai ser reaproveitado na tabela)*/
+    display: inline-block; /*permite largura e altura num elemento de texto*/
+    width: 32px; /*largura do círculo*/
+    height: 32px; /*altura igual a largura: círculo perfeito*/
+    line-height: 32px; /*mesma altura: centraliza as iniciais na vertical*/
+    border-radius: 50%; /*transforma o quadrado em círculo*/
+    background-color: var(--color-primary-light); /*azul bem claro: avatar dos outros alunos*/
+    color: var(--color-primary-hover); /*iniciais em azul escuro*/
+    font-size: 0.75rem; /*iniciais pequenas*/
+    font-weight: 700; /*negrito forte*/
+    text-align: center; /*centraliza as iniciais na horizontal*/
+}
+
+.avatar-voce {/*avatar do aluno logado: preenchido*/
+    background-color: var(--color-primary-hover); /*azul escuro: contraste de texto branco acima de 4.5:1 (WCAG AA)*/
+    color: #ffffff; /*iniciais brancas*/
+}
+
+.ranking-tabela {/*tabela do ranking*/
+    width: 100%; /*ocupa toda a largura da coluna*/
+    border-collapse: collapse; /*junta as bordas das células, sem o vão padrão entre elas*/
+}
+
+.ranking-tabela th {/*títulos das colunas*/
+    padding: 0.5rem; /*respiro dentro da célula*/
+    border-bottom: 2px solid var(--color-border); /*linha mais grossa separando o título das linhas*/
+    color: var(--color-text-muted);
+    font-size: 0.75rem; /*texto pequeno*/
+    text-align: left; /*alinha à esquerda (o padrão do th é centralizado)*/
+}
+
+.ranking-tabela td {/*células das linhas*/
+    padding: 0.625rem 0.5rem; /*um pouco mais de altura que o título*/
+    border-bottom: 1px solid var(--color-border); /*linha fina separando cada aluno*/
+}
+
+.ranking-tabela .col-num {
+    text-align: right; /*números alinhados á direita ficam mais fáceis de comparar*/
+}
+
+.ranking-tabela .avatar {/*avatar dentro da célula do aluno*/
+    margin-right: 0.5rem; /*espaço entre o círculo e o nome*/
+    vertical-align: middle; /*alinha o círculo com o meio do texto*/
+}
+
+.linha-voce {
+    background-color: var(--color-primary-light); /*mesmo azul claro da faixa, para ligar as duas*/
+    font-weight: 600; /*semi-negrito*/
+}
+
+.medalha {/*círculo com a posição, para os 3 primeiros colocados*/
+    display: inline-block; /*permite largura e altura num elemento de texto*/
+    width: 1.75rem; /*largura do círculo*/
+    height: 1.75rem; /*altura igual a largura: circulo perfeito*/
+    line-height: 1.75rem; /*mesma altura: centraliza o número na vertical*/
+    border-radius: 50%; /*transforma o quadrado em circulo*/
+    color: var(--color-text-main); /*número em cor escura: contyraste alto sobre as 3 cores*/
+    font-size: 0.875rem; /*número um pouco menor que o texto normal*/
+    font-weight: 700; /*negrito forte*/
+    text-align: center; /*centraliza o número na horizontal*/
+}
+
+.medalha-ouro {
+    background-color: #fcd34d; /*amarelo dourado*/
+}
+
+.medalha-prata {
+    background-color: #cbd5e1; /*cinza azulado*/
+}
+
+.medalha-bronze {
+    background-color: #fdba74; /*laranja claro*/
+}

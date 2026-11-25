@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Quizzes | QuizTime IFSC</title>
+
+<!--caminho com.../ porque esse arquivo esta dentro da pasta professor/-->
+<link rel="stylesheet" href="../assets/css/global.css">
+<link rel="stylesheet" href="../assets/css/professor.css">
+</head>
+<body>
+     <header class="professor-header">
+        <span class="app-logo-mark">Q</span> <!--selo azul, igual ao do aluno-->
+        <span class="app-logo-text">QuizTime IFSC</span>
+        <span class="tag">Instrutor</span> <!--selo que identifica o perfil, como no protótipo-->
+        <span class="professor-usuario">Prof. Marcos André</span> <!--nome fixo por enquanto. o PHP vai preencher depois com a sessão-->
+    </header>
+
+    <main class="professor-content">
+        <h1>Meus quizzes</h1>
+        <p>Gerencie os quizzes que você criou, organizados por curso.</p>
+
+        <!--link com aparência de botão: leva ao wizard de criação (criar-quiz.php esta na mesma pasta professor/)-->
+        <a href="criar-quiz.php" class="btn btn-primary btn-criar">+ Criar novo quiz</a>
+
+        <!--filtro por curso: cada botão guarda o nome do curso em data-curso, para o JS ler depois-->
+        <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
+            <button type="button" class="aba-curso ativo" data-curso="todos" aria-pressed="true">Todos os cursos</button>
+            <button type="button" class="aba-curso" data-curso="ADS" aria-pressed="false">ADS</button>
+            <button type="button" class="aba-curso" data-curso="Ciência da Computação" aria-pressed="false">Ciência da Computação</button>
+            <button type="button" class="aba-curso" data-curso="Informática para Internet" aria-pressed="false">Informática para Internet</button>
+            <button type="button" class="aba-curso" data-curso="Gestão da TI" aria-pressed="false">Gestão da TI</button>
+        </nav>
+
+        <!--aviso quando nenhum grupo aparece. aria-live faz o leitor de tela anunciar a mudança-->
+        <p id="mensagem-vazia" class="mensagem-vazia" aria-live="polite"></p>
+        <!--grupo de um curso: data-curso igual ao das abas, para o JS saber qual grupo mostrar ou esconder-->
+        <section class="grupo-curso" data-curso="ADS">
+            <h2>Análise e Desenvolvimento de Sistemas (ADS) <span class="grupo-contagem">2 quizzes</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">LP</span> Lógica de Programação - Estruturas Condicionais e Laços</h3>
+                <p class="quiz-meta">10 perguntas - 27 alunos responderam - público</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">BD</span> Banco de Dados - Modelagem Relacional</h3>
+                <p class="quiz-meta">6 perguntas cadastradas - ainda não publicado</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-rascunho">Rascunho</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Continuar editando</a>
+                </div>
+            </article>
+        </section>
+        <section class="grupo-curso" data-curso="Informática para Internet">
+            <h2>Informática para Internet (CTII) <span class="grupo-contagem">1 quiz</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">DW</span> Desenvolvimento Web - HTML, CSS e Requisições HTTP</h3>
+                <p class="quiz-meta">12 perguntas - 22 alunos responderam - público</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="grupo-curso" data-curso="Ciência da Computação">
+            <h2>Ciência da Computação <span class="grupo-contagem">1 quiz</span></h2>
+
+            <article class="quiz-item">
+                <h3><span class="quiz-sigla">LP</span> Lógica de Programação - Algoritmos e Complexidade</h3>
+                <p class="quiz-meta">9 perguntas - 18 alunos responderam - privado</p>
+                <div class="quiz-acoes">
+                    <span class="badge badge-publicado">Publicado</span>
+                    <a href="criar-quiz.php" class="btn btn-outline">Editar</a>
+                    <a href="#" class="btn btn-outline">Ver resultados</a>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="../assets/js/professor-actions.js" defer></script> <!--../ por causa da pasta professor/; defer espera o HtML carregar antes de rodar-->
+</body>
+</html>

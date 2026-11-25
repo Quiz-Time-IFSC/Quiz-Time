@@ -75,4 +75,9 @@
     margin-bottom: 0.4rem; /*espaço entre as regras*/
 }
 
+/*quiz já respondido: separa o botão "Ver meu resultado"*/
+.quiz-acao .btn + .btn {
+    margin-top: 0.75rem; /*espaço entre dois botões empilhados, só quando um vem logo depois do outro*/
+}
+
 

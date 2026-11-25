@@ -18,7 +18,9 @@ const quizzes = [ //const: a lista não vai ser retribuída. [] cria um array(li
         dificuldade: 'facil',
         descricao: 'conceitos de tabelas, chaves primárias e relacionamentos',
         totalQuestoes: 8,
-        alunosResponderam: 19
+        alunosResponderam: 19,
+        jaRespondido: true, //este aluno ja fez esse quiz (no banco, vem da tabela de tentativas)
+        tentativaId: 501 //id da tentativa dele: é com ele que se abre o resultado (fixo por enquanto)
     },
     {
         id: 14, 
@@ -52,10 +54,19 @@ function criarCard(quiz) {
     let html = '<div class="quiz-card">'; //let: a variável vai ser acrescentada várias vezes
     html += '<span  class="tag">' + quiz.disciplina + '</span> ';
     html += '<span class="badge badge-' + quiz.dificuldade + '">' + rotulosDificuldade[quiz.dificuldade] + '</span>';
+    //selo ao lado da dificuldade, só nos quizzes que o aluno ja fez
+    if(quiz.jaRespondido) {
+        html += '<span class="badge badge-respondido">Já respondido</span>';
+    }
     html += '<h3 class="quiz-card-titulo">' + quiz.titulo + '</h3>';
     html += '<p class="quiz-card-descricao text-muted">' + quiz.descricao + '</p>';
     html += '<p class="quiz-card-meta text-muted">' + quiz.totalQuestoes + ' questões . ' + quiz.alunosResponderam + ' alunos</p>';
-    html += '<a class="btn btn-primary" href="detalhes-quiz.php?id=' + quiz.id + '">Iniciar quiz</a>';
+    //quiz já feito: só uma tentativa (regra do projeto), então o botão vira "ver resultado"
+    if(quiz.jaRespondido) {
+        html += '<a class="btn btn-outline" href="resultado.php?id=' + quiz.tentativaId + '" aria-label="Ver resultado do quiz ' + quiz.titulo + '">Ver resultado</a>';
+    } else {
+        html += '<a class="btn btn-primary" href="detalhes-quiz.php?id=' + quiz.id + '">Iniciar quiz</a>';
+    }
     html += '</div>';
     return html; //devolve o texto do card para quem chamou a função
 }

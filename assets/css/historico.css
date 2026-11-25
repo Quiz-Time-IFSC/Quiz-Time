@@ -1,8 +1,10 @@
 /*histórico de quizzes do aluno*/
 .historico {/*coluna central que guarda todo o conteúdo da tela*/
-    max-width: 960px; /*mais larga que o ranking, porque a tabela tem 5 colunas*/
-    margin: 0 auto; /*centraliza a coluna na tela*/
-    padding: 1.5rem 1rem; /*respiro em cima e embaixo. 1rem nas laterais para caber em 360px*/
+    flex: 1; /*ocupa o espaço que sobra ao lado do menu*/
+    min-width: 0; /*deixa a coluna encolher sem estourar a tela*/
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
 }
 
 .historico-voltar {/*link "voltar para quizzes disponíveis"*/
@@ -124,4 +126,28 @@
 
 .oculto {/*esconde o elemento (usado pelo filtro de busca)*/
     display: none; /*o elemento some da tela e não ocupa espaço*/
+}
+
+.historico-filtros[hidden] {
+    display: none; /*o display:flex da barra ganharia do atributo hidden; esta regra garante que escondido fica escondido*/
+}
+
+/*nome do quiz vira link para o resultado: continua parecendo texto, com sublinhado ao passar o mouse*/
+.quiz-nome a {
+    color: inherit; /*mesma cor escura do texto da linha*/
+    text-decoration: none;
+}
+
+.quiz-nome a:hover {
+    color: var(--color-primary-hover); /*azul escuro avisa que é clicável*/
+    text-decoration: underline;
+}
+
+.quiz-nome a:focus-visible {
+    outline: 2px solid var(--color-primary); /*foco visível para quem usa teclado*/
+    outline-offset: 2px;
+}
+
+.linha-quiz:hover {
+    background-color: var(--color-bg-page); /*a linha ganha um fundo bem suave ao passar o mouse*/
 }

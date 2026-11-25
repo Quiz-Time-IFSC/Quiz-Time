@@ -41,35 +41,52 @@ let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" 
 let btnProxima = document.getElementById('btn-proxima'); //botão "próxima" da tela
 let btnEnviar = document.getElementById('btn-enviar'); //botão "enviar respostas" da tela
 
-function desenharQuestao() { //monta o html da questão que está em indiceAtual
+function desenharQuestao() { //monta na tela a questão que está em indiceAtual
     let questao = questoes[indiceAtual]; //pega a questão da vez dentro do array
     let total = questoes.length; //quantas questões existem
+    let container = document.getElementById('container-questao'); //a caixa onde a questão aparece
 
-    //texto "questão 1 de 3". 
-    let html = '<p id="indicador-questao" class="text-muted">Questão ' + (indiceAtual + 1) + ' de ' + total + '</p>';
-    html += '<h2>' + questao.enunciado + '</h2>'; //no backend real, virá tratado com htmlspecialchars()
+    container.textContent = ''; //esvazia a caixa (textContent vazio apaga tudo que tinha dentro)
 
-        for (let i = 0; i < questao.alternativas.length; i++) { //uma volta para cada alternativa
+    //texto "questão 1 de 3"
+    let indicador = document.createElement('p'); //createElement cria um elemento novo, ainda solto, fora da página
+    indicador.id = 'indicador-questao';
+    indicador.className = 'text-muted';
+    indicador.textContent = 'Questão ' + (indiceAtual + 1) + ' de ' + total;
+    container.appendChild(indicador); //appendChild coloca o elemento dentro da caixa
+
+    //enunciado: textContent trata o texto como texto puro. se vier uma tag, ela aparece escrita na tela e nunca roda
+    let titulo = document.createElement('h2');
+    titulo.textContent = questao.enunciado;
+    titulo.id = 'titulo-questao'; //id para o JS achar o título depois
+    titulo.setAttribute('tabindex', '-1'); //-1: o título pode receber foco pelo JS, mas não entra na ordem do Tab (não é um botão)
+    container.appendChild(titulo);
+
+    for (let i = 0; i < questao.alternativas.length; i++) { //uma volta para cada alternativa
         let alternativa = questao.alternativas[i]; //a alternativa da volta atual
 
-        //por padrão a alternativa aparece sem marcação
-        let classeLabel = 'alternativa-item btn-alternativa';
-        let atributoChecked = '';
-        if (respostas[indiceAtual] == alternativa.id) { //se o aluno já escolheu esta alternativa antes...
-            classeLabel = classeLabel + ' selected'; //...ela volta com a borda azul
-            atributoChecked = ' checked'; //...e com o rádio marcado
-        }
-        html += '<label id="label-' + alternativa.id + '" class="' + classeLabel + '">'; //o id permite achar este label depois
-        html += '<input type="radio" id="alt-' + alternativa.id + '" name="resposta" value="' + alternativa.id + '"' + atributoChecked + '>'; //o value é o id, nunca o gabarito
-        html += '<span>' + alternativa.texto + '</span>';
-        html += '</label>';
-    }
+        let label = document.createElement('label'); //o bloco clicável da alternativa
+        label.id = 'label-' + alternativa.id; //o id permite achar este label depois
+        label.className = 'alternativa-item btn-alternativa'; //por padrão, sem marcação
 
-    document.getElementById('container-questao').innerHTML = html; //troca o conteúdo da tela de uma vez
-    
-    //o innerHTML criou rádios novos, então cada um precisa avisar o JS quando for clicado
-    for (let i = 0; i < questao.alternativas.length; i++) {
-        document.getElementById('alt-' + questao.alternativas[i].id).addEventListener('click', guardarResposta); //ao clicar, roda guardarResposta
+        let radio = document.createElement('input'); //a bolinha de escolha
+        radio.type = 'radio';
+        radio.id = 'alt-' + alternativa.id;
+        radio.name = 'resposta';
+        radio.value = alternativa.id; //o value é o id, nunca o gabarito
+        radio.addEventListener('click', guardarResposta); //ao clicar, roda guardarResposta (ligado aqui, no momento em que o rádio nasce)
+
+        if (respostas[indiceAtual] == alternativa.id) { //se o aluno já escolheu esta alternativa antes...
+            label.className = label.className + ' selected'; //...ela volta com a borda azul
+            radio.checked = true; //...e com a bolinha marcada
+        }
+
+        let texto = document.createElement('span'); //o texto da alternativa
+        texto.textContent = alternativa.texto; //de novo textContent: texto puro
+
+        label.appendChild(radio); //bolinha dentro do label
+        label.appendChild(texto); //texto dentro do label, depois da bolinha
+        container.appendChild(label); //label pronto dentro da caixa
     }
 
     atualizarProgresso(); //barra e texto refletem quantas questões já foram respondidas
@@ -107,12 +124,23 @@ function desenharChips() { //desenha um quadradinho por questão, com a cor do e
     let html = '';
     for (let i = 0; i < questoes.length; i++) { //uma volta para cada questão
         let classeChip = 'questao-chip'; //estado normal
+        let estado = 'não respondida'; //texto que o leitor de tela lê junto com o número
+        let atributoAtual = ''; //só a questão da tela recebe aria-current
+
+        if(respostas[i] > 0) {
+            estado = 'respondida';
+        }
+
         if(i == indiceAtual) { //é a questão que está na tela
             classeChip = classeChip + ' atual'; //azul
+            atributoAtual = ' aria-current="true"'; //avisa o leitor de tela: "este é o item atual"
         } else if(respostas[i] > 0) {
-            classeChip = classeChip + ' respondida'; //verde 
+            classeChip = classeChip + ' respondida'; //verde
         }
-        html += '<button type="button" class="' + classeChip + '">' + (i + 1) + '</button>'; //o +1 é porque o aluno lê a partir de 1
+
+        //data-indice guarda a posição da questão (0, 1, 2...) para o clique saber para onde ir
+        //aria-label: sem ele o leitor de tela diria só "1", "2", "3"; assim diz "Questão 1, respondida"
+        html += '<button type="button" class="' + classeChip + '" data-indice="' + i + '" aria-label="Questão ' + (i + 1) + ', ' + estado + '"' + atributoAtual + '>' + (i + 1) + '</button>';
     }
     document.getElementById('questao-nav').innerHTML = html; //troca os quadradinhos de uma vez
 }
@@ -160,10 +188,15 @@ function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-qu
     alert(textoJson); //simulação: mostra o que seria enviado ao backend
 }
 
+function focarQuestao() { //leva o foco para o título da questão que acabou de aparecer
+    document.getElementById('titulo-questao').focus(); //leitor de tela lê a pergunta e quem usa teclado não perde o lugar
+}
+
 function irParaAnterior() { //volta uma questão
     if (indiceAtual > 0) { //proteção: nunca deixa o índice ficar negativo
         indiceAtual = indiceAtual - 1; //recua uma posição no array
         desenharQuestao(); //redesenha a tela com a nova questão
+        focarQuestao();
     }
 }
 
@@ -171,12 +204,25 @@ function irParaProxima() { //avança uma questão
     if(indiceAtual < questoes.length - 1) { //proteção: não passa da última questão
         indiceAtual = indiceAtual + 1; //avança uma posição no array
         desenharQuestao(); //redesenha a tela com a nova questão
+        focarQuestao();
     } 
 }
 
 btnAnterior.addEventListener('click', irParaAnterior); //quando clicar em anterior, roda irParaAnterior
 btnProxima.addEventListener('click', irParaProxima); //quando clicar em próxima, roda irParaproxima
 btnEnviar.addEventListener('click', enviarRespostas); //quando clicar em enviar, roda enviarRespostas
+
+//um único "ouvinte" no nav serve para todos os quadradinhos (os botões são recriados a cada desenho, então não dá para ligar um por um)
+document.getElementById('questao-nav').addEventListener('click', function(evento) {
+    let chip = evento.target.closest('.questao-chip'); //sobe da parte clicada até achar o quadradinho (null se clicou fora de um)
+    if(chip === null) { //clique no espaço entre quadradinhos: ignora
+        return;
+    }
+    indiceAtual = parseInt(chip.getAttribute('data-indice')); //data-indice é texto: parseInt vira número
+    desenharQuestao(); //redesenha a tela na questão escolhida
+    focarQuestao();
+});
+
 let respostas = []; //guarda a escolha do aluno: a posição é a da questão, o valor é o id da alternativa (ex.: [403, 408])
 
 function avisarSaida() { //o navegador chama esta função quando o aluno tenta sair da página
@@ -187,6 +233,14 @@ function avisarSaida() { //o navegador chama esta função quando o aluno tenta 
 }
 
 window.onbeforeunload = avisarSaida; //liga o aviso: window é a janela do navegador
+
+//ao voltar pelo botão Voltar do navegador, a página pode vir do cache (bfcache) exatamente como estava
+//se o quiz já foi enviado, o aluno não pode ficar numa tela de prova que já acabou: manda de volta ao dashboard
+window.addEventListener('pageshow', function(evento) {
+    if(evento.persisted && quizEmAndamento == false) { //persisted: veio do cache de navegação
+        window.location.replace('dashboard.php'); //replace: troca a página no histórico, sem criar mais um passo de "voltar"
+    }
+});
 
 desenharQuestao(); //desenha a primeira questão assim que a página carrega
 iniciarTimer(); //liga o relógio (função do timer.js)

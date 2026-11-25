@@ -13,10 +13,18 @@ $jaRespondido = false; //troque para true para ver a tela do aluno que ja fez o 
     <link rel="stylesheet" href="assets/css/quiz.css"> <!--estilos específicos dessa tela-->
 </head>
 <body>
-    <header class="quiz-header">
-        <span class="app-logo-mark">Q</span>
-
-        <span class="app-logo-text">QuizTime IFSC</span>
+    <header class="app-header">
+        <a href="dashboard.php" class="app-logo">
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </a>
+        <form action="dashboard.php" method="get" role="search" class="app-busca-form"> <!--a busca leva ao dashboard (a leitura do termo entra no Bloco 3)-->
+            <input type="search" name="busca" class="app-busca" placeholder="Buscar quizzes..." aria-label="Buscar quizzes">
+        </form>
+        <div class="app-header-direita">
+            <a href="ranking.php"><span aria-hidden="true">🏆</span> Ranking Geral</a>
+            <span class="avatar-usuario" role="img" aria-label="Rafael Agra">RF</span>
+        </div>
     </header>
     
     <main class="quiz-detalhes">

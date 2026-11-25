@@ -36,6 +36,7 @@ function passarUmSegundo() { //roda uma vez por segundo
 
 function tempoEsgotado() {
     document.getElementById('container-questao').setAttribute('style', 'pointer-events: none;'); //1- nenhum clique chega nas alternativas
+    document.getElementById('questao-nav').setAttribute('style', 'pointer-events: none;'); //os quadradinhos também travam: com o tempo esgotado, ninguém navega
     btnAnterior.disabled = true; //a navegação também trava
     btnProxima.disabled = true;
     document.getElementById('aviso-tempo').innerHTML = '<p class="alert-security">Tempo esgotado! Enviando suas respostas...</p>'; //3- avisa o aluno

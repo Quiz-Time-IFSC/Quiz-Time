@@ -100,7 +100,7 @@ small,
     background-color: var(--badge-dificil-text); /*vermelho mais escuro ao passar o mouse*/
 }
 
-.btn:focus {
+.btn:focus-visible {
     outline: 2px solid var(--color-primary); /*contorno azul visível ao redor do botão quando selecionado via tab*/
     outline-offset: 2px; /*afasta um pouco o contorno da borda do botão, pra não ficar colado*/
 }
@@ -223,4 +223,175 @@ small,
     color: #ffffff; /*texto branco*/
     font-size: 0.75rem; /*fonte pequena, como os badges*/
     font-weight: 600;/*semi-negrito*/
+}
+
+/*=============== cabeçalho e menu lateral compartilhados (telas do aluno e do professor) ===============*/
+
+.app-header {
+    display: flex; /*logo, busca e atalhos lado a lado*/
+    align-items: center; /*alinha todos na vertical*/
+    gap: 1rem; /*espaço entre os três grupos*/
+    padding: 0.75rem 1.5rem; /*respiro interno*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border-bottom: 1px solid var(--color-border); /*linha fina separando do conteúdo*/
+}
+
+.app-logo {
+    display: flex; /*selo Q e nome na mesma linha*/
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-main); /*o link não fica azul/sublinhado*/
+    text-decoration: none;
+}
+
+.app-header-direita {
+    display: flex; /*Ranking Geral e avatar lado a lado*/
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto; /*empurra o grupo para o canto direito*/
+}
+
+.app-header-direita a {
+    color: var(--color-text-main);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.app-header-direita a:hover {
+    text-decoration: underline; /*avisa que é clicável*/
+}
+
+/*círculo com as iniciais do usuário (o texto completo vai no aria-label)*/
+.avatar-usuario {
+    display: inline-flex; /*centraliza as iniciais com flex*/
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%; /*círculo perfeito*/
+    background-color: var(--color-primary-light); /*azul bem claro*/
+    color: var(--color-primary-hover); /*azul escuro: contraste AA*/
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/*layout em duas colunas: menu lateral fixo + conteúdo que ocupa o resto*/
+.app-layout {
+    display: flex;
+    align-items: flex-start; /*o menu não estica até o fim da página*/
+}
+
+.app-sidebar {
+    flex: 0 0 200px; /*largura fixa de 200px, não encolhe nem cresce*/
+    padding: 1rem 0.75rem;
+    border-right: 1px solid var(--color-border);
+    min-height: calc(100vh - 57px); /*altura da tela menos o cabeçalho*/
+}
+
+.app-sidebar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none; /*tira as bolinhas da lista*/
+}
+
+.app-sidebar a {
+    display: block; /*o link ocupa a linha toda: área de clique maior*/
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+
+.app-sidebar a:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover); /*texto azul escuro: contraste AA sobre o fundo azul claro*/
+}
+
+/*item da página atual: fundo azul claro e texto azul escuro (aria-current="page" no HTML)*/
+.app-sidebar a[aria-current="page"] {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover);
+    font-weight: 600;
+}
+
+.app-sidebar a:focus-visible,
+.app-header-direita a:focus-visible,
+.app-logo:focus-visible {
+    outline: 2px solid var(--color-primary); /*foco visível para quem usa teclado*/
+    outline-offset: 2px;
+}
+
+/*telas estreitas (celular): o menu vira uma faixa horizontal acima do conteúdo*/
+@media (max-width: 720px) {
+    .app-header {
+        flex-wrap: wrap; /*busca desce para a linha de baixo se não couber*/
+    }
+    .app-layout {
+        flex-direction: column; /*menu em cima, conteúdo embaixo*/
+        align-items: stretch; /*cada filho ocupa a largura toda da tela, em vez de crescer pelo tamanho do conteúdo*/
+    }
+    .app-sidebar {
+        flex: none;
+        width: 100%;
+        min-height: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+    .app-sidebar ul {
+        display: flex; /*itens lado a lado*/
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+}
+
+.app-busca-form {
+    flex: 1; /*o formulário ocupa o espaço livre entre o logo e os atalhos*/
+    min-width: 0; /*deixa o formulário encolher no celular em vez de estourar a tela*/
+}
+
+/*campo de busca do cabeçalho (usado nas telas que não têm o #input-busca do dashboard)*/
+.app-busca {
+    width: 100%; /*preenche o .app-busca-form, que é quem controla o espaço livre*/
+    max-width: 320px; /*nunca passa de 320px*/
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/*celular: itens do menu mais compactos, para os 4 caberem na mesma linha*/
+@media (max-width: 720px) {
+    .app-sidebar a {
+        padding: 0.5rem 0.5rem;
+    }
+}
+
+/*variação escura do avatar: usada no professor (no protótipo é um círculo escuro com "MA")*/
+.avatar-escuro {
+    background-color: var(--color-text-main); /*fundo escuro*/
+    color: #ffffff; /*iniciais em branco*/
+}
+
+/*nome do usuário ao lado do avatar (ex.: "Prof. Marcos André")*/
+.app-usuario-nome {
+    font-size: 0.875rem; /*mesmo tamanho dos links do cabeçalho*/
+    font-weight: 600; /*semi-negrito: destaca o nome*/
+}
+
+/*anel de foco padrão para quem navega pelo teclado: vale para tudo que pode receber foco, mesmo quando a tela não tem regra própria*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/*títulos que recebem foco por código (tabindex="-1", para o leitor de tela anunciar a etapa nova) não precisam de anel: ninguém digita nem clica neles*/
+[tabindex="-1"]:focus {
+    outline: none;
 }

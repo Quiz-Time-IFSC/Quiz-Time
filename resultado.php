@@ -14,6 +14,7 @@
             <span class="app-logo-mark">Q</span>
             <span class="app-logo-text">QuizTime IFSC</span>
         </div>
+        <span class="avatar-usuario" role="img" aria-label="Rafael Agra">RF</span>
     </header>
 
     <main class="resultado"> <!--coluna central que guarda todo o conteúdo da tela-->

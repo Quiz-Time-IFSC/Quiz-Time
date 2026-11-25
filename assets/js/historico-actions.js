@@ -5,6 +5,21 @@
 var campoBusca = document.getElementById('input-busca');
 var linhas = document.querySelectorAll('.linha-quiz'); 
 var selectOrdenacao = document.getElementById('select-ordenacao'); //seletor "ordenar"
+var areaTabela = document.querySelector('.historico-tabela-area'); //caixa da tabela
+var barraFiltros = document.querySelector('.historico-filtros'); //busca e ordenação
+var secaoVazia = document.querySelector('.historico-vazio'); //"você ainda não respondeu nenhum quiz"
+
+//mostra a tabela OU a mensagem de vazio, nunca os dois juntos (no futuro o PHP só vai imprimir um dos dois)
+function mostrarEstado() {
+    if (linhas.length === 0) {
+        areaTabela.hidden = true; //sem quizzes respondidos: some a tabela...
+        barraFiltros.hidden = true; //...e a barra de busca, que não teria o que filtrar...
+        secaoVazia.hidden = false; //...e aparece a mensagem
+    } else {
+        secaoVazia.hidden = true; //com quizzes: a mensagem de vazio fica escondida
+    }
+}
+mostrarEstado(); //roda uma vez, ao abrir a página
 
 //função chamada toda vez que o aluno digita no campo de busca
 function filtrarLinhas() {
@@ -29,15 +44,18 @@ function filtrarLinhas() {
 
     //se nenhuma linha ficou visível, avisa. senão, limpa o aviso
     var mensagem = document.getElementById('mensagem-sem-resultado');
-    if(linhasVisiveis == 0) {
-        mensagem.innerHTML = 'Nenhum quiz encontrado.';
+        if(linhasVisiveis == 0) {
+        mensagem.textContent = 'Nenhum quiz encontrado.';
     } else {
-        mensagem.innerHTML = '';
+        mensagem.textContent = '';
     }
 }
 
 //função chamada quando o aluno escolhe outra opção no seletor "Ordenar"
 function ordenarLinhas() {
+        if (linhas.length === 0) {
+        return; //sem linhas não há o que ordenar (e o lista[0] mais abaixo daria erro)
+    }
     var criterio = selectOrdenacao.value; //recentes, percentual ou nome
 
     //copia as linhas para uma lista comum, que podemos reordenar

@@ -88,7 +88,7 @@ formCadastro.addEventListener('submit', function (event) {
     const posicaoPonto = emailValor.lastIndexOf('.'); //posição do último ponto no texto
 
     if (emailValor === '') {
-        erroEmail.textContent = 'Preencha seu email institucional.'
+        erroEmail.textContent = 'Preencha seu email institucional.';
         formularioValido = false; 
     } else if (posicaoArroba < 1 || posicaoPonto < posicaoArroba + 2 || posicaoPonto === emailValor.length -1) {
         //o e-mail é inválido se: não tem @ ou ele é a primeira letra; ou não existe um ponto depois do @ com pelo menos uma letra entre eles; ou o ponto é a última letra

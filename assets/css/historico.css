@@ -46,6 +46,11 @@
     border-radius: 8px; /*cantos arredondados*/
 }
 
+.historico-tabela-area:focus {/*quando a caixa recebe o foco do teclado (Tab)*/
+    outline: 2px solid var(--color-primary); /*contorno azul de 2px: mostra onde o teclado está*/
+    outline-offset: 2px; /*afasta o contorno da borda, para não colar na caixa*/
+}
+
 .historico-tabela {/*tabela do histórico*/
     width: 100%; /*ocupa toda a largura da caixa*/
     border-collapse: collapse; /*junta as bordas das células, sem o vão padrão entre elas*/
@@ -103,7 +108,7 @@
 }
 
 .historico-vazio h2 {
-    margin: 0 0 0.5rem; /*pouco espaço embaixo, para colar na fase de apoio*/
+    margin: 0 0 0.5rem; /*pouco espaço embaixo, para colar na frase de apoio*/
     font-size: 1.125rem; /*menor que o título da página*/
 }
 

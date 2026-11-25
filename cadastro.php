@@ -58,7 +58,7 @@
                         name="senha"
                         autocomplete="new-password"
                         required 
-                        placeholder="crie uma senha forte"
+                        placeholder="Crie uma senha forte"
                     > <!--autocomplete="new-password" avisa o navegador que é uma senha nova: ele pode sugerir uma senha forte e não preenche com a antiga-->
                     <span class="dica-campo">Mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial (como ! @ # $).</span> <!--regra da senha forte (SDI), escrita antes do erro acontecer-->
                     <span id="erro-senha" class="mensagem-erro"></span>

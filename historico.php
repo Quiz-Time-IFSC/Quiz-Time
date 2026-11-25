@@ -23,11 +23,11 @@
         <p class="text-muted">Resultados definitivos de todos os quizzes respondidos</p> <!--legenda-->
 
         <div class="historico-filtros"> <!--barra com a busca e a ordenação-->
-            <input type="text" id="input-busca" placeholder="buscar quiz..." aria-label="Buscar quiz no histórico"> <!--campo de busca, ainda sem função. o arial-label da um nome para o leitor de tela-->
+            <input type="text" id="input-busca" placeholder="Buscar quiz..." aria-label="Buscar quiz no histórico"> <!--campo de busca, ainda sem função. o arial-label dá um nome para o leitor de tela-->
             <select id="select-ordenacao" aria-label="Ordenar histórico"> <!--gancho pro JS ordenar a tabela-->
                 <option value="recentes">Ordenar: Mais recentes</option>
                 <option value="percentual">Ordenar: Maior percentual</option>
-                <option value="nome">Ordenar: nome do quiz (A-Z)</option>
+                <option value="nome">Ordenar: Nome do quiz (A-Z)</option>
             </select>
         </div>
         <div class="historico-tabela-area" role="region" aria-label="Tabela com o histórico de quizzes" tabindex="0"> <!--caixa da tabela. em tela estreita é ela que rola para o lado, não a página. tabindex permite rolar com o teclado-->

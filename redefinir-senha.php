@@ -33,7 +33,7 @@
                         id="senha"
                         name="senha"
                         autocomplete="new-password"
-                        placeholder="crie uma senha forte"
+                        placeholder="Crie uma senha forte"
                     >
                     <span class="dica-campo">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e caractere especial (como ! @ # $).</span>
                     <span id="erro-senha" class="mensagem-erro"></span>
@@ -44,7 +44,7 @@
                     <input
                         type="password"
                         id="confirmar-senha"
-                        name="confirmar-senha"
+                        name="confirmar_senha"
                         autocomplete="new-password"
                         placeholder="Digite a senha novamente"
                     >

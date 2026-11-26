@@ -38,7 +38,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="email">Email institucional</label>
+                    <label for="email">E-mail institucional</label>
                     <input
                         type="email"
                         id="email"

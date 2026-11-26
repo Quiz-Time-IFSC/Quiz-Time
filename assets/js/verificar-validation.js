@@ -34,7 +34,7 @@ formCodigo.addEventListener('submit', function (event) {
     let formularioValido = true;
 
     if(codigoValor === '') {
-        erroCodigo.textContent = 'Digite o código recebido por email.';
+        erroCodigo.textContent = 'Digite o código recebido por e-mail.';
         formularioValido = false;
     } else if(codigoValor.length !== 6 || !soNumeros()) {
         erroCodigo.textContent = 'O código tem 6 números.';

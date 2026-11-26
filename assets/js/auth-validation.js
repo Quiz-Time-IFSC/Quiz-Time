@@ -24,7 +24,7 @@ formLogin.addEventListener('submit', function (event) {
     let formularioValido = true; //começa assumindo que está tudo certo. qualquer erro encontrado abaixo muda isso para false
 
     if(emailValor === '') {
-        erroEmail.textContent = 'Preencha seu email institucional.'; //escreve o texto de erro dentro do <span>, que passa a aparecer na tela
+        erroEmail.textContent = 'Preencha seu e-mail institucional.'; //escreve o texto de erro dentro do <span>, que passa a aparecer na tela
         formularioValido = false;
     }
 

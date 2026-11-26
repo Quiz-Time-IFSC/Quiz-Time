@@ -501,7 +501,7 @@ function renderizarPerguntas() {
         });
         btnDescer.disabled = (i === quiz.perguntas.length - 1); //a última não desce
 
-        const btnEditar = criarBotaoAcao('✎', 'Editar a pergunta ' + (i + 1), 'editar', function () {
+        const btnEditar = criarBotaoAcao('\u270E\uFE0E', 'Editar a pergunta ' + (i + 1), 'editar', function () {
             editarPergunta(i);
         });
 
@@ -700,8 +700,14 @@ document.getElementById('btn-continuar-3').addEventListener('click', function ()
 });
 
 //"Salvar rascunho": PROVISÓRIO, só no front-end. quando o backend existir, isso vira um envio ao servidor
+let tempoRascunho; //guarda o timer do aviso: um clique novo cancela o anterior e o aviso não some antes da hora
 document.getElementById('btn-rascunho').addEventListener('click', function () {
-    document.getElementById('status-rascunho').textContent = 'Rascunho salvo.';
+    const status = document.getElementById('status-rascunho');
+    status.textContent = 'Rascunho salvo.';
+    clearTimeout(tempoRascunho); //cancela o timer antigo, se existir
+    tempoRascunho = setTimeout(function () {
+        status.textContent = ''; //depois de 3 segundos, apaga a mensagem
+    }, 3000);
 });
 
 renderizarPerguntas(); //estado inicial: lista vazia com a mensagem

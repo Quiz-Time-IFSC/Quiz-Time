@@ -85,7 +85,7 @@ function criarOpcaoDisciplina(disciplina) {
 function mostrarDisciplinas(curso) {
     const disciplinas = disciplinasPorCurso[curso];
 
-    listaDisciplinas.innerHTML = ''; //limpa a lista do curso anterior
+    listaDisciplinas.textContent = ''; //limpa a lista do curso anterior
     for (let i = 0; i < disciplinas.length; i++) {
         listaDisciplinas.appendChild(criarOpcaoDisciplina(disciplinas[i]));
     }
@@ -376,7 +376,7 @@ listaAlternativas.addEventListener('change', function () {
 //deixa o editor limpo: enunciado vazio e 4 alternativas vazias (A a D), como no protótipo
 function resetarEditor() {
     campoEnunciado.value = '';
-    listaAlternativas.innerHTML = '';
+    listaAlternativas.textContent = '';
     for (let i = 0; i < 4; i++) {
         listaAlternativas.appendChild(criarLinhaAlternativa());
     }
@@ -578,7 +578,7 @@ function editarPergunta(indice) {
     criandoNova = false; //editar uma existente substitui o que estava sendo digitado como nova
 
     campoEnunciado.value = pergunta.enunciado;
-    listaAlternativas.innerHTML = '';
+    listaAlternativas.textContent = '';
     for (let j = 0; j < pergunta.alternativas.length; j++) {
         const linha = criarLinhaAlternativa();
         linha.querySelector('input[type="text"]').value = pergunta.alternativas[j];

@@ -38,7 +38,7 @@
                 </div>
                 
                 <div class="form-group">
-                    <label for="email">Email institucional</label>
+                    <label for="email">E-mail institucional</label>
                     <input
                         type="email"
                         id="email"
@@ -93,6 +93,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/senha-forte.js"></script> <!--regra de senha forte, usada pelo script de baixo-->
     <script src="assets/js/cadastro-validation.js"></script> <!--no fim da página, para o javascript só rodar depois que os campos já existem-->
 </body>
 </html>

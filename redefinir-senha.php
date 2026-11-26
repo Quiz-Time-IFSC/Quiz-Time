@@ -29,11 +29,11 @@
                 <div class="form-group">
                     <label for="senha">Nova senha</label>
                     <input
-                        type="password"
-                        id="senha"
-                        name="senha"
-                        autocomplete="new-password"
-                        placeholder="Crie uma senha forte"
+                        type="password" 
+                        id="senha" 
+                        name="senha" 
+                        autocomplete="new-password" 
+                        placeholder="Crie uma senha forte" 
                     >
                     <span class="dica-campo">Mínimo de 8 caracteres, com letra maiúscula, minúscula, número e caractere especial (como ! @ # $).</span>
                     <span id="erro-senha" class="mensagem-erro"></span>
@@ -59,6 +59,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/senha-forte.js"></script>
     <script src="assets/js/redefinir-validation.js"></script>
 </body>
 </html>

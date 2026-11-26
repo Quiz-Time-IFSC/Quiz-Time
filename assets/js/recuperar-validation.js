@@ -24,11 +24,11 @@ formRecuperar.addEventListener('submit', function (event) {
     let formularioValido = true;
 
     if(emailValor === '') {
-        erroEmail.textContent = 'Preencha seu email institucional.';
+        erroEmail.textContent = 'Preencha seu e-mail institucional.';
         formularioValido = false;
     } else if(posicaoArroba < 1 || posicaoPonto < posicaoArroba + 2 || posicaoPonto === emailValor.length -1) {
          // inválido se: não tem @ ou ele é a primeira letra; ou não há ponto depois do @ com pelo menos uma letra entre eles; ou o ponto é a última letra
-         erroEmail.textContent = 'Digite um email válido, com seu.nome@ifsc.edu.br.';
+         erroEmail.textContent = 'Digite um e-mail válido, com seu.nome@ifsc.edu.br.';
          formularioValido = false;
     }
 

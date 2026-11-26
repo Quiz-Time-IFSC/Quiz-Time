@@ -17,34 +17,6 @@ inputConfirmar.addEventListener('input', function() {
     erroConfirmar.textContent = '';
 });
 
-//confere se a senha é forte: percorre os caracteres um a um, sem regex
-function senhaForte() {
-    const senha = inputSenha.value;
-    const maiusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    const minusculas = "abcdefghijklmnopqrstuvwxyz";
-    const numeros = '0123456789';
-
-    let temMaiuscula = false;
-    let temMinuscula = false;
-    let temNumero = false;
-    let temEspecial = false;
-
-    for (let i = 0; i < senha.length; i++) {
-        const letra = senha.charAt(i); //charAt(i) pega o caractere da posição i
-        if(maiusculas.indexOf(letra) !== -1) {
-            temMaiuscula = true;
-        } else if (minusculas.indexOf(letra) !== -1) {
-            temMinuscula = true;
-        } else if (numeros.indexOf(letra) !== -1) {
-            temNumero = true;
-        } else {
-            temEspecial = true; //o que não é letra nem número conta como especial
-        }
-    }
-
-    return senha.length >= 8 && temMaiuscula && temMinuscula && temNumero && temEspecial;
-}
-
 formRedefinir.addEventListener('submit', function (event) {
     event.preventDefault(); //impede o envio do form e a página recarregar
 
@@ -58,7 +30,7 @@ formRedefinir.addEventListener('submit', function (event) {
     if(senhaValor === '') {
         erroSenha.textContent = 'Crie uma nova senha.';
         formularioValido = false;
-    }else if(!senhaForte()) {
+    }else if(!senhaForte(senhaValor)) {
         erroSenha.textContent = 'A senha precisa ter no mínimo 8 caracteres, com maiúscula, minúscula, número e caractere especial.';
         formularioValido = false;
     }

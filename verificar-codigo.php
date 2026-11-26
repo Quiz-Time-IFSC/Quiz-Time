@@ -18,7 +18,7 @@
             </div>
 
             <h1 class="auth-title">Verificar código</h1>
-            <p class="auth-subtitle">Enviamos um código de 6 dígitos para o seu email institucional. Digite-o abaixo para concluir o login.</p> <!--segunda etapa do login do professor (SDI: Código por email)-->
+            <p class="auth-subtitle">Enviamos um código de 6 dígitos para o seu e-mail institucional. Digite-o abaixo para concluir o login.</p> <!--segunda etapa do login do professor (SDI: Código por e-mail)-->
 
             <form id="form-codigo" method="post" action="#" novalidate> <!--action="#" é temporário, até o backend existir-->
 

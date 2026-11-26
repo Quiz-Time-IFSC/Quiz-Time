@@ -18,7 +18,7 @@ function mostrarTempo() {//escreve o tempo restante na tela, no formato 00:00
     }
 
     let display = document.getElementById('timer-display'); //o lugar do relógio na tela
-    display.innerHTML = textoMinutos + ':' + textoSegundos; //ex: 01:05
+    display.textContent = textoMinutos + ':' + textoSegundos; //ex: 01:05
 
     if (tempoRestante <= 10) {
         display.setAttribute('style', 'color: var(--color-error);'); //o guia de estilo manda usar vermelho em contadores críticos
@@ -39,7 +39,12 @@ function tempoEsgotado() {
     document.getElementById('questao-nav').setAttribute('style', 'pointer-events: none;'); //os quadradinhos também travam: com o tempo esgotado, ninguém navega
     btnAnterior.disabled = true; //a navegação também trava
     btnProxima.disabled = true;
-    document.getElementById('aviso-tempo').innerHTML = '<p class="alert-security">Tempo esgotado! Enviando suas respostas...</p>'; //3- avisa o aluno
+    let aviso = document.createElement('p'); //3- avisa o aluno: cria o parágrafo
+    aviso.className = 'alert-security';
+    aviso.textContent = 'Tempo esgotado! Enviando suas respostas...';
+    let areaAviso = document.getElementById('aviso-tempo');
+    areaAviso.textContent = ''; //limpa o que tinha antes
+    areaAviso.appendChild(aviso); //coloca o aviso na tela
     enviarRespostas(); //2- envia o que foi marcado até agora (função do quiz-engine.js)
 }
 

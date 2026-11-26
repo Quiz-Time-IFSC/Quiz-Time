@@ -41,9 +41,9 @@ function trocarAba() {
     //se nenhum grupo ficou visível, avisa. senão, limpa o aviso
     var mensagemVazia = document.getElementById('mensagem-vazia');
     if(gruposVisiveis == 0) {
-        mensagemVazia.innerHTML = 'Nenhum quiz cadastrado neste curso.';
+        mensagemVazia.textContent = 'Nenhum quiz cadastrado neste curso.';
     } else {
-        mensagemVazia.innerHTML = '';
+        mensagemVazia.textContent = '';
     }
 }
 

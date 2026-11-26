@@ -117,32 +117,37 @@ function atualizarProgresso() { //conta as questões respondidas e atualiza a ba
     }
     let porcentagem = (respondidas / questoes.length) * 100; //quanto da barra deve ficar azul 
     document.getElementById('barra-progresso').setAttribute('style', 'width: ' + porcentagem + '%;'); //aplica a largura
-    document.getElementById('contador-respondidas').innerHTML = respondidas + ' de ' + questoes.length + ' questões respondidas'; //texto do protótipo
+    document.getElementById('contador-respondidas').textContent = respondidas + ' de ' + questoes.length + ' questões respondidas'; //texto do protótipo
 }
 
 function desenharChips() { //desenha um quadradinho por questão, com a cor do estado dela
-    let html = '';
+    let nav = document.getElementById('questao-nav'); //a caixa dos quadradinhos
+    nav.textContent = ''; //esvazia os quadradinhos antigos
+
     for (let i = 0; i < questoes.length; i++) { //uma volta para cada questão
         let classeChip = 'questao-chip'; //estado normal
         let estado = 'não respondida'; //texto que o leitor de tela lê junto com o número
-        let atributoAtual = ''; //só a questão da tela recebe aria-current
 
         if(respostas[i] > 0) {
             estado = 'respondida';
         }
 
+        let chip = document.createElement('button'); //cria o botão ainda solto, fora da página
+        chip.type = 'button';
+        chip.textContent = i + 1; //o número que aparece dentro do quadradinho
+        chip.setAttribute('data-indice', i); //guarda a posição da questão (0, 1, 2...) para o clique saber para onde ir
+        chip.setAttribute('aria-label', 'Questão ' + (i + 1) + ', ' + estado); //sem ele o leitor de tela diria só "1", "2", "3"
+
         if(i == indiceAtual) { //é a questão que está na tela
             classeChip = classeChip + ' atual'; //azul
-            atributoAtual = ' aria-current="true"'; //avisa o leitor de tela: "este é o item atual"
+            chip.setAttribute('aria-current', 'true'); //avisa o leitor de tela: "este é o item atual"
         } else if(respostas[i] > 0) {
             classeChip = classeChip + ' respondida'; //verde
         }
 
-        //data-indice guarda a posição da questão (0, 1, 2...) para o clique saber para onde ir
-        //aria-label: sem ele o leitor de tela diria só "1", "2", "3"; assim diz "Questão 1, respondida"
-        html += '<button type="button" class="' + classeChip + '" data-indice="' + i + '" aria-label="Questão ' + (i + 1) + ', ' + estado + '"' + atributoAtual + '>' + (i + 1) + '</button>';
+        chip.className = classeChip;
+        nav.appendChild(chip); //coloca o quadradinho pronto dentro da caixa
     }
-    document.getElementById('questao-nav').innerHTML = html; //troca os quadradinhos de uma vez
 }
 
 function guardarResposta() { //descobre qual rádio está marcado, guarda no array e pinta o bloco
@@ -165,7 +170,7 @@ function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-qu
     pararTimer(); //se o aluno enviou antes do fim, desliga o relógio: assim o envio não acontece duas vezes
     quizEmAndamento = false; //já esta enviando: sair da página deixa de ser perigoso 
     btnEnviar.disabled = true; //envio único: desabilita na hora, para o duplo clique não enviar duas vezes
-    btnEnviar.innerHTML = 'Enviando...'; //avisa o aluno
+    btnEnviar.textContent = 'Enviando...'; //avisa o aluno
 
     let listaRespostas = []; //vai receber um item por questão respondida
     for (let i = 0; i < questoes.length; i++) { //olha cada questão

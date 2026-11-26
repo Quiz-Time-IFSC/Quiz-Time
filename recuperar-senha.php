@@ -19,14 +19,14 @@
             </div>
 
             <h1 class="auth-title">Recuperar senha</h1>
-            <p class="auth-subtitle">Informe seu email institucional. Se ele estiver cadastrado, enviaremos um link para você criar uma nova senha.</p> <!--a frase começa com "se": a tela não confirma se o email existe ou não, para ninguém descobrir quem tem conta no sistema-->
+            <p class="auth-subtitle">Informe seu e-mail institucional. Se ele estiver cadastrado, enviaremos um link para você criar uma nova senha.</p> <!--a frase começa com "se": a tela não confirma se o email existe ou não, para ninguém descobrir quem tem conta no sistema-->
 
             <form id="form-recuperar" method="post" action="#" novalidate> <!--action="#" é temporário, até o back-end existir-->
                 
                 <input type="hidden" name="csrf_token" value=""> <!--reservado para o token CSRF do backend, igual ao login-->
 
                 <div class="form-group">
-                    <label for="email">Email institucional</label>
+                    <label for="email">E-mail institucional</label>
                     <input 
                         type="email"
                         id="email"
@@ -42,7 +42,7 @@
             </form>
 
             <p id="mensagem-enviado" class="aviso-enviado" role="status"> <!--começa escondido (o CSS faz isso). O javascript mostra depois de um envio válido. role="status" faz o leitor de tela anunciar o texto quando ele aparece-->
-                Se o email informado estiver cadastrado, você receberá um link em instantes. Confira também a caixa de spam.
+                Se o e-mail informado estiver cadastrado, você receberá um link em instantes. Confira também a caixa de spam.
             </p> <!--a mensagem é a mesma exista o email ou não: assim a tela não revela quem tem conta no sistema-->
 
             <div class="auth-links">

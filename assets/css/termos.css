@@ -1,0 +1,40 @@
+/*termos de uso e política de privacidade*/
+.termos {/*coluna central que guarda todo o conteúdo da tela*/
+    max-width: 720px; /*largura boa para leitura de texto corrido*/
+    margin: 0 auto; /*centraliza a coluna na tela*/
+    padding: 1.5rem 1rem 2.5rem; /*respiro em cima e embaixo. 1rem nas laterais para caber em 360px*/
+}
+
+.termos-voltar {/*link "voltar para o cadastro"*/
+    display: block; /*o link ocupa a linha toda*/
+    margin-bottom: 1rem; /*espaço entre o link e o título*/
+    color: var(--color-primary-hover); /*azul escuro*/
+    font-size: 0.875rem; /*texto pequeno*/
+}
+
+.termos h1 {
+    margin: 0.75rem 0 0.25rem; /*pouco espaço embaixo, para colar na versão*/
+    font-size: 1.5rem; /*mesmo tamanho dos títulos do ranking e do histórico*/
+}
+
+.termos .alert-security {
+    margin: 1rem 0 1.5rem; /*espaço acima e abaixo do aviso de rascunho*/
+}
+
+.termos section {/*cada seção dos termos*/
+    margin-bottom: 1.5rem; /*espaço entre uma seção e a próxima*/
+}
+
+.termos h2 {
+    margin: 0 0 0.5rem; /*título da seção colado no texto dela*/
+    font-size: 1.125rem; /*menor que o título da página*/
+}
+
+.termos p,
+.termos li {
+    line-height: 1.6; /*linhas um pouco mais afastadas: leitura mais confortável em texto longo*/
+}
+
+.termos ul {
+    padding-left: 1.25rem; /*recuo das bolinhas da lista*/
+}

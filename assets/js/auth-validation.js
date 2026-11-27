@@ -17,15 +17,14 @@ formLogin.addEventListener('submit', function (event) {
     event.preventDefault(); //impede o comportamento padrão do navegador de enviar o formulário e recarregar a página
 
     const emailValor = inputEmail.value.trim(); //.value pega o texto que o usuário digitou no campo. .trim()remove os espaços em branco do inicio e do fim
-    const senhaValor = inputSenha.value.trim();
-
+    const senhaValor = inputSenha.value; //senha não leva trim(): um espaço pode fazer parte dela (igual ao cadastro)
     erroEmail.textContent = ''; //limpa qualquer mensagem de erro antiga antes de validar de novo
     erroSenha.textContent = '';
 
     let formularioValido = true; //começa assumindo que está tudo certo. qualquer erro encontrado abaixo muda isso para false
 
     if(emailValor === '') {
-        erroEmail.textContent = 'Preencha seu email institucional.'; //escreve o texto de erro dentro do <span>, que passa a aparecer na tela
+        erroEmail.textContent = 'Preencha seu e-mail institucional.'; //escreve o texto de erro dentro do <span>, que passa a aparecer na tela
         formularioValido = false;
     }
 

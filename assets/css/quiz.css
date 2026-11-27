@@ -1,0 +1,77 @@
+/*estilos específicos da tela detalhes-quiz.php*/
+.quiz-detalhes {
+    max-width: 720px; /*coluna central estreita*/
+    margin: 0 auto; /*centraliza a coluna na tela*/
+    padding: 1.5rem 1.5rem 2.5rem;/*respiro: topo, laterais e embaixo*/
+}
+
+.link-voltar {
+    display: inline-block; /*permite aplicar margem embaixo*/
+    margin-bottom: 1rem; /*espaço até a tag do curso*/
+    color: var(--color-text-muted); /*cinza discreto: link secundário*/
+    text-decoration: none; /*sem sublinhado até passar o mouse*/
+}
+
+.link-voltar:hover {
+    color: var(--color-primary-hover); /*azul escuro ao passar o mouse*/
+    text-decoration: underline; /*sublinha para indicar que é clicável*/
+}
+
+.quiz-detalhes-tags {
+    margin: 0.5rem 0; /*espaço acima e abaixo de disciplina + dificuldade*/
+}
+
+.quiz-detalhes-descricao {
+    margin: 0 0 1.25rem; /*espaço abaixo da descrição*/
+}
+
+.quiz-meta {
+    padding: 1rem 1.25rem; /*respiro interno da caixa*/
+    margin-bottom: 1.5rem; /*espaço até o bloco do botão*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 1px solid var(--color-border); /*contorno fino*/
+    border-radius: 8px; /*cantos arredondados, igual ao card*/
+}
+
+.quiz-meta-item {
+    display: inline-block; /*itens lado a lado. Quebram linha em tela estreita*/ 
+    vertical-align: top; /*alinha pelo topo*/
+    margin-right: 2rem; /*espaço entre um item e o próximo*/
+}
+
+.quiz-meta-item span,
+.quiz-meta-item strong {
+    display: block; /*rótulo em cima, valor embaixo*/
+}
+
+.quiz-acao {
+    padding: 1.25rem; /*respiro interno*/
+    margin-bottom: 1.75rem; /*espaço até "Antes de começar"*/
+    background-color: var(--color-surface); /*fundo branco*/
+    border: 1px solid var(--color-border); /*contorno fino*/
+    border-radius: 8px; /*cantos arredondados*/
+}
+
+.quiz-acao .btn {
+    width: 100%; /*botão ocupa toda a largura do bloco*/
+}
+
+.quiz-regras h2 {
+    margin: 0 0 0.75rem; /*espaço abaixo do título da lista*/
+}
+
+.quiz-regras ul{
+    margin: 0; /*tira a margem padrão da lista*/
+    padding-left: 1.25rem; /*recuo das bolinhas*/
+}
+
+.quiz-regras li {
+    margin-bottom: 0.4rem; /*espaço entre as regras*/
+}
+
+/*quiz já respondido: separa o botão "Ver meu resultado"*/
+.quiz-acao .btn + .btn {
+    margin-top: 0.75rem; /*espaço entre dois botões empilhados, só quando um vem logo depois do outro*/
+}
+
+

@@ -1,4 +1,4 @@
-/*auth.css - estilos específicos da tela de login (tela 1) do QuizTime IFSC*/
+/*auth.css - estilos compartilhados das telas de autenticação (login e cadastro) do QuizTime IFSC*/
 /*este arquivo depende do global.css ja estar carregado antes, pois reaproveita as variáveis de cor definidas no :root de la*/
 .auth-wrap {
     min-height: 100vh; /*a área ocupada, no mínimo, a altura inteira da tela (100% "viewport height"),mesmo se o conteúdo for pequeno*/
@@ -67,7 +67,7 @@
 .form-group input {
     width: 100%; /*campo ocupa toda a largura disponível dentro do cartão*/
     padding: 0.65rem 0.85rem; /*espaço interno, pra não ficar apertado*/
-    border: 1px solid var(--color-border); /*contorno fino cinza, reaproveitando o token*/
+    border: 1px solid var(--color-border-strong); /*contorno fino cinza, reaproveitando o token*/
     border-radius: 6px;
     font-size: 1rem;
     font-family: inherit; /*usa a mesma fonte do site, em vez da fonte padrão do navegador para inputs*/
@@ -88,9 +88,65 @@
     text-align: center; /*centraliza o link horizontalmente dentro do card*/
 }
 
+/*linha "não tem conta? criar conta", abaixo do "esqueci minha senha"*/
+.auth-links-cadastro {
+    margin: 0.75rem 0 0; /*só espaço em cima*/
+    font-size: 0.875rem;
+    color: var(--color-text-muted); /*o "não tem conta?" fica cinza. o link continua com a cor do .auth-links a*/
+}
+
+/*aviso que aparece depois do envio da recuperação de senha*/
+.aviso-enviado {
+    display: none; /*escondido por padrão. o javascript troca para block quando o envio é válido*/
+    margin-top: 1.25rem; /*espaço entre o botão e o aviso*/
+    padding: 0.75rem 1rem; /*espaço interno da caixa*/
+    border: 1px solid var(--color-primary); /*contorno azul, é um aviso informativo, não de erro*/
+    border-radius: 6px;
+    background-color: var(--color-primary-light); /*fundo azul bem claro, token do global.css*/
+    color: var(--color-primary-hover); /*texto azul escuro, com bom contraste sobre o fundo claro*/
+    font-size: 0.875rem;
+}
+
 .mensagem-erro {
     display: block; /*por padrão, <span> é inline. block faz ele se comportar como um bloco próprio, empurrando o que vier depois para a linha de baixo*/
     margin-top: 0.35rem; /*respiro entre o campo de input e o texto de erro*/
     font-size: 0.8rem; /*um pouco menor que o texto padrão (1rem)*/
     color: var(--color-error); /*reaproveitei o token de cor (vermelho) que já existe no :root do global.css*/
+}
+
+.auth-card .alert-security {/*aviso de segurança dentro do cartão de login/cadastro*/
+    margin-bottom: 1.5rem; /*espaço entre o aviso e o primeiro campo do formulário*/
+}
+
+.dica-campo {/*texto de ajuda embaixo de um campo*/
+    display: block; /*ocupa a linha toda, abaixo do campo*/
+    margin-top: 0.35rem; /*pequeno espaço entre o campo e a dica*/
+    color: var(--color-text-muted); /*cinza médio: é informação de apoio*/
+    font-size: 0.8125rem; /*texto pequeno, um pouco menor que o rótulo*/
+}
+
+.grupo-aceite {/*bloco do checkbox de aceite + mensagem de erro*/
+    margin-bottom: 1.25rem; /*mesmo espaço que existe entre os outros campos*/
+}
+
+.campo-aceite {/*checkbox e texto lado a lado*/
+    display: flex; /*coloca o checkbox e o texto na mesma linha*/
+    align-items: flex-start; /*se o texto quebrar em duas linhas, o checkbox fica alinhado com a primeira*/
+    gap: 0.5rem; /*espaço entre o checkbox e o texto*/
+}
+
+.campo-aceite input {/*o checkbox*/
+    flex-shrink: 0; /*impede o checkbox de ser amassado quando o texto é longo*/
+    width: 1rem; /*tamanho fixo, um pouco maior que o padrão, mais fácil de clicar*/
+    height: 1rem;
+    margin-top: 0.15rem; /*alinha o checkbox com a altura da primeira linha de texto*/
+}
+
+.campo-aceite label {/*texto de aceite*/
+    font-size: 0.875rem; /*texto pequeno*/
+    color: var(--color-text-main); /*texto escuro*/
+}
+
+.campo-aceite a {/*link para os termos*/
+    color: var(--color-primary-hover); /*azul escuro: contraste de texto acima de 4.5:1 (WCAG AA)*/
 }

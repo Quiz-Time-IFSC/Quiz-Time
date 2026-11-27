@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -13,13 +14,34 @@
 <body>
 
     <main>
-        <h1>QuizTime IFSC</h1>
 
-        <p>Você está logado!</p>
+        <header>
+            <h1>QuizTime IFSC</h1>
 
-        <div class="col"><a href="quiz-creator.html">Criar Quiz</a></div>
+            <div>
+                <span id="nomeProfessor">Olá!</span>
+                <button id="logout">Sair</button>
+            </div>
+        </header>
 
-        <button id="logout">Sair</button>
+        <section>
+            <h2>Painel do Professor</h2>
+
+            <p>Gerencie seus quizzes e atividades.</p>
+
+            <a href="quiz-creator.html">Criar novo Quiz</a>
+        </section>
+
+        <section>
+            <h2>Meus Quizzes</h2>
+
+            <div id="listaQuizzes">
+                <p id="carregando">Carregando quizzes...</p>
+            </div>
+        </section>
+
+        <p id="mensagemHome"></p>
+
     </main>
 
     <script src="../js/home.js"></script>

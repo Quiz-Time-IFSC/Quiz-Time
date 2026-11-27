@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visualizar Quiz - QuizTime IFSC</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+</head>
+
+<body>
+
+    <main>
+
+        <a href="home.html">Voltar para meus quizzes</a>
+
+        <h1 id="tituloPagina">Visualizar Quiz</h1>
+
+        <section id="visualizacaoQuiz">
+
+            <h2 id="tituloQuiz"></h2>
+
+            <p id="descricaoQuiz"></p>
+
+            <div id="listaAtividades"></div>
+
+            <button type="button" id="editarQuiz">Editar Quiz</button>
+
+            <button type="button" id="excluirQuiz">Excluir Quiz</button>
+
+        </section>
+
+        <section id="edicaoQuiz" hidden>
+
+            <h2>Editar Quiz</h2>
+
+            <form id="formQuiz">
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" required>
+
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao"></textarea>
+
+                <h3>Atividades</h3>
+
+                <div id="editorAtividades"></div>
+
+                <button type="button" id="adicionarAtividade">
+                    Adicionar atividade
+                </button>
+
+                <button type="submit">Salvar alterações</button>
+
+                <button type="button" id="cancelarEdicao">
+                    Cancelar
+                </button>
+
+            </form>
+
+        </section>
+
+        <p id="mensagemQuiz"></p>
+
+    </main>
+
+    <script src="../js/quiz-view.js"></script>
+
+</body>
+
+</html>

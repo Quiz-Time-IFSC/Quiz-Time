@@ -1,5 +1,3 @@
-
-
 const botaoLogout = document.getElementById("logout");
 const listaQuizzes = document.getElementById("listaQuizzes");
 const mensagemHome = document.getElementById("mensagemHome");

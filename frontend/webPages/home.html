@@ -1,51 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>QuizTime IFSC</title>
+    <title>Meus quizzes | QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/professor.css">
 </head>
 
 <body>
+    <header class="app-header">
+        <a href="home.html" class="app-logo">
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </a>
+        <span class="tag">Instrutor</span>
+        <div class="app-header-direita">
+            <span id="nomeProfessor" class="app-usuario-nome">Prof. Marcos André</span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">MA</span>
+            <button id="logout" type="button" class="btn btn-outline">Sair</button>
+        </div>
+    </header>
 
-    <main>
+    <div class="app-layout">
+        <nav class="app-sidebar" aria-label="Menu do instrutor">
+            <ul>
+                <li><a href="home.html" aria-current="page">Dashboard</a></li>
+                <li><a href="home.html">Meus Quizzes</a></li>
+                <li><a href="#">Alunos</a></li>
+                <li><a href="#">Perfil</a></li>
+            </ul>
+        </nav>
 
-        <header>
-            <h1>QuizTime IFSC</h1>
+        <main class="professor-content">
+            <h1>Meus quizzes</h1>
+            <p class="text-muted">Gerencie os quizzes que você criou, organizados por curso.</p>
 
-            <div>
-                <span id="nomeProfessor">Olá!</span>
-                <button id="logout">Sair</button>
-            </div>
-        </header>
+            <a href="quiz-creator.html" class="btn btn-primary btn-criar">+ Criar novo quiz</a>
 
-        <section>
-            <h2>Painel do Professor</h2>
-
-            <p>Gerencie seus quizzes e atividades.</p>
-
-            <a href="quiz-creator.html">Criar novo Quiz</a>
-        </section>
-
-        <section>
-            <h2>Meus Quizzes</h2>
+            <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
+                <button type="button" class="aba-curso ativo" aria-pressed="true">Todos os cursos</button>
+                <button type="button" class="aba-curso" aria-pressed="false">ADS</button>
+                <button type="button" class="aba-curso" aria-pressed="false">Ciência da Computação</button>
+                <button type="button" class="aba-curso" aria-pressed="false">Informática para Internet</button>
+                <button type="button" class="aba-curso" aria-pressed="false">Gestão da TI</button>
+            </nav>
 
             <div id="listaQuizzes">
-                <p id="carregando">Carregando quizzes...</p>
+                <p id="carregando" class="mensagem-vazia">Carregando quizzes...</p>
             </div>
-        </section>
 
-        <p id="mensagemHome"></p>
-
-    </main>
+            <p id="mensagemHome" class="mensagem-vazia" role="alert"></p>
+        </main>
+    </div>
 
     <script src="../js/home.js"></script>
-
 </body>
 
 </html>

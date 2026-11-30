@@ -1,74 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Visualizar Quiz - QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/professor.css">
+    <link rel="stylesheet" href="../css/wizard.css">
 </head>
 
 <body>
+    <header class="app-header">
+        <a href="home.html" class="app-logo">
+            <span class="app-logo-mark">Q</span>
+            <span class="app-logo-text">QuizTime IFSC</span>
+        </a>
+        <span class="tag">Instrutor</span>
+        <div class="app-header-direita">
+            <span class="app-usuario-nome">Professor</span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">P</span>
+        </div>
+    </header>
 
-    <main>
-
-        <a href="home.html">Voltar para meus quizzes</a>
+    <main class="professor-content wizard">
+        <a href="home.html" class="wizard-cancelar">&larr; Voltar para meus quizzes</a>
 
         <h1 id="tituloPagina">Visualizar Quiz</h1>
 
-        <section id="visualizacaoQuiz">
-
+        <section id="visualizacaoQuiz" class="wizard-etapa">
             <h2 id="tituloQuiz"></h2>
-
-            <p id="descricaoQuiz"></p>
+            <p id="descricaoQuiz" class="text-muted"></p>
 
             <div id="listaAtividades"></div>
 
-            <button type="button" id="editarQuiz">Editar Quiz</button>
-
-            <button type="button" id="excluirQuiz">Excluir Quiz</button>
-
+            <div class="wizard-acoes">
+                <button type="button" id="editarQuiz" class="btn btn-outline">Editar Quiz</button>
+                <button type="button" id="excluirQuiz" class="btn btn-danger">Excluir Quiz</button>
+            </div>
         </section>
 
-        <section id="edicaoQuiz" hidden>
-
+        <section id="edicaoQuiz" class="wizard-etapa" hidden>
             <h2>Editar Quiz</h2>
 
             <form id="formQuiz">
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input type="text" id="titulo" required>
+                </div>
 
-                <label for="titulo">Título</label>
-                <input type="text" id="titulo" required>
-
-                <label for="descricao">Descrição</label>
-                <textarea id="descricao"></textarea>
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" rows="3"></textarea>
+                </div>
 
                 <h3>Atividades</h3>
-
                 <div id="editorAtividades"></div>
 
-                <button type="button" id="adicionarAtividade">
-                    Adicionar atividade
-                </button>
-
-                <button type="submit">Salvar alterações</button>
-
-                <button type="button" id="cancelarEdicao">
-                    Cancelar
-                </button>
-
+                <div class="wizard-acoes">
+                    <button type="button" id="adicionarAtividade" class="btn btn-outline">
+                        Adicionar atividade
+                    </button>
+                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                    <button type="button" id="cancelarEdicao" class="btn btn-outline">Cancelar</button>
+                </div>
             </form>
-
         </section>
 
-        <p id="mensagemQuiz"></p>
-
+        <p id="mensagemQuiz" class="wizard-erro" role="alert"></p>
     </main>
 
     <script src="../js/quiz-view.js"></script>
-
 </body>
 
 </html>

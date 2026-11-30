@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login - QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
@@ -12,76 +11,61 @@
 </head>
 
 <body>
-
     <main class="auth-wrap">
-
         <div class="auth-card">
-
             <div class="auth-logo">
                 <span class="auth-logo-mark">Q</span>
                 <span class="auth-logo-text">QuizTime IFSC</span>
             </div>
 
-            <h1 class="auth-title">Entrar</h1>
+            <h1 class="auth-title">Entrar na sua conta</h1>
+            <p class="auth-subtitle">Acesse com seu e-mail institucional e sua senha.</p>
 
-            <p class="auth-subtitle">
-                Entre com sua conta para continuar.
+            <p class="alert-security">
+                O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS.
+                Sua conta é pessoal e intransferível: não compartilhe sua senha.
             </p>
 
-            <form id="loginForm">
-
+            <form id="loginForm" method="post" novalidate>
                 <div class="form-group">
-                    <label for="email">E-mail</label>
-
+                    <label for="email">E-mail institucional</label>
                     <input
                         type="email"
                         id="email"
                         name="email"
+                        autocomplete="username"
                         required
+                        placeholder="seu.nome@ifsc.edu.br"
                     >
-
                     <span id="erro-email" class="mensagem-erro"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="senha">Senha</label>
-
                     <input
                         type="password"
                         id="senha"
                         name="senha"
+                        autocomplete="current-password"
                         required
+                        placeholder="Digite sua senha"
                     >
-
                     <span id="erro-senha" class="mensagem-erro"></span>
                 </div>
 
-                <span
-                    id="mensagem-login"
-                    class="mensagem-erro"
-                    role="alert"
-                ></span>
+                <span id="mensagem-login" class="mensagem-erro" role="alert"></span>
 
-                <button
-                    type="submit"
-                    class="btn btn-primary auth-submit"
-                >
-                    Entrar
-                </button>
-
+                <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
             </form>
 
             <div class="auth-links">
-                <a href="cadastro.html">
-                    Criar conta
-                </a>
+                <p class="auth-links-cadastro">
+                    Não tem conta? <a href="cadastro.html">Criar conta</a>
+                </p>
             </div>
-
         </div>
-
     </main>
 
     <script src="../js/login.js"></script>
-
 </body>
 </html>

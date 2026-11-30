@@ -1,0 +1,140 @@
+/*estilos específicos da tela dashboard.php*/
+#input-busca {
+    flex: 1; /*ocupa o espaço livre entre o logo e os atalhos...*/
+    max-width: 320px; /*...mas nunca passa de 320px*/
+    min-width: 0; /*permite encolher no celular em vez de estourar a tela*/
+    padding: 0.5rem 0.75rem; /*respiro interno do texto digitado*/
+    border: 1px solid var(--color-border-strong); /*contorno fino, mesmo padrão dos inputs do login*/
+    border-radius: 6px; /*cantos arredondados*/
+    font-family: inherit; /*usa a mesma fonte do site*/
+    font-size: 1rem; /*tamanho do texto digitado*/
+}
+
+.dashboard-content {
+    flex: 1; /*ocupa toda a largura que sobra ao lado do menu*/
+    min-width: 0; /*deixa o conteúdo encolher sem estourar a tela*/
+    padding: 1.5rem 1.5rem 2rem; /*respiro em volta: o espaço de cima antes vinha da margem do cabeçalho*/
+}
+
+.filtros-bar {
+    margin: 1rem 0; /*espaço acima e abaixo da barra de filtros*/
+    display: flex;
+    flex-wrap: wrap; /* deixa o select de dificuldade descer para a linha de baixo */
+    gap: 0.75rem;
+}
+
+.filtros-bar select {
+    display: inline-block; /*fica lado a lado com os outros filtros*/
+    margin: 0 0.75rem 0.75rem 0; /*espaço à direita e embaixo de cada select*/
+    padding: 0.5rem 0.75rem; /*respiro interno do texto*/
+    border: 1px solid var(--color-border-strong); /*contorno fino escuro, mesmo padrão dos outros campos*/
+    border-radius: 6px; /*cantos arredondados*/
+    font-family: inherit; /*usa a fonte do site, não a padrão do navegador*/
+    background-color: var(--color-surface); /*fundo branco*/
+    max-width: 100%; /* o select nunca passa da largura da tela */
+}
+
+.filtros-bar .btn {
+    vertical-align: top; /*alinha o botão pelo topo com os selects ao lado*/
+}
+
+/*caixa dos selos do card: pílulas lado a lado, quebrando de linha só se faltar espaço*/
+.quiz-card-selos {
+    display: flex; /*selos na mesma linha...*/
+    flex-wrap: wrap; /*...e descem para a linha de baixo quando não couberem*/
+    align-items: center; /*alinha os selos na vertical*/
+    gap: 0.35rem; /*espaço entre os selos, na horizontal e na vertical*/
+}
+
+/*selo "já respondido" no card do quiz (o aluno já usou a única tentativa)*/
+.badge-respondido {
+    background-color: var(--color-primary-light); /*azul bem claro, o mesmo fundo dos selos azuis do site*/
+    color: var(--color-primary-hover); /*azul escuro #075985: contraste bom sobre o fundo claro*/
+    text-transform: none; /*mantém "Respondido" em minúsculas, como no protótipo (o .badge deixaria em caixa alta)*/
+}
+
+/*grade de cards: o navegador encaixa quantas colunas de pelo menos 260px couberem*/
+#container-quizzes {
+    display: grid; /*liga o layout em grade*/
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /*cada coluna tem no mínimo 260px e divide o espaço que sobra por igual; o navegador decide quantas colunas cabem*/
+    gap: 1rem; /*espaço entre os cards, na horizontal e na vertical*/
+    max-width: 900px; /*limita a 3 colunas em tela larga, como no protótipo*/
+}
+
+/*dentro da grade, o card deixa de ter largura e margem fixas (valem as regras da grade)*/
+.quiz-card {
+    display: flex; /*conteúdo do card empilhado em coluna...*/
+    flex-direction: column; /*...para o botão poder descer até a base*/
+    width: auto; /*a largura agora vem da coluna da grade*/
+    margin: 0; /*o espaço entre cards vem do gap*/
+}
+
+.quiz-card .btn {
+    margin-top: auto; /*empurra o botão para a base do card: todos os botões ficam alinhados, mesmo com descrições de tamanhos diferentes*/
+    width: 100%; /*botão ocupa a largura toda do card, como no protótipo*/
+    text-align: center; /*texto centralizado no botão (o link <a> alinha à esquerda por padrão)*/
+}
+
+/*mensagem "nenhum quiz encontrado": ocupa a linha toda da grade, não só uma coluna*/
+#container-quizzes > p {
+    grid-column: 1 / -1; /*da primeira à última coluna*/
+}
+
+/*linha "Filtros ativos": pílulas dos filtros em uso + botão de limpar tudo*/
+.filtros-ativos {
+    display: flex; /*título, pílulas e botão na mesma linha...*/
+    flex-wrap: wrap; /*...quebrando de linha no celular*/
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+}
+
+.filtros-ativos[hidden] {
+    display: none; /*o display:flex acima ganharia do atributo hidden; esta regra garante que escondido fica escondido*/
+}
+
+.filtros-ativos-titulo {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+/*pílula de um filtro ativo: texto + botão ×*/
+.chip-filtro {
+    display: inline-flex; /*texto e × lado a lado*/
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+    border-radius: 12px; /*formato de pílula, mesmo das tags*/
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover); /*azul escuro: contraste AA*/
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.chip-filtro-remover {
+    border: none; /*tira a borda padrão do botão*/
+    background: none; /*sem fundo: só o ×*/
+    color: inherit; /*usa o azul escuro da pílula*/
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+    cursor: pointer;
+}
+
+/*botão "Limpar todos os filtros": parece um link*/
+.btn-limpar-todos {
+    border: none;
+    background: none;
+    padding: 0.25rem;
+    color: var(--color-primary-hover);
+    font-family: inherit;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.chip-filtro-remover:focus-visible,
+.btn-limpar-todos:focus-visible {
+    outline: 2px solid var(--color-primary); /*foco visível para quem usa teclado*/
+    outline-offset: 2px;
+}

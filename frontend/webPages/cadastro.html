@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cadastro - QuizTime IFSC</title>
+    <title>Criar conta - QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/auth.css">
@@ -22,10 +22,15 @@
                 <span class="auth-logo-text">QuizTime IFSC</span>
             </div>
 
-            <h1 class="auth-title">Criar conta</h1>
+            <h1 class="auth-title">Criar sua conta</h1>
 
             <p class="auth-subtitle">
-                Cadastre-se para começar a usar o QuizTime.
+                Preencha os dados abaixo para acessar os quizzes.
+            </p>
+
+            <p class="alert-security">
+                O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS.
+                Sua conta é pessoal e intransferível. Não reutilize senhas de outros serviços.
             </p>
 
             <form id="cadastroForm">
@@ -33,14 +38,16 @@
                 <div class="form-group">
 
                     <label for="nome">
-                        Nome
+                        Nome completo
                     </label>
 
                     <input
                         type="text"
                         id="nome"
                         name="nome"
+                        autocomplete="name"
                         required
+                        placeholder="Seu nome completo"
                     >
 
                     <span
@@ -54,14 +61,16 @@
                 <div class="form-group">
 
                     <label for="email">
-                        E-mail
+                        E-mail institucional
                     </label>
 
                     <input
                         type="email"
                         id="email"
                         name="email"
+                        autocomplete="username"
                         required
+                        placeholder="seu.nome@ifsc.edu.br"
                     >
 
                     <span
@@ -82,8 +91,15 @@
                         type="password"
                         id="senha"
                         name="senha"
+                        autocomplete="new-password"
                         required
+                        placeholder="Crie uma senha forte"
                     >
+
+                    <span class="dica-campo">
+                        Mínimo de 8 caracteres, com letra maiúscula, letra minúscula,
+                        número e caractere especial.
+                    </span>
 
                     <span
                         id="erro-senha"
@@ -146,7 +162,7 @@
             <div class="auth-links">
 
                 <a href="login.html">
-                    Já tenho uma conta
+                    Já tem uma conta? Entrar
                 </a>
 
             </div>

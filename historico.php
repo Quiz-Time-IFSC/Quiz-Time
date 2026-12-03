@@ -1,9 +1,28 @@
+<?php
+require_once __DIR__ . '/backend/seguranca.php';
+require_once __DIR__ . '/backend/conexao.php';
+exigir_papel('aluno'); //só aluno logado entra aqui
+$nomeUsuario = $_SESSION['usuario_nome'] ?? ''; //nome completo (vai no aria-label do avatar)
+$iniciaisUsuario = iniciais($nomeUsuario);
+$cursoUsuario = $_SESSION['usuario_curso'] ?? '';
+
+//bloco do Vitor (guia, passo D5): só as tentativas FINALIZADAS deste aluno, da mais recente para a mais antiga
+$sh = $pdo->prepare("SELECT t.id, t.acertos, t.total, t.percentual, t.data_fim, q.titulo, d.nome AS disciplina,
+        (SELECT COUNT(*) + 1 FROM Tentativas t2 WHERE t2.id_Quiz = t.id_Quiz AND t2.status = 'finalizada' AND t2.percentual > t.percentual) AS posicao,
+        (SELECT COUNT(*) FROM Tentativas t3 WHERE t3.id_Quiz = t.id_Quiz AND t3.status = 'finalizada') AS participantes
+    FROM Tentativas t JOIN Quizzes q ON q.id = t.id_Quiz LEFT JOIN Disciplinas d ON d.id = q.id_Disciplina
+    WHERE t.id_Cliente = :c AND t.status = 'finalizada'
+    ORDER BY t.data_fim DESC");
+$sh->execute([':c' => $_SESSION['usuario_id']]);
+$historico = $sh->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Histórico - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css"> <!--tokens e componentes compartilhados-->
     <link rel="stylesheet" href="assets/css/historico.css"> <!--estilos específicos dessa tela-->
@@ -18,8 +37,8 @@
             <input type="search" name="busca" class="app-busca" placeholder="Buscar quizzes..." aria-label="Buscar quizzes">
         </form>
         <div class="app-header-direita">
-            <a href="ranking.php"><span aria-hidden="true">🏆</span> Ranking Geral</a>
-            <span class="avatar-usuario" role="img" aria-label="Rafael Agra">RF</span>
+            <span class="avatar-usuario" role="img" aria-label="<?= e($nomeUsuario) ?>"><?= e($iniciaisUsuario) ?></span>
+            <button type="button" id="btn-sair" class="btn btn-outline">Sair</button> <!--encerra a sessão no servidor (cabecalho.js)-->
         </div>
     </header>
 
@@ -35,7 +54,7 @@
 
     <main class="historico"> <!--coluna central que guarda todo o conteúdo da tela-->
         <a class="historico-voltar" href="dashboard.php">&larr; Voltar para quizzes disponíveis</a> <!--volta para a lista de quizzes-->
-        <p class="selo-curso">Informática para Internet (CTII)</p> <!--curso, em destaque escuro-->
+        <p class="selo-curso"><?= e($cursoUsuario) ?></p> <!--curso, em destaque escuro-->
         <h1>Meu histórico de quizzes</h1>
         <p class="text-muted">Resultados definitivos de todos os quizzes respondidos</p> <!--legenda-->
 
@@ -56,41 +75,18 @@
                     <th scope="col" class="col-num">%</th>
                     <th scope="col" class="col-num">Posição no ranking</th>
                 </tr>
-                <tr class="linha-quiz" data-ordem="1" data-percentual="80">
-                    <td class="quiz-nome"><a href="resultado.php?id=501">Estruturas Condicionais e Laços</a></td>
-                    <td><span class="tag">Lógica de Programação</span></td>
-                    <td class="col-num">8/10</td>
-                    <td class="col-num pct-alto">80%</td> <!--pct-alto: 70% ou mais, verde-->
-                    <td class="col-num posicao">12º de 27</td>
+                <?php foreach ($historico as $n => $h):
+                    $pct = (int)round($h['percentual']);
+                    $classePct = $pct >= 70 ? 'pct-alto' : ($pct >= 50 ? 'pct-medio' : 'pct-baixo'); //verde, laranja, vermelho
+                ?>
+                <tr class="linha-quiz" data-ordem="<?= $n + 1 ?>" data-percentual="<?= $pct ?>"> <!--data-ordem: 1 é a mais recente (o historico-actions.js lê estes dois atributos)-->
+                    <td class="quiz-nome"><a href="resultado.php?tentativa=<?= (int)$h['id'] ?>"><?= e($h['titulo']) ?></a></td>
+                    <td><span class="tag"><?= e($h['disciplina'] ?? '') ?></span></td>
+                    <td class="col-num"><?= (int)$h['acertos'] ?>/<?= (int)$h['total'] ?></td>
+                    <td class="col-num <?= $classePct ?>"><?= $pct ?>%</td>
+                    <td class="col-num posicao"><?= (int)$h['posicao'] ?>º de <?= (int)$h['participantes'] ?></td>
                 </tr>
-                <tr class="linha-quiz" data-ordem="2" data-percentual="88">
-                    <td class="quiz-nome"><a href="resultado.php?id=502">Classes, Objetos e Herança</a></td>
-                    <td><span class="tag">Programação Orientada a Objetos</span></td>
-                    <td class="col-num">7/8</td>
-                    <td class="col-num pct-alto">88%</td>
-                    <td class="col-num posicao">5º de 24</td>
-                </tr>
-                <tr class="linha-quiz" data-ordem="3" data-percentual="90">
-                   <td class="quiz-nome"><a href="resultado.php?id=503">Modelagem Relacional</a></td>
-                   <td><span class="tag">Banco de Dados</span></td>
-                   <td class="col-num">9/10</td>
-                   <td class="col-num pct-alto">90%</td>
-                   <td class="col-num posicao">3º de 29</td>
-                </tr>
-                <tr class="linha-quiz" data-ordem="4" data-percentual="56">
-                    <td class="quiz-nome"><a href="resultado.php?id=504">Criptografia e Boas Práticas</a></td>
-                    <td><span class="tag">Segurança da Informação</span></td>
-                    <td class="col-num">5/9</td>
-                    <td class="col-num pct-medio">56%</td> <!--pct-medio: de 50 a 69%, laranja-->
-                    <td class="col-num posicao">19º de 26</td>
-                </tr>
-                <tr class="linha-quiz" data-ordem="5" data-percentual="40">
-                    <td class="quiz-nome"><a href="resultado.php?id=505">Levantamento de Requisitos</a></td>
-                    <td><span class="tag">Projetos de Sistema</span></td>
-                    <td class="col-num">6/15</td>
-                    <td class="col-num pct-baixo">40%</td> <!--pct-baixo: abaixo de 50%, vermelho-->
-                    <td class="col-num posicao">18º de 20</td>
-                </tr>
+                <?php endforeach; ?>
             </table>
         </div>
         
@@ -103,6 +99,8 @@
         </section>  
     </main>
     </div> <!--fecha .app-layout-->
+    <script src="assets/js/api.js" defer></script>
+    <script src="assets/js/cabecalho.js" defer></script>
     <script src="assets/js/historico-actions.js" defer></script>
 </body>
 </html>

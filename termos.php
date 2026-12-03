@@ -1,9 +1,11 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Termos de uso e privacidade - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css"> <!--tokens e componentes compartilhados-->
     <link rel="stylesheet" href="assets/css/termos.css"> <!--estilos específicos dessa tela-->

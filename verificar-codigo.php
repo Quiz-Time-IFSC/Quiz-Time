@@ -1,9 +1,11 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verificar código - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/auth.css"> <!--mesmo cartão das outras telas de autenticação-->
@@ -38,6 +40,8 @@
                     <span id="erro-codigo" class="mensagem-erro"></span>
                 </div>
 
+                <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p> <!--erro geral e aviso de reenvio: o JS escreve aqui-->
+
                 <button type="submit" class="btn btn-primary auth-submit">Confirmar código</button>
             </form>
 
@@ -48,6 +52,7 @@
             </div>
         </div>
     </main> 
+    <script src="assets/js/api.js"></script>
     <script src="assets/js/verificar-validation.js"></script>
 </body>
 </html>

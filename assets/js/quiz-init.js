@@ -4,21 +4,13 @@ const formIniciar = document.getElementById('form-iniciar-quiz'); //o formulári
 const btnIniciar = document.getElementById('btn-iniciar-quiz'); //o botão dentro dele
 const avisoErro = document.getElementById('erro-iniciar'); //parágrafo onde aparece a mensagem de erro (null se o aluno já respondeu)
 
-//código de erro da API (combinado com o backend) -> texto que o aluno vê
-const mensagensErro = {
-    TENTATIVA_JA_REALIZADA: 'Você já respondeu este quiz. Cada quiz tem apenas uma tentativa.',
-    RATE_LIMIT_EXCEEDED: 'Muitas tentativas em pouco tempo. Aguarde um instante e tente de novo.',
-    ACESSO_NEGADO: 'Você não tem acesso a este quiz.',
-    CSRF_INVALIDO: 'Sua sessão expirou. Recarregue a página e tente de novo.'
-};
-
-//mostra a mensagem do código recebido. se o código não está na lista, usa um texto genérico
+//mostra a mensagem do código recebido, usando a tabela única do api.js (MENSAGENS_ERRO). código desconhecido usa um texto genérico
 function mostrarErroIniciar(codigo) {
     if (avisoErro === null) { //tela do aluno que já respondeu: não há onde mostrar
         return;
     }
-    let texto = mensagensErro[codigo];
-    if (texto === undefined) { //código desconhecido (ex.: ERRO_INTERNO)
+    let texto = MENSAGENS_ERRO[codigo];
+    if (texto === undefined) { //código desconhecido (ex.: valor inventado na URL)
         texto = 'Não foi possível iniciar o quiz. Tente novamente em instantes.';
     }
     avisoErro.textContent = texto; //textContent: o texto nunca é interpretado como HTML
@@ -43,3 +35,9 @@ window.addEventListener('pageshow', function (evento) {
         btnIniciar.textContent = 'Iniciar quiz';
     }
 });
+
+//o servidor devolve para esta página com ?erro=CODIGO quando não deixou iniciar (iniciar-quiz.php ou responder.php)
+const erroDaUrl = new URLSearchParams(window.location.search).get('erro');
+if (erroDaUrl) {
+    mostrarErroIniciar(erroDaUrl);
+}

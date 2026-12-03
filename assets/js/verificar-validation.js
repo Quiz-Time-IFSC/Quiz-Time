@@ -6,6 +6,7 @@ const formCodigo = document.getElementById('form-codigo');
 const inputCodigo = document.getElementById('codigo');
 const erroCodigo = document.getElementById('erro-codigo');
 const linkReenviar = document.getElementById('reenviar-codigo');
+const erroGeral = document.getElementById('erro-geral'); //parágrafo do erro geral e do aviso de reenvio
 
 //quando a pessoa voltar a digitar, o erro antigo some
 inputCodigo.addEventListener('input', function () {
@@ -25,8 +26,9 @@ function soNumeros() {
     return true;
 }
 
-formCodigo.addEventListener('submit', function (event) {
+formCodigo.addEventListener('submit', async function (event) {
     event.preventDefault(); //impede o envio do form e a página recarregar
+    erroGeral.hidden = true; //some com o erro geral anterior
 
     const codigoValor = inputCodigo.value.trim(); //trim() tira espaços do começo e do fim
 
@@ -45,11 +47,20 @@ formCodigo.addEventListener('submit', function (event) {
         return; //para aqui se algo estiver errado
     }
 
-    console.log('Formulário válido (envio real ainda não implementado)');
+    const botao = formCodigo.querySelector('button[type="submit"]');
+    bloquearBotao(botao, true);
+    const resposta = await chamarApi('verificar-codigo.php', { codigo: codigoValor });
+    bloquearBotao(botao, false);
+    if (!resposta.sucesso) {
+        mostrarMensagem(erroGeral, textoDoErro(resposta));
+        return;
+    }
+    irPara(resposta.dados.destino); //professor segue para Meus quizzes
 });
 
-//o reenvio depende do backend: por enquanto o link não faz nada além de avisar no console
-linkReenviar.addEventListener('click', function (event) {
+//pede ao servidor um novo código (o antigo deixa de valer)
+linkReenviar.addEventListener('click', async function (event) {
     event.preventDefault(); //impede o # de levar a página para o topo
-    console.log('Reenvio de código ainda não implementado');
+    const resposta = await chamarApi('reenviar-codigo.php', {});
+    mostrarMensagem(erroGeral, resposta.sucesso ? 'Enviamos um novo código para o seu e-mail.' : textoDoErro(resposta));
 });

@@ -64,7 +64,8 @@
     color: var(--color-text-main);
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
     width: 100%; /*campo ocupa toda a largura disponível dentro do cartão*/
     padding: 0.65rem 0.85rem; /*espaço interno, pra não ficar apertado*/
     border: 1px solid var(--color-border-strong); /*contorno fino cinza, reaproveitando o token*/
@@ -73,7 +74,8 @@
     font-family: inherit; /*usa a mesma fonte do site, em vez da fonte padrão do navegador para inputs*/
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
     outline: 2px solid var(--color-primary); /*contorno azul visível quando o campo esta selecionado*/
     outline-offset: 1px;
     border-color: var(--color-primary);
@@ -112,6 +114,11 @@
     margin-top: 0.35rem; /*respiro entre o campo de input e o texto de erro*/
     font-size: 0.8rem; /*um pouco menor que o texto padrão (1rem)*/
     color: var(--color-error); /*reaproveitei o token de cor (vermelho) que já existe no :root do global.css*/
+}
+
+/*o atributo hidden precisa vencer o display:block acima: sem isto, o parágrafo de erro geral apareceria vazio*/
+.mensagem-erro[hidden] {
+    display: none;
 }
 
 .auth-card .alert-security {/*aviso de segurança dentro do cartão de login/cadastro*/

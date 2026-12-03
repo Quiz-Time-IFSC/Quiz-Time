@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html> <!--declara que o documento usa HTML5-->
 <html lang="pt-BR">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Redefinir senha - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/auth.css"> <!--mesmo cartão do login, cadastro e recuperar senha-->
@@ -24,7 +26,7 @@
             <form id="form-redefinir" method="post" action="#" novalidate> <!--action="#" é temporário, até o backend existir-->
 
                 <input type="hidden" name="csrf_token" value=""> <!--reservado para o token csrf do backend, igual as outras telas-->
-                <input type="hidden" name="token" value=""> <!--token de recuperação que vem no link do email (redefinir-senha.php?token=...) o backend preenche este campo e confere se ainda vale (15 minutos, uso único)-->
+                <input type="hidden" name="token" value="<?= e($_GET['token'] ?? '') ?>"> <!--token de recuperação que vem no link do email (redefinir-senha.php?token=...) o backend preenche este campo e confere se ainda vale (15 minutos, uso único)-->
 
                 <div class="form-group">
                     <label for="senha">Nova senha</label>
@@ -51,6 +53,8 @@
                     <span id="erro-confirmar-senha" class="mensagem-erro"></span>
                 </div>
 
+                <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p> <!--erro geral do formulário: o JS escreve aqui e mostra-->
+
                 <button type="submit" class="btn btn-primary auth-submit">Salvar nova senha</button>
             </form>
 
@@ -59,6 +63,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/api.js"></script>
     <script src="assets/js/senha-forte.js"></script>
     <script src="assets/js/redefinir-validation.js"></script>
 </body>

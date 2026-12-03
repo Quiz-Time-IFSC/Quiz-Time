@@ -1,40 +1,11 @@
 //quiz-engine.js - tela responder.php: desenha as questões na tela
 
-//dados de teste, no mesmo formato do contrato (/api/obter-quiz.php). Depois virão do backend
-//não existe nenhum campo "correto" aqui. o gabarito nunca vai para o navegador
-let questoes = [
-    {
-        id: 101, //id da questão no banco
-        enunciado: 'Qual estrutura de repetição é mais indicada quando não se sabe previamente quantas vezes o laço será executado, mas existe uma condição de parada?',
-        alternativas: [
-            {id: 401, texto: 'for' }, //cada alternativa tem seu id e seu texto
-            {id: 402, texto: 'switch / case' },
-            {id: 403, texto: 'while' },
-            {id: 404, texto: 'if / else' }
-        ]
-    },
-    {
-        id: 102,
-        enunciado: 'Qual estrutura é mais indicada para escolher entre vários valores fixos de uma mesma variável?',
-        alternativas: [
-            {id: 405, texto: 'for' },
-            {id: 406, texto: 'while' },
-            {id: 407, texto: 'do / while' },
-            {id: 408, texto: 'switch / case' }
-        ]
-    },
-    {
-        id: 103,
-        enunciado: 'Qual laço executa o bloco de código pelo menos uma vez, antes de testar a condição?',
-        alternativas: [
-            {id: 409, texto: 'for' },
-            {id: 410, texto: 'while' },
-            {id: 411, texto: 'do / while' },
-            {id: 412, texto: 'switch / case'}
-        ]
-    }
-];
-let tempoLimiteSegundos = 30; //Em 30 só para testar; o real seria 600
+//tudo isto é preenchido por iniciarProva(), com a resposta de api/obter-quiz.php. o servidor nunca manda o gabarito
+let questoes = []; //cada questão: { id, enunciado, alternativas: [{id, texto}] }
+let tempoLimiteSegundos = 0; //segundos que ainda restam (o servidor já descontou o tempo gasto). 0 = sem limite
+let tentativaId = 0; //id da tentativa deste aluno neste quiz
+let quizId = 0; //id do quiz
+let enviando = false; //true enquanto o envio está em andamento (evita enviar duas vezes: clique duplo ou relógio + clique)
 let quizEmAndamento = true; //true enquanto o aluno ainda não enviou: é isso que liga o aviso de saída
 let indiceAtual = 0; //posição da questão que está na tela (0 = a primeira)
 let btnAnterior = document.getElementById('btn-anterior'); // botão "anterior" da tela
@@ -166,31 +137,52 @@ function guardarResposta() { //descobre qual rádio está marcado, guarda no arr
     atualizarProgresso();
     desenharChips();
 }
-function enviarRespostas() { //monta o pacote do contrato (POST /api/submeter-quiz.php)
+async function enviarRespostas() { //manda as respostas ao servidor (POST api/submeter-quiz.php); o servidor corrige
+    if (enviando) { //já está enviando: ignora o segundo disparo
+        return;
+    }
+    enviando = true;
     pararTimer(); //se o aluno enviou antes do fim, desliga o relógio: assim o envio não acontece duas vezes
-    quizEmAndamento = false; //já esta enviando: sair da página deixa de ser perigoso 
+    quizEmAndamento = false; //já esta enviando: sair da página deixa de ser perigoso
+    window.onbeforeunload = null; //enviar não é "sair sem querer": tira o aviso do navegador
     btnEnviar.disabled = true; //envio único: desabilita na hora, para o duplo clique não enviar duas vezes
     btnEnviar.textContent = 'Enviando...'; //avisa o aluno
 
-    let listaRespostas = []; //vai receber um item por questão respondida
-    for (let i = 0; i < questoes.length; i++) { //olha cada questão
-        if (respostas[i] > 0) { //só entra no pacote o que o aluno respondeu
-            listaRespostas[listaRespostas.length] = { //coloca o item na próxima posição livre da lista
-                questao_id: questoes[i].id, //id da questão
-                alternativa_id: respostas[i] //id da alternativa escolhida
-            };
-        }
+    //uma entrada por questão, na ordem; sem resposta vai null (o servidor conta como erro). respostas[i] guarda o ID da alternativa, nunca a posição
+    let listaRespostas = [];
+    for (let i = 0; i < questoes.length; i++) {
+        listaRespostas[listaRespostas.length] = {
+            questao_id: questoes[i].id,
+            alternativa_id: respostas[i] > 0 ? respostas[i] : null
+        };
     }
 
-    let pacote = { //mesmos nomes de campo do contrato
-        tentativa_id: parseInt(document.getElementById('campo-tentativa').value), //parseInt: o campo guarda texto, o contrato quer número
-        quiz_id: parseInt(document.getElementById('campo-quiz').value),
-        csrf_token: document.getElementById('campo-csrf').value, //o token continua texto
+    const resposta = await chamarApi('submeter-quiz.php', {
+        tentativa_id: tentativaId,
+        quiz_id: quizId,
         respostas: listaRespostas
-    };
+    });
 
-    let textoJson = JSON.stringify(pacote); //transforma o objeto em texto JSON
-    alert(textoJson); //simulação: mostra o que seria enviado ao backend
+    if (!resposta.sucesso) {
+        if (resposta.erro_codigo === 'TENTATIVA_JA_REALIZADA' || resposta.erro_codigo === 'TEMPO_ESGOTADO') {
+            irPara('dashboard.php?erro=' + resposta.erro_codigo); //não há mais o que enviar: volta ao início
+            return;
+        }
+        //falha que pode ser repetida (rede, servidor): devolve o botão e o aviso de saída, e diz ao aluno que NÃO salvou
+        enviando = false;
+        quizEmAndamento = true;
+        window.onbeforeunload = avisarSaida;
+        btnEnviar.disabled = false;
+        btnEnviar.textContent = 'Enviar respostas';
+        let aviso = document.createElement('p');
+        aviso.className = 'alert-security';
+        aviso.textContent = 'Suas respostas ainda NÃO foram salvas. ' + textoDoErro(resposta);
+        let areaAviso = document.getElementById('aviso-tempo');
+        areaAviso.textContent = '';
+        areaAviso.appendChild(aviso);
+        return;
+    }
+    irPara(resposta.dados.redirecionar_url); //vai para a tela de resultado
 }
 
 function focarQuestao() { //leva o foco para o título da questão que acabou de aparecer
@@ -247,5 +239,44 @@ window.addEventListener('pageshow', function(evento) {
     }
 });
 
-desenharQuestao(); //desenha a primeira questão assim que a página carrega
-iniciarTimer(); //liga o relógio (função do timer.js)
+//busca as questões no servidor e SÓ DEPOIS desenha a tela e liga o relógio. o id do quiz vem da URL (responder.php?id=12)
+async function iniciarProva() {
+    const id = new URLSearchParams(window.location.search).get('id');
+    const resposta = await chamarApi('obter-quiz.php?id=' + encodeURIComponent(id));
+
+    if (!resposta.sucesso) {
+        window.onbeforeunload = null; //sair por erro não precisa de aviso
+        quizEmAndamento = false;
+        if (resposta.erro_codigo === 'NAO_AUTENTICADO') { //o api.js já está mandando para o login
+            return;
+        }
+        //volta aos detalhes do quiz, que mostra a mensagem do código (?erro=)
+        irPara('detalhes-quiz.php?id=' + encodeURIComponent(id) + '&erro=' + encodeURIComponent(resposta.erro_codigo || 'ERRO_INTERNO'));
+        return;
+    }
+
+    const d = resposta.dados;
+    questoes = d.questoes;
+    tentativaId = d.tentativa_id;
+    quizId = d.quiz_id;
+    tempoLimiteSegundos = d.tempo_restante_segundos; //o servidor já descontou o tempo gasto (recarregar a página não reinicia o relógio)
+    document.getElementById('titulo-quiz').textContent = d.titulo; //textContent: título vindo do banco nunca é lido como HTML
+
+    if (questoes.length === 0) { //quiz sem questões: não há o que responder
+        irPara('detalhes-quiz.php?id=' + encodeURIComponent(id) + '&erro=ERRO_INTERNO');
+        return;
+    }
+
+    desenharQuestao(); //desenha a primeira questão
+    if (tempoLimiteSegundos > 0) {
+        document.getElementById('area-timer').hidden = false; //só mostra a linha do relógio se existe limite
+    }
+    iniciarTimer(); //liga o relógio (função do timer.js; com 0 ele esconde a linha)
+}
+
+//o formulário nunca é enviado pelo navegador: Enter ou outro gatilho não deve recarregar a página
+document.getElementById('form-quiz').addEventListener('submit', function (evento) {
+    evento.preventDefault();
+});
+
+iniciarProva();

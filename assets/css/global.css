@@ -395,3 +395,9 @@ summary:focus-visible {
 [tabindex="-1"]:focus {
     outline: none;
 }
+/*grupo do canto direito do cabeçalho das telas de quiz (avatar + botão): também usado em resultado.php e ranking.php, por isso fica aqui*/
+.runner-header-direita {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}

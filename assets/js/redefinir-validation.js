@@ -7,6 +7,7 @@ const inputSenha = document.getElementById('senha');
 const inputConfirmar = document.getElementById('confirmar-senha');
 const erroSenha = document.getElementById('erro-senha');
 const erroConfirmar = document.getElementById('erro-confirmar-senha');
+const erroGeral = document.getElementById('erro-geral'); //parágrafo do erro geral (link vencido ou já usado cai aqui)
 
 //quando a pessoa volta a digitar em um campo, o erro antigo dele some
 inputSenha.addEventListener('input', function () {
@@ -17,8 +18,9 @@ inputConfirmar.addEventListener('input', function() {
     erroConfirmar.textContent = '';
 });
 
-formRedefinir.addEventListener('submit', function (event) {
+formRedefinir.addEventListener('submit', async function (event) {
     event.preventDefault(); //impede o envio do form e a página recarregar
+    erroGeral.hidden = true; //some com o erro geral anterior
 
     const senhaValor = inputSenha.value; //senha não leva trim(): um espaço pode fazer parte dela
     const confirmarValor = inputConfirmar.value;
@@ -47,5 +49,15 @@ formRedefinir.addEventListener('submit', function (event) {
         return; //para aqui se algo estiver errado
     }
 
-    console.log('Formulário válido (envio real ainda não implementado)');
+    const token = document.querySelector('input[name="token"]').value; //o PHP colocou o token do link neste campo oculto
+    const botao = formRedefinir.querySelector('button[type="submit"]');
+    bloquearBotao(botao, true);
+    const resposta = await chamarApi('redefinir-senha.php', { token: token, senha: senhaValor, confirmar_senha: confirmarValor });
+    bloquearBotao(botao, false);
+    if (!resposta.sucesso) {
+        if (resposta.campos) { mostrarCamposDoServidor(resposta.campos); }
+        else { mostrarMensagem(erroGeral, textoDoErro(resposta)); } //link vencido ou já usado cai aqui
+        return;
+    }
+    irPara(resposta.dados.destino); //senha trocada: vai ao login
 });

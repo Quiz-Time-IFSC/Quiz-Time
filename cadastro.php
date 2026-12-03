@@ -1,9 +1,11 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar Conta - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css"> <!--tokens e componentes compartilhados-->
     <link rel="stylesheet" href="assets/css/auth.css"> <!--reaproveita o cartão central do login-->
@@ -37,6 +39,18 @@
                     <span id="erro-nome" class="mensagem-erro"></span> <!--a mensagem de erro aparece aqui, escrita pelo javascript-->
                 </div>
                 
+                <div class="form-group">
+                    <label for="curso">Curso</label>
+                    <select id="curso" name="curso" required>
+                        <option value="">Selecione seu curso</option>
+                        <option value="ADS">Análise e Desenvolvimento de Sistemas (ADS)</option>
+                        <option value="Ciência da Computação">Ciência da Computação</option>
+                        <option value="Informática para Internet">Informática para Internet (CTII)</option>
+                        <option value="Gestão da TI">Gestão da Tecnologia da Informação</option>
+                    </select> <!--o texto de cada value é exatamente o nome do curso que o servidor aceita; o servidor confere de novo-->
+                    <span id="erro-curso" class="mensagem-erro"></span>
+                </div>
+
                 <div class="form-group">
                     <label for="email">E-mail institucional</label>
                     <input
@@ -82,8 +96,10 @@
                         <input type="checkbox" id="aceite-termos" name="aceite_termos" required> <!--checkbox obrigatório de consentimento (LGPD), exigido pelo SDI-->
                         <label for="aceite-termos">Li e aceito os <a href="termos.php" target="_blank" rel="noopener">Termos de uso e a Política de Privacidade</a></label> <!--target="_blank" abre os termos em outra aba, para o aluno não perder o que já digitou. rel="noopener" é a proteção padrão para esse tipo de link-->
                     </div>
-                    <span id="erro-aceite" class="mensagem-erro"></span>
+                    <span id="erro-aceite-termos" class="mensagem-erro"></span>
                 </div>
+
+                <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p> <!--erro geral do formulário: o JS escreve aqui e mostra-->
 
                 <button type="submit" class="btn btn-primary auth-submit">Criar conta</button> <!--reaproveita .btn, .btn-primary e .auth-submit (100% de largura), iguais ao botão do login-->
             </form>
@@ -93,6 +109,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/api.js"></script> <!--comunicação com o servidor-->
     <script src="assets/js/senha-forte.js"></script> <!--regra de senha forte, usada pelo script de baixo-->
     <script src="assets/js/cadastro-validation.js"></script> <!--no fim da página, para o javascript só rodar depois que os campos já existem-->
 </body>

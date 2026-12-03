@@ -1,15 +1,51 @@
+<?php
+require_once __DIR__ . '/../backend/seguranca.php';
+require_once __DIR__ . '/../backend/conexao.php';
+exigir_papel('professor', '../'); //só professor logado entra aqui
+$nomeUsuario = $_SESSION['usuario_nome'] ?? '';
+$iniciaisUsuario = iniciais($nomeUsuario);
+
+//bloco do Vitor (guia, passo E4): com ?editar=ID carrega o quiz inteiro, mas SÓ se for do próprio professor e se ninguém respondeu ainda
+$editar = (int)($_GET['editar'] ?? 0);
+$dadosEdicao = null;
+if ($editar > 0) {
+    $st = $pdo->prepare('SELECT * FROM Quizzes WHERE id = :q AND id_Professor = :p');
+    $st->execute([':q' => $editar, ':p' => $_SESSION['usuario_id']]);
+    $quiz = $st->fetch();
+    if (!$quiz) { http_response_code(404); exit('Quiz não encontrado.'); }
+    $sn = $pdo->prepare('SELECT COUNT(*) FROM Tentativas WHERE id_Quiz = :q');
+    $sn->execute([':q' => $editar]);
+    if ((int)$sn->fetchColumn() > 0) { exit('Este quiz já tem respostas e não pode ser editado.'); }
+    $questoes = [];
+    $sq = $pdo->prepare('SELECT id, enunciado FROM Questoes WHERE id_Quiz = :q ORDER BY ordem');
+    $sq->execute([':q' => $editar]);
+    foreach ($sq->fetchAll() as $z) {
+        $sa = $pdo->prepare('SELECT texto, correta FROM Alternativas WHERE id_Questao = :z ORDER BY id');
+        $sa->execute([':z' => $z['id']]);
+        $alts = array_map(function ($a) { return ['texto' => $a['texto'], 'correta' => (bool)$a['correta']]; }, $sa->fetchAll());
+        $questoes[] = ['enunciado' => $z['enunciado'], 'alternativas' => $alts];
+    }
+    $dadosEdicao = [
+        'quiz_id' => (int)$quiz['id'], 'titulo' => $quiz['titulo'], 'descricao' => $quiz['descricao'],
+        'disciplina_id' => (int)$quiz['id_Disciplina'], 'dificuldade' => $quiz['dificuldade'],
+        'visibilidade' => $quiz['visibilidade'], 'tempo_limite_segundos' => (int)$quiz['tempo_limite_segundos'],
+        'permitir_repeticao' => (bool)$quiz['permitir_repeticao'], 'questoes' => $questoes,
+    ];
+}
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar quiz - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="../assets/css/global.css"> <!--tokens e componentes compartilhados-->
     <link rel="stylesheet" href="../assets/css/professor.css"> <!--cabeçalho do professor (o mesmo do Meus quizzes)-->
     <link rel="stylesheet" href="../assets/css/wizard.css"> <!--estilos específicos do assistente de criação-->
 </head>
-<body>
+<body data-edicao="<?= $dadosEdicao ? e(json_encode($dadosEdicao, JSON_UNESCAPED_UNICODE)) : '' ?>"> <!--com ?editar=ID, o quiz inteiro vem aqui como JSON (e() protege as aspas) e o quiz-builder.js preenche o assistente-->
     <header class="app-header">
         <a href="meus-quizzes.php" class="app-logo">
             <span class="app-logo-mark">Q</span>
@@ -17,8 +53,9 @@
         </a>
         <span class="tag">Instrutor</span>
         <div class="app-header-direita">
-            <span class="app-usuario-nome">Prof. Marcos André</span>
-            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Prof. Marcos André">MA</span>
+            <span class="app-usuario-nome"><?= e($nomeUsuario) ?></span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="<?= e($nomeUsuario) ?>"><?= e($iniciaisUsuario) ?></span>
+            <button type="button" id="btn-sair" class="btn btn-outline">Sair</button>
         </div>
     </header>
     <main class="professor-content wizard">
@@ -215,12 +252,14 @@
                 <dd><span id="confirmacao-visibilidade" class="pill-visibilidade"></span></dd>
             </dl>
 
-            <!--PROVISÓRIO: os dois levam a Meus quizzes. quando o backend existir, "Ver quiz publicado" vai para a página do quiz criado-->
+            <!--os dois levam a Meus quizzes, onde o quiz publicado aparece-->
             <a href="meus-quizzes.php" class="btn btn-primary btn-bloco">Ver quiz publicado</a>
             <a href="meus-quizzes.php" class="btn btn-outline btn-bloco">Voltar para Meus Quizzes</a>
         </section>
     </main>
 
+    <script src="../assets/js/api.js" defer></script> <!--comunicação com o servidor: vem antes do assistente-->
+    <script src="../assets/js/cabecalho.js" defer></script> <!--botão Sair-->
     <script src="../assets/js/quiz-builder.js" defer></script>
 </body>
 </html>

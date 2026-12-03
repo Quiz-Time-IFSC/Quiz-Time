@@ -1,55 +1,9 @@
 //filtra e desenha os cards de quiz dentro de #container-quizzes
 
-//lista de quizzes de exemplo (fixo por enquanto). quando o backend for combinado, isso vem do banco via PHP
-const quizzes = [ //const: a lista não vai ser retribuída. [] cria um array(lista) . cada item dele é um objeto { }
-    {
-        id:12,//número único do quiz(no banco vai ser a chave primária)
-        dataCriacao: '2026-09-10',
-        titulo: 'Estruturas condicionais e laços',
-        disciplina: 'Lógica de Programação',
-        dificuldade: 'medio',
-        descricao: 'teste seus conhecimentos sobre if/else, switch/case, for/while',
-        totalQuestoes: 10,
-        alunosResponderam: 27,
-        avaliacaoMedia: 4.5 
-    },
-    {
-        id: 13,
-        dataCriacao: '2026-09-25',
-        titulo: 'Introdução a banco de dados',
-        disciplina: 'Banco de Dados',
-        dificuldade: 'facil',
-        descricao: 'conceitos de tabelas, chaves primárias e relacionamentos',
-        totalQuestoes: 8,
-        alunosResponderam: 19,
-        jaRespondido: true, //este aluno ja fez esse quiz (no banco, vem da tabela de tentativas)
-        tentativaId: 501, //id da tentativa dele: é com ele que se abre o resultado (fixo por enquanto)
-         percentual: 90, 
-         avaliacaoMedia: 4.8
-    },
-    {
-        id: 14, 
-        dataCriacao: '2026-10-01',
-        titulo: 'Herança e polimorfismo',
-        disciplina: 'Programação Orientada a Objetos',
-        dificuldade: 'dificil',
-        descricao: 'classes, herança, sobrescrita de métodos e polimorfismo',
-        totalQuestoes: 12,
-        alunosResponderam: 11,
-        avaliacaoMedia: 4.2
-    },
-    {
-        id: 15,
-        dataCriacao: '2026-10-05', 
-        titulo: 'HTML Semântico',
-        disciplina: 'Desenvolvimento Web',
-        dificuldade: 'facil',
-        descricao: 'Tags semânticas, estrutura da página e acessibilidade',
-        totalQuestoes: 8,
-        alunosResponderam: 31,
-        avaliacaoMedia: 3.9
-    }
-];
+//lista de quizzes recebida do servidor (api/listar-quizzes.php). começa vazia e é preenchida por carregarQuizzes()
+//campos de cada quiz: id, titulo, descricao, disciplina, dificuldade, total_questoes, tempo_limite_segundos, avaliacao_media,
+//ja_respondido, tentativa_id, percentual. se o servidor mandar também alunos_responderam e criado_em, eles são usados
+let quizzes = [];
 
 //rótulos do bage: objeto usado como "dicionário" (a chave fácil devolve o texto fácil)
 const rotulosDificuldade = {
@@ -86,8 +40,8 @@ function criarCard(quiz) {
     selos.appendChild(criarElemento('span', 'badge badge-' + quiz.dificuldade, rotulosDificuldade[quiz.dificuldade]));
 
     //selo do quiz já feito, com a nota do aluno: "✓ Respondido — 90%"
-    if (quiz.jaRespondido) {
-        selos.appendChild(criarElemento('span', 'badge badge-respondido', '✓ Respondido — ' + quiz.percentual + '%'));
+    if (quiz.ja_respondido) {
+        selos.appendChild(criarElemento('span', 'badge badge-respondido', '✓ Respondido — ' + Math.round(quiz.percentual) + '%'));
     }
     card.appendChild(selos); //a caixa entra no card de uma vez, com os selos dentro
 
@@ -95,14 +49,21 @@ function criarCard(quiz) {
     card.appendChild(criarElemento('p', 'quiz-card-descricao text-muted', quiz.descricao));
 
     //linha de informações: "10 questões · 27 alunos · ★ 4,5" (toFixed(1) deixa 1 casa decimal; replace troca o ponto pela vírgula)
-    let nota = quiz.avaliacaoMedia.toFixed(1).replace('.', ',');
-    card.appendChild(criarElemento('p', 'quiz-card-meta text-muted', quiz.totalQuestoes + ' questões · ' + quiz.alunosResponderam + ' alunos · ★ ' + nota));
+    //quiz sem avaliação (média 0) não mostra estrela; o número de alunos só aparece se o servidor mandar
+    let partes = [quiz.total_questoes + ' questões'];
+    if (typeof quiz.alunos_responderam === 'number') {
+        partes.push(quiz.alunos_responderam + ' alunos');
+    }
+    if (quiz.avaliacao_media > 0) {
+        partes.push('★ ' + Number(quiz.avaliacao_media).toFixed(1).replace('.', ','));
+    }
+    card.appendChild(criarElemento('p', 'quiz-card-meta text-muted', partes.join(' · ')));
 
     //botão: quiz já feito só tem uma tentativa (regra do projeto), então vira "Ver resultado"
     let botao;
-    if (quiz.jaRespondido) {
+    if (quiz.ja_respondido) {
         botao = criarElemento('a', 'btn btn-outline', 'Ver resultado');
-        botao.href = 'resultado.php?id=' + quiz.tentativaId;
+        botao.href = 'resultado.php?tentativa=' + quiz.tentativa_id;
         botao.setAttribute('aria-label', 'Ver resultado do quiz ' + quiz.titulo); //leitor de tela diz qual quiz é
     } else {
         botao = criarElemento('a', 'btn btn-primary', 'Iniciar quiz');
@@ -195,11 +156,12 @@ function aplicarFiltros() {
     let filtrados = []; //lista nova, começa vazia
 
     for(let i = 0; i < quizzes.length; i++) {
+        quizzes[i].posicao_original = i; //posição que o servidor mandou (listar-quizzes.php já vem do mais recente para o mais antigo)
         //cada filtro vira uma pergunta de sim ou não (true ou false)
         let passaDificuldade = (dificuldadeEscolhida === '' || quizzes[i].dificuldade === dificuldadeEscolhida);
         let passaDisciplina = (disciplinaEscolhida === '' || quizzes[i].disciplina === disciplinaEscolhida);
         //a busca passa se estiver vazia ou se o texto aparece no título ou na descrição (-1 significa "não achou")
-        let passaBusca = (textoBusca === '' || quizzes[i].titulo.toLowerCase().indexOf(textoBusca) !== -1 || quizzes[i].descricao.toLowerCase().indexOf(textoBusca) !== -1);
+        let passaBusca = (textoBusca === '' || quizzes[i].titulo.toLowerCase().indexOf(textoBusca) !== -1 || (quizzes[i].descricao || '').toLowerCase().indexOf(textoBusca) !== -1);
 
         //só entra na lista se passar nos três filtros
         if(passaDificuldade && passaDisciplina && passaBusca) {
@@ -211,15 +173,15 @@ function aplicarFiltros() {
     let ordemEscolhida = document.getElementById('select-ordenacao').value; // 'recentes' ou 'avaliados'
     filtrados.sort(function(a, b) { //sort compara dois quizzes (a e b) de cada vez
         if (ordemEscolhida === 'avaliados') {
-            return b.avaliacaoMedia - a.avaliacaoMedia; //resultado positivo: b vem antes de a, ou seja, a maior nota fica no topo
+            if (b.avaliacao_media !== a.avaliacao_media) {
+                return b.avaliacao_media - a.avaliacao_media; //resultado positivo: b vem antes de a, ou seja, a maior nota fica no topo
+            }
+            return a.posicao_original - b.posicao_original; //notas iguais: o mais recente primeiro
         }
-        if (a.dataCriacao < b.dataCriacao) {
-            return 1; //a é mais antigo: desce
+        if (a.criado_em && b.criado_em && a.criado_em !== b.criado_em) { //se o servidor mandar a data de criação, ela decide
+            return a.criado_em < b.criado_em ? 1 : -1; //a é mais antigo: desce
         }
-        if (a.dataCriacao > b.dataCriacao) {
-            return -1; //a é mais novo: sobe
-        }
-        return 0; //datas iguais: mantém a ordem
+        return a.posicao_original - b.posicao_original; //senão vale a ordem do servidor (mais recente primeiro)
     });
 
     let contador = document.getElementById('contador-resultados');
@@ -256,5 +218,44 @@ if (buscaDaUrl) {
     document.getElementById('input-busca').value = buscaDaUrl; //.value trata como texto, nunca como HTML
 }
 
-aplicarFiltros(); //desenha lista assim que a página abre
+//preenche o filtro de disciplina com as disciplinas que existem nos quizzes recebidos (sem lista fixa no HTML)
+function montarOpcoesDisciplina() {
+    const select = document.getElementById('select-disciplina');
+    const jaCriadas = [];
+    for (let i = 0; i < quizzes.length; i++) {
+        const nome = quizzes[i].disciplina;
+        if (nome && jaCriadas.indexOf(nome) === -1) {
+            jaCriadas.push(nome);
+        }
+    }
+    jaCriadas.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+    for (let i = 0; i < jaCriadas.length; i++) {
+        const opcao = document.createElement('option');
+        opcao.value = jaCriadas[i];
+        opcao.textContent = jaCriadas[i]; //textContent: seguro
+        select.appendChild(opcao);
+    }
+}
+
+//carrega os quizzes reais do servidor e só então desenha os cards
+async function carregarQuizzes() {
+    document.getElementById('contador-resultados').textContent = 'Carregando quizzes...';
+    const resposta = await chamarApi('listar-quizzes.php', {});
+    if (!resposta.sucesso) {
+        document.getElementById('contador-resultados').textContent = '';
+        const aviso = document.getElementById('container-quizzes');
+        aviso.textContent = textoDoErro(resposta); //textContent: seguro
+        return;
+    }
+    quizzes = resposta.dados.quizzes;
+    montarOpcoesDisciplina();
+    aplicarFiltros(); //a função que já existia: filtra, ordena e desenha
+}
+//se o servidor devolveu o aluno para cá com ?erro=CODIGO (ex.: TENTATIVA_JA_REALIZADA ao enviar o quiz), mostra a mensagem
+const erroDaUrl = parametrosUrl.get('erro');
+if (erroDaUrl && MENSAGENS_ERRO[erroDaUrl]) {
+    mostrarMensagem(document.getElementById('erro-geral'), MENSAGENS_ERRO[erroDaUrl]);
+}
+
+carregarQuizzes(); //busca os quizzes assim que a página abre
 

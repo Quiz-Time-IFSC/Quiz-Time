@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html> <!--declara que o documento usa HTML5-->
 <html lang="pt-BR"> <!--define que o conteúdo da página está em português BR--> 
 
@@ -7,6 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!--faz a página se adaptar á largura da tela do dispositivo-->
 
     <title>Login - QuizTime IFSC</title> <!--texto que aparece na aba do navegador--> 
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css"> <!--importa as regras gerais do site (cores, botões, tipografia) que ja construi-->
 
@@ -58,6 +60,8 @@
             <span id="erro-senha" class="mensagem-erro"></span>
         </div>
 
+        <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p> <!--erro geral do formulário (login recusado, limite de tentativas, sessão vencida): o JS escreve aqui-->
+
         <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
 <!--type="submit" faz esse botão disparar o envio do formulário quando clicado. Reaproveita .btn e .btn-primary que já existem no global.css 
 (fundo azul, texto branco). A classe extra "auth-submit" é só um gancho precise, no auth.css, fazer esse botão específico ocupar 100% da largura do cartão-->
@@ -72,6 +76,7 @@
         </div>
     </div>
   </main>
+    <script src="assets/js/api.js"></script> <!--ferramentas de comunicação com o servidor: vem antes do script da tela-->
     <script src="assets/js/auth-validation.js"></script>
 </body>
 

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/backend/seguranca.php'; iniciar_sessao(); ?>
 <!DOCTYPE html> <!--declara que o documento usa HTML5-->
 <html lang="pt-BR">
 <head>
@@ -5,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Recuperar senha - QuizTime IFSC</title>
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/auth.css"> <!--mesmo cartão do login e do cadastro, então não precisa de CSS novo-->
@@ -38,6 +40,8 @@
                     <span id="erro-email" class="mensagem-erro"></span>
                 </div>
 
+                <p id="erro-geral" class="mensagem-erro" role="alert" hidden></p> <!--erro geral do formulário: o JS escreve aqui e mostra-->
+
                 <button type="submit" class="btn btn-primary auth-submit">Enviar instruções</button>
             </form>
 
@@ -50,6 +54,7 @@
             </div>
         </div>
     </main>
+    <script src="assets/js/api.js"></script>
     <script src="assets/js/recuperar-validation.js"></script>
 </body>
 </html>

@@ -9,30 +9,23 @@ const quiz = {
     descricao: '',
     dificuldade: '',
     visibilidade: '',
+    disciplinaId: 0, //id da disciplina no banco (é ele que o servidor recebe)
+    tempoLimiteSegundos: 0, //o assistente ainda não tem esse campo: 0 = sem limite (ao editar, mantém o valor que já estava salvo)
+    permitirRepeticao: false, //idem
     perguntas: [] //cada pergunta: { enunciado, alternativas: [textos], correta: índice }
 };
 
-//disciplinas de cada curso (dados de teste fixos). quando o backend for combinado, isso vem do banco
+let quizEmEdicaoId = 0; //0 = quiz novo. Depois de salvar (ou ao editar), guarda o id: assim salvar de novo ATUALIZA o mesmo quiz em vez de criar outro
+
+//disciplinas de cada curso, vindas do servidor (api/disciplinas.php). cada item: { id, nome }
+//começa com os quatro cursos vazios e é preenchida por carregarDisciplinas()
 const disciplinasPorCurso = {
-    'ADS': [
-        { nome: 'Lógica de Programação', quizzes: 2 },
-        { nome: 'Banco de Dados', quizzes: 1 },
-        { nome: 'Estrutura de Dados', quizzes: 0 }
-    ],
-    'Ciência da Computação': [
-        { nome: 'Lógica de Programação', quizzes: 1 },
-        { nome: 'Programação Orientada a Objetos', quizzes: 0 }
-    ],
-    'Informática para Internet': [
-        { nome: 'Desenvolvimento Web', quizzes: 1 },
-        { nome: 'Banco de Dados', quizzes: 0 },
-        { nome: 'Segurança da Informação', quizzes: 0 }
-    ],
-    'Gestão da TI': [
-        { nome: 'Projetos de Sistema', quizzes: 0 },
-        { nome: 'Segurança da Informação', quizzes: 0 }
-    ]
+    'ADS': [],
+    'Ciência da Computação': [],
+    'Informática para Internet': [],
+    'Gestão da TI': []
 };
+let disciplinasCarregadas = false; //true quando a lista chegou do servidor
 
 //pega os elementos da etapa 1 uma vez só
 const radiosCurso = document.querySelectorAll('input[name="curso"]');
@@ -66,18 +59,20 @@ function criarOpcaoDisciplina(disciplina) {
     const nome = document.createElement('span');
     nome.textContent = disciplina.nome;
 
-    const detalhe = document.createElement('span');
-    detalhe.className = 'opcao-detalhe';
-    detalhe.textContent = textoQuizzes(disciplina.quizzes);
-
     input.addEventListener('change', function () {
         quiz.disciplina = input.value; //guarda a disciplina escolhida
+        quiz.disciplinaId = disciplina.id; //e o id dela, que o servidor recebe
         erroEtapa1.hidden = true; //some com o erro, se estava aparecendo
     });
 
     label.appendChild(input);
     label.appendChild(nome);
-    label.appendChild(detalhe);
+    if (typeof disciplina.quizzes === 'number') { //a contagem só aparece se o servidor mandar (api/disciplinas.php hoje não manda)
+        const detalhe = document.createElement('span');
+        detalhe.className = 'opcao-detalhe';
+        detalhe.textContent = textoQuizzes(disciplina.quizzes);
+        label.appendChild(detalhe);
+    }
     return label;
 }
 
@@ -88,6 +83,12 @@ function mostrarDisciplinas(curso) {
     listaDisciplinas.textContent = ''; //limpa a lista do curso anterior
     for (let i = 0; i < disciplinas.length; i++) {
         listaDisciplinas.appendChild(criarOpcaoDisciplina(disciplinas[i]));
+    }
+    if (disciplinas.length === 0) { //curso sem disciplina cadastrada: o professor pode criar a primeira
+        const vazio = document.createElement('p');
+        vazio.className = 'text-muted';
+        vazio.textContent = disciplinasCarregadas ? 'Nenhuma disciplina cadastrada neste curso ainda.' : 'Carregando disciplinas...';
+        listaDisciplinas.appendChild(vazio);
     }
 
     legendaDisciplina.textContent = 'Selecione a disciplina de ' + curso;
@@ -100,13 +101,14 @@ for (let i = 0; i < radiosCurso.length; i++) {
         quiz.curso = this.value;
         quiz.cursoNome = this.parentNode.textContent.trim(); //texto do cartão (o label que envolve o radio)
         quiz.disciplina = ''; //a disciplina antiga não vale para o curso novo
+        quiz.disciplinaId = 0;
         erroEtapa1.hidden = true;
         fecharFormNovaDisciplina(); //trocou de curso: fecha o formulário de nova disciplina, se estava aberto
         mostrarDisciplinas(this.value);
     });
 }
 
-//NOVA DISCIPLINA (só na memória: quando o backend existir, isso vira um envio ao servidor)
+//NOVA DISCIPLINA (enviada ao servidor por api/criar-disciplina.php)
 
 const btnNovaDisciplina = document.getElementById('btn-nova-disciplina');
 const formNovaDisciplina = document.getElementById('form-nova-disciplina');
@@ -132,10 +134,11 @@ document.getElementById('btn-cancelar-disciplina').addEventListener('click', fun
     btnNovaDisciplina.focus(); //devolve o foco ao botão que abriu o formulário
 });
 
-//adiciona a disciplina digitada ao curso escolhido e já a deixa marcada
-function salvarNovaDisciplina() {
+//cria a disciplina digitada no servidor e, se der certo, a adiciona ao curso escolhido já marcada
+async function salvarNovaDisciplina() {
     const nome = campoNovaDisciplina.value.trim();
     const disciplinas = disciplinasPorCurso[quiz.curso];
+    const btnSalvarDisciplina = document.getElementById('btn-salvar-disciplina');
 
     if (nome.length < 3) {
         erroNovaDisciplina.textContent = 'Digite um nome com pelo menos 3 caracteres.';
@@ -152,13 +155,25 @@ function salvarNovaDisciplina() {
         }
     }
 
-    disciplinas.push({ nome: nome, quizzes: 0 }); //entra na lista, sem nenhum quiz ainda
+    bloquearBotao(btnSalvarDisciplina, true); //evita duplo clique durante o envio
+    const resposta = await chamarApi('criar-disciplina.php', { curso: quiz.curso, nome: nome });
+    bloquearBotao(btnSalvarDisciplina, false);
+    if (!resposta.sucesso) {
+        erroNovaDisciplina.textContent = (resposta.campos && resposta.campos.nome) ? resposta.campos.nome : textoDoErro(resposta);
+        erroNovaDisciplina.hidden = false;
+        campoNovaDisciplina.focus();
+        return;
+    }
+
+    const criada = resposta.dados.disciplina; //{ id, curso, nome } como ficou no banco
+    disciplinas.push({ id: criada.id, nome: criada.nome }); //entra na lista, sem nenhum quiz ainda
     mostrarDisciplinas(quiz.curso); //redesenha a lista, já com a nova
 
     const radios = listaDisciplinas.querySelectorAll('input[type="radio"]');
     const novo = radios[radios.length - 1]; //a nova é a última da lista
     novo.checked = true; //deixa marcada
-    quiz.disciplina = nome; //e guardada
+    quiz.disciplina = criada.nome; //e guardada
+    quiz.disciplinaId = criada.id;
     erroEtapa1.hidden = true;
 
     fecharFormNovaDisciplina();
@@ -699,10 +714,73 @@ document.getElementById('btn-continuar-3').addEventListener('click', function ()
     abrirModalPublicacao(); //tudo certo: abre a janela de publicação
 });
 
-//"Salvar rascunho": PROVISÓRIO, só no front-end. quando o backend existir, isso vira um envio ao servidor
+//monta o objeto único que o servidor recebe (api/salvar-quiz.php) a partir do que o professor montou nas três etapas
+//acao: 'rascunho' (salva sem publicar) ou 'publicar'
+function montarObjetoDoQuiz(acao) {
+    const questoes = [];
+    for (let i = 0; i < quiz.perguntas.length; i++) {
+        const p = quiz.perguntas[i];
+        const alternativas = [];
+        for (let k = 0; k < p.alternativas.length; k++) {
+            alternativas.push({ texto: p.alternativas[k], correta: (k === p.correta) }); //o índice da correta vira true/false em cada alternativa
+        }
+        questoes.push({ enunciado: p.enunciado, alternativas: alternativas });
+    }
+    return {
+        quiz_id: quizEmEdicaoId, //0 = novo; maior que 0 = atualiza esse quiz
+        acao: acao,
+        titulo: quiz.titulo,
+        descricao: quiz.descricao,
+        disciplina_id: quiz.disciplinaId,
+        dificuldade: quiz.dificuldade,
+        visibilidade: quiz.visibilidade || 'publico', //rascunho ainda não passou pela janela de publicação: usa Público como padrão
+        tempo_limite_segundos: quiz.tempoLimiteSegundos,
+        permitir_repeticao: quiz.permitirRepeticao,
+        questoes: questoes
+    };
+}
+
+//texto de erro do envio: se o servidor apontou campos, junta as frases dele; senão usa a tabela do api.js
+function textoDoErroDoQuiz(resposta) {
+    if (resposta.campos) {
+        const frases = Object.values(resposta.campos);
+        if (frases.length > 0) {
+            return frases.join(' ');
+        }
+    }
+    return textoDoErro(resposta);
+}
+
+//mostra o erro de envio na etapa 3 (o mesmo parágrafo do "adicione pelo menos uma pergunta") e leva o foco até ele
+function mostrarErroDeEnvio(resposta) {
+    erroPublicar.textContent = textoDoErroDoQuiz(resposta); //textContent: seguro
+    erroPublicar.hidden = false;
+    btnContinuar3.focus();
+}
+
+//"Salvar rascunho": manda o quiz ao servidor sem publicar
 let tempoRascunho; //guarda o timer do aviso: um clique novo cancela o anterior e o aviso não some antes da hora
-document.getElementById('btn-rascunho').addEventListener('click', function () {
+document.getElementById('btn-rascunho').addEventListener('click', async function () {
+    const botao = this;
     const status = document.getElementById('status-rascunho');
+
+    if (indiceEmEdicao !== -1) {
+        erroPublicar.textContent = 'Salve ou cancele a edição da pergunta antes de salvar o rascunho.';
+        erroPublicar.hidden = false;
+        btnAddPergunta.focus();
+        return;
+    }
+    erroPublicar.hidden = true;
+    bloquearBotao(botao, true); //evita duplo clique durante o envio
+    const resposta = await chamarApi('salvar-quiz.php', montarObjetoDoQuiz('rascunho'));
+    bloquearBotao(botao, false);
+    if (!resposta.sucesso) {
+        status.textContent = '';
+        mostrarErroDeEnvio(resposta);
+        return;
+    }
+    quizEmEdicaoId = resposta.dados.quiz_id; //próximo clique atualiza este mesmo rascunho
+
     status.textContent = 'Rascunho salvo.';
     clearTimeout(tempoRascunho); //cancela o timer antigo, se existir
     tempoRascunho = setTimeout(function () {
@@ -756,10 +834,20 @@ modalPublicacao.addEventListener('click', function (evento) {
     }
 });
 
-document.getElementById('btn-confirmar-publicacao').addEventListener('click', function () {
+document.getElementById('btn-confirmar-publicacao').addEventListener('click', async function () {
+    const botao = this;
     quiz.visibilidade = document.querySelector('input[name="visibilidade"]:checked').value;
+
+    bloquearBotao(botao, true); //evita publicar duas vezes com clique duplo
+    const resposta = await chamarApi('salvar-quiz.php', montarObjetoDoQuiz('publicar'));
+    bloquearBotao(botao, false);
     modalPublicacao.close();
-    mostrarConfirmacao(); //PROVISÓRIO: ainda não envia nada ao backend (integração pendente)
+    if (!resposta.sucesso) {
+        mostrarErroDeEnvio(resposta); //o servidor revalida tudo: o quiz NÃO foi publicado
+        return;
+    }
+    quizEmEdicaoId = resposta.dados.quiz_id;
+    mostrarConfirmacao(); //só mostra "publicado com sucesso" depois que o servidor confirmou
 });
 
 //TELA DE CONFIRMAÇÃO
@@ -797,3 +885,112 @@ function mostrarConfirmacao() {
     titulo.focus(); //o leitor de tela anuncia o resultado
     window.scrollTo(0, 0);
 }
+
+//CARREGAR DISCIPLINAS E, SE FOR EDIÇÃO, PREENCHER O ASSISTENTE
+
+//procura uma disciplina pelo id nas listas já carregadas. devolve { curso, disciplina } ou null
+function acharDisciplinaPorId(id) {
+    for (const curso in disciplinasPorCurso) {
+        for (let i = 0; i < disciplinasPorCurso[curso].length; i++) {
+            if (disciplinasPorCurso[curso][i].id === id) {
+                return { curso: curso, disciplina: disciplinasPorCurso[curso][i] };
+            }
+        }
+    }
+    return null;
+}
+
+//preenche o assistente com um quiz que já existe (vem do PHP em document.body.dataset.edicao) e vai direto para as perguntas
+function preencherParaEdicao(d) {
+    const achada = acharDisciplinaPorId(d.disciplina_id);
+    if (achada === null) { //a disciplina do quiz não está na lista: deixa o professor escolher de novo
+        erroEtapa1.textContent = 'Confirme o curso e a disciplina deste quiz.';
+        erroEtapa1.hidden = false;
+        return;
+    }
+
+    //etapa 1: curso e disciplina
+    for (let i = 0; i < radiosCurso.length; i++) {
+        if (radiosCurso[i].value === achada.curso) {
+            radiosCurso[i].checked = true;
+            quiz.curso = achada.curso;
+            quiz.cursoNome = radiosCurso[i].parentNode.textContent.trim();
+        }
+    }
+    mostrarDisciplinas(achada.curso);
+    const radiosDisc = listaDisciplinas.querySelectorAll('input[type="radio"]');
+    for (let i = 0; i < radiosDisc.length; i++) {
+        if (radiosDisc[i].value === achada.disciplina.nome) {
+            radiosDisc[i].checked = true;
+        }
+    }
+    quiz.disciplina = achada.disciplina.nome;
+    quiz.disciplinaId = achada.disciplina.id;
+
+    //etapa 2: título, descrição e dificuldade
+    quiz.titulo = d.titulo;
+    quiz.descricao = d.descricao || '';
+    campoTitulo.value = quiz.titulo;
+    campoDescricao.value = quiz.descricao;
+    for (let i = 0; i < radiosDificuldade.length; i++) {
+        if (radiosDificuldade[i].value === d.dificuldade) {
+            radiosDificuldade[i].checked = true;
+            quiz.dificuldade = d.dificuldade;
+        }
+    }
+
+    //publicação: mantém o que já estava salvo
+    quiz.visibilidade = d.visibilidade;
+    const radiosVisibilidade = document.querySelectorAll('input[name="visibilidade"]');
+    for (let i = 0; i < radiosVisibilidade.length; i++) {
+        radiosVisibilidade[i].checked = (radiosVisibilidade[i].value === d.visibilidade);
+    }
+    quiz.tempoLimiteSegundos = d.tempo_limite_segundos;
+    quiz.permitirRepeticao = d.permitir_repeticao;
+
+    //etapa 3: perguntas (o formato do servidor vira o formato que o assistente já usa)
+    quiz.perguntas = [];
+    for (let i = 0; i < d.questoes.length; i++) {
+        const alternativas = [];
+        let correta = 0;
+        for (let k = 0; k < d.questoes[i].alternativas.length; k++) {
+            alternativas.push(d.questoes[i].alternativas[k].texto);
+            if (d.questoes[i].alternativas[k].correta) {
+                correta = k;
+            }
+        }
+        quiz.perguntas.push({ enunciado: d.questoes[i].enunciado, alternativas: alternativas, correta: correta });
+    }
+    renderizarPerguntas();
+
+    quizEmEdicaoId = d.quiz_id; //salvar passa a atualizar este quiz, sem criar outro
+    irParaEtapa(3);
+}
+
+//busca as disciplinas no servidor e distribui por curso. se a página foi aberta com ?editar=ID, preenche o assistente em seguida
+async function carregarDisciplinas() {
+    const resposta = await chamarApi('disciplinas.php', {});
+    if (!resposta.sucesso) {
+        erroEtapa1.textContent = 'Não foi possível carregar as disciplinas. ' + textoDoErro(resposta);
+        erroEtapa1.hidden = false;
+        return;
+    }
+    const lista = resposta.dados.disciplinas;
+    for (let i = 0; i < lista.length; i++) {
+        if (disciplinasPorCurso[lista[i].curso] === undefined) {
+            disciplinasPorCurso[lista[i].curso] = []; //curso novo no banco que o HTML ainda não tem
+        }
+        disciplinasPorCurso[lista[i].curso].push({ id: lista[i].id, nome: lista[i].nome });
+    }
+    disciplinasCarregadas = true;
+    if (quiz.curso !== '' && quiz.disciplina === '') { //o professor já escolheu o curso enquanto a lista carregava: redesenha
+        mostrarDisciplinas(quiz.curso);
+    }
+
+    const textoEdicao = document.body.dataset.edicao; //só existe quando a URL tem ?editar=ID
+    if (textoEdicao) {
+        preencherParaEdicao(JSON.parse(textoEdicao));
+    }
+}
+carregarDisciplinas();
+

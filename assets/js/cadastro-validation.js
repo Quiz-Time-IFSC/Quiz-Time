@@ -11,7 +11,10 @@ const inputConfirmar = document.getElementById('confirmar-senha'); //campo de co
 const inputAceite = document.getElementById('aceite-termos'); //checkbox do aceite da LGPD
 const erroSenha = document.getElementById('erro-senha');//<span> do erro da senha
 const erroConfirmar = document.getElementById('erro-confirmar-senha'); //<span> do erro da confirmação
-const erroAceite = document.getElementById('erro-aceite'); //<span> do erro do aceite
+const erroAceite = document.getElementById('erro-aceite-termos'); //<span> do erro do aceite (o id segue o padrão erro-<campo> que o servidor usa em 'campos')
+const inputCurso = document.getElementById('curso'); //select do curso
+const erroCurso = document.getElementById('erro-curso'); //<span> do erro do curso
+const erroGeral = document.getElementById('erro-geral'); //parágrafo do erro geral
 
 inputNome.addEventListener('input', function () {//dispara a cada tecla digitada no campo do nome
     erroNome.textContent = ''; //apaga o erro assim que o usuário volta a mexer no campo
@@ -29,12 +32,17 @@ inputConfirmar.addEventListener('input', function () {
     erroConfirmar.textContent = '';
 });
 
+inputCurso.addEventListener('change', function () {//select não tem "digitar": o evento certo é "change"
+    erroCurso.textContent = '';
+});
+
 inputAceite.addEventListener('change', function () {//checkbox não tem "digitar": o evento certo é "change", que dispara quando ele é marcado ou desmarcado
     erroAceite.textContent = '';
 });
 
-formCadastro.addEventListener('submit', function (event) {
+formCadastro.addEventListener('submit', async function (event) {
     event.preventDefault();//impede o envio normal do formulário: quem decide se envia é o nosso código
+    erroGeral.hidden = true; //some com o erro geral anterior
 
     const nomeValor = inputNome.value.trim(); //.value pega o texto digitado. .trim() tira os espaços do início e do fim
     const emailValor = inputEmail.value.trim(); 
@@ -46,6 +54,7 @@ formCadastro.addEventListener('submit', function (event) {
     erroSenha.textContent = '';
     erroConfirmar.textContent = '';
     erroAceite.textContent = '';
+    erroCurso.textContent = '';
 
     let formularioValido = true; //começa assumindo que está tudo certo. qualquer erro abaixo muda para false
 
@@ -85,6 +94,11 @@ formCadastro.addEventListener('submit', function (event) {
         formularioValido = false;
     }
 
+    if(inputCurso.value === '') {
+        erroCurso.textContent = 'Selecione seu curso.';
+        formularioValido = false;
+    }
+
     if(!inputAceite.checked) {
         erroAceite.textContent = 'Para criar a conta, aceite os Termos de uso e a Política de Privacidade.';
         formularioValido = false;
@@ -94,5 +108,21 @@ formCadastro.addEventListener('submit', function (event) {
         return; //interrompe aqui, sem deixar o envio prosseguir
     }
 
-    console.log('Formulário válido (envio real ainda não implementado)');
+    const botao = formCadastro.querySelector('button[type="submit"]');
+    bloquearBotao(botao, true);
+    const resposta = await chamarApi('cadastro.php', {
+        nome: nomeValor,
+        email: emailValor,
+        senha: senhaValor,
+        confirmar_senha: confirmarValor,
+        curso: inputCurso.value,
+        aceite_termos: inputAceite.checked //true ou false de verdade (não o .value)
+    });
+    bloquearBotao(botao, false);
+    if (!resposta.sucesso) {
+        if (resposta.campos) { mostrarCamposDoServidor(resposta.campos); } //erros por campo
+        else { mostrarMensagem(erroGeral, textoDoErro(resposta)); }
+        return;
+    }
+    irPara(resposta.dados.destino); //conta criada: vai ao login
 });

@@ -87,15 +87,27 @@ for (var j = 0; j < botoesCancelar.length; j++) {
     botoesCancelar[j].addEventListener('click', fecharConfirmacao);
 }
 
-/*========= desativar quiz: confirmar (demonstração no front) =========*/
+/*========= desativar quiz: confirmar (chama o servidor) =========*/
 var botoesConfirmar = document.querySelectorAll('.btn-confirmar');
+var erroGeral = document.getElementById('erro-geral'); //parágrafo do erro (sem permissão, falha de rede)
 
-//remove o card da tela e atualiza a contagem do grupo
-function confirmarDesativacao() {
-    var card = this.closest('.quiz-item');
+//pede ao servidor para desativar e SÓ SE DER CERTO remove o card da tela e atualiza a contagem do grupo
+async function confirmarDesativacao() {
+    var botao = this;
+    var card = botao.closest('.quiz-item');
     var grupo = card.closest('.grupo-curso');
+    var idDoQuiz = parseInt(card.getAttribute('data-quiz-id')); //o PHP colocou o id do quiz no card
 
-    //tira o card da página
+    erroGeral.hidden = true;
+    bloquearBotao(botao, true); //evita duplo clique durante o envio
+    var resposta = await chamarApi('desativar-quiz.php', { quiz_id: idDoQuiz });
+    bloquearBotao(botao, false);
+    if (!resposta.sucesso) {
+        mostrarMensagem(erroGeral, textoDoErro(resposta)); //a mensagem vem da tabela do api.js
+        return; //o card continua na tela: nada foi desativado
+    }
+
+    //deu certo no servidor: tira o card da página
     card.parentNode.removeChild(card);
 
     //quantos quizzes sobraram neste grupo?

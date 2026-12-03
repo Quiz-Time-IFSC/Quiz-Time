@@ -1,0 +1,74 @@
+/* resultados.css
+   Tela "Resultados do quiz" do professor (professor/resultados.php) */
+.resultados h1 {
+    margin-bottom: 0.25rem;
+}
+
+.resultados-voltar {
+    display: inline-block; /*link em linha própria, acima do título*/
+    margin: 1rem 0 0.75rem;
+    font-size: 0.875rem;
+}
+
+.resultados h2 {
+    margin: 2rem 0 0.75rem; /*espaço entre as seções*/
+}
+
+.resultados-vazio {
+    margin-top: 1.5rem;
+    color: var(--color-text-muted); /*cinza: é só um aviso*/
+}
+
+/*caixa da tabela: em tela estreita é ela que rola para o lado, não a página*/
+.resultados-tabela-area {
+    overflow-x: auto;
+}
+
+.resultados-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+}
+
+.resultados-tabela th,
+.resultados-tabela td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.resultados-tabela .col-num {
+    text-align: right; /*números alinhados à direita*/
+}
+
+/*selo "tempo esgotado": texto escrito, não depende só da cor*/
+.resultados-selo {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 12px;
+    background-color: var(--color-warning-bg);
+    color: var(--badge-medio-text);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.resultados-erradas {
+    padding-left: 1.25rem;
+}
+
+.resultados-erradas li {
+    margin-bottom: 0.6rem;
+}
+
+.resultados-erro-pct {
+    display: inline-block;
+    margin-right: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 12px;
+    background-color: var(--color-error-bg);
+    color: var(--badge-dificil-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+}

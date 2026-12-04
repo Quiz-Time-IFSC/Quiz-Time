@@ -2,6 +2,7 @@
 .historico {/*coluna central que guarda todo o conteúdo da tela*/
     flex: 1; /*ocupa o espaço que sobra ao lado do menu*/
     min-width: 0; /*deixa a coluna encolher sem estourar a tela*/
+    width: 100%; /*em tela estreita o menu vira coluna e a margem automática faria a coluna ter a largura da tabela; assim ela ocupa a tela e a rolagem lateral fica só dentro da caixa da tabela*/
     max-width: 960px;
     margin: 0 auto;
     padding: 1.5rem 1rem;

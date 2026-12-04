@@ -79,10 +79,14 @@ function desenharQuestao() { //monta na tela a questão que está em indiceAtual
     desenharChips(); //atualiza os quadradinhos a cada questão nova
 }
 
+function temResposta(i) { //a questão i já tem alternativa marcada? o id pode ser número, texto ("a1") ou começar em 0, por isso não dá para usar "> 0"
+    return respostas[i] !== undefined && respostas[i] !== null && respostas[i] !== '';
+}
+
 function atualizarProgresso() { //conta as questões respondidas e atualiza a barra e o texto
     let respondidas = 0; //começa em zero
     for (let i = 0; i < questoes.length; i++) { //olha cada questão
-        if(respostas[i] > 0) { //tem id de alternativa guardado: está respondida
+        if(temResposta(i)) { //tem id de alternativa guardado: está respondida
             respondidas = respondidas + 1; //soma um
         }
     }
@@ -99,7 +103,7 @@ function desenharChips() { //desenha um quadradinho por questão, com a cor do e
         let classeChip = 'questao-chip'; //estado normal
         let estado = 'não respondida'; //texto que o leitor de tela lê junto com o número
 
-        if(respostas[i] > 0) {
+        if(temResposta(i)) {
             estado = 'respondida';
         }
 
@@ -112,7 +116,7 @@ function desenharChips() { //desenha um quadradinho por questão, com a cor do e
         if(i == indiceAtual) { //é a questão que está na tela
             classeChip = classeChip + ' atual'; //azul
             chip.setAttribute('aria-current', 'true'); //avisa o leitor de tela: "este é o item atual"
-        } else if(respostas[i] > 0) {
+        } else if(temResposta(i)) {
             classeChip = classeChip + ' respondida'; //verde
         }
 
@@ -153,7 +157,7 @@ async function enviarRespostas() { //manda as respostas ao servidor (POST api/su
     for (let i = 0; i < questoes.length; i++) {
         listaRespostas[listaRespostas.length] = {
             questao_id: questoes[i].id,
-            alternativa_id: respostas[i] > 0 ? respostas[i] : null
+            alternativa_id: temResposta(i) ? respostas[i] : null
         };
     }
 

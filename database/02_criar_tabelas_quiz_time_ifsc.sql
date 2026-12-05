@@ -10,7 +10,11 @@ CREATE TABLE clientes (
  criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  CONSTRAINT pk_clientes PRIMARY KEY (id),
  CONSTRAINT uq_clientes_email UNIQUE (email),
- CONSTRAINT chk_clientes_tipo CHECK (tipo IN ('aluno','professor'))
+ CONSTRAINT chk_clientes_tipo CHECK (tipo IN ('aluno','professor')),
+ CONSTRAINT chk_clientes_email_tipo CHECK (
+  (tipo = 'aluno' AND LOWER(email) REGEXP '^[^@[:space:]]+@aluno[.]ifsc[.]edu[.]br$')
+  OR (tipo = 'professor' AND LOWER(email) REGEXP '^[^@[:space:]]+@ifsc[.]edu[.]br$')
+ )
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE curso (
@@ -171,28 +175,18 @@ CREATE TABLE quiz_clientes (
   ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+-- O JSON conteudo guarda pergunta, pontos e alternativas com id, texto e correta.
+-- Exemplo: {"pontos":2,"pergunta":"Quanto e 2 + 2?","alternativas":[{"id":"a1","texto":"3","correta":false},{"id":"a2","texto":"4","correta":true}]}
 CREATE TABLE pergunta (
  id INT NOT NULL AUTO_INCREMENT,
  quiz_id INT NOT NULL,
- enunciado TEXT NOT NULL,
- pontos DECIMAL(8,2) NOT NULL DEFAULT 1.00,
+ conteudo JSON NOT NULL,
  ordem INT NOT NULL,
  CONSTRAINT pk_pergunta PRIMARY KEY (id),
  UNIQUE KEY uq_pergunta_quiz_ordem (quiz_id, ordem),
  CONSTRAINT fk_pergunta_quiz FOREIGN KEY (quiz_id) REFERENCES quiz(id)
-  ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE alternativa (
- id INT NOT NULL AUTO_INCREMENT,
- pergunta_id INT NOT NULL,
- texto VARCHAR(200) NOT NULL,
- correta TINYINT(1) NOT NULL DEFAULT 0,
- ordem INT NOT NULL,
- CONSTRAINT pk_alternativa PRIMARY KEY (id),
- UNIQUE KEY uq_alternativa_pergunta_ordem (pergunta_id, ordem),
- CONSTRAINT fk_alternativa_pergunta FOREIGN KEY (pergunta_id) REFERENCES pergunta(id)
-  ON DELETE RESTRICT ON UPDATE CASCADE
+  ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT chk_pergunta_ordem_positiva CHECK (ordem > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE tentativa_quiz (
@@ -207,7 +201,7 @@ CREATE TABLE tentativa_quiz (
  total_questoes INT NOT NULL,
  total_acertos INT NULL,
  CONSTRAINT pk_tentativa_quiz PRIMARY KEY (id),
- UNIQUE KEY uq_tentativa_cliente_quiz (cliente_id, quiz_id),
+ INDEX idx_tentativa_quiz_cliente_id (cliente_id),
  INDEX idx_tentativa_quiz_quiz_id (quiz_id),
  INDEX idx_tentativa_quiz_turma_id (turma_id),
  CONSTRAINT chk_tentativa_quiz_status CHECK
@@ -224,18 +218,16 @@ CREATE TABLE resposta_usuario (
  id INT NOT NULL AUTO_INCREMENT,
  tentativa_quiz_id INT NOT NULL,
  pergunta_id INT NOT NULL,
- alternativa_id INT NULL,
+ resposta JSON NULL,
  data_resposta DATETIME NULL,
  correta TINYINT(1) NULL,
+ pontos_obtidos DECIMAL(8,2) NULL,
  CONSTRAINT pk_resposta_usuario PRIMARY KEY (id),
  UNIQUE KEY uq_resposta_tentativa_pergunta (tentativa_quiz_id, pergunta_id),
  INDEX idx_resposta_usuario_pergunta_id (pergunta_id),
- INDEX idx_resposta_usuario_alternativa_id (alternativa_id),
  CONSTRAINT fk_resposta_usuario_tentativa FOREIGN KEY (tentativa_quiz_id) REFERENCES tentativa_quiz(id)
   ON DELETE RESTRICT ON UPDATE CASCADE,
  CONSTRAINT fk_resposta_usuario_pergunta FOREIGN KEY (pergunta_id) REFERENCES pergunta(id)
-  ON DELETE RESTRICT ON UPDATE CASCADE,
- CONSTRAINT fk_resposta_usuario_alternativa FOREIGN KEY (alternativa_id) REFERENCES alternativa(id)
   ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 

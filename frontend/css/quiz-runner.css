@@ -124,3 +124,16 @@
     background-color: var(--color-error-bg); /*fundo vermelho suave ao passar o mouse*/
 }
 
+
+.runner-resposta {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.barra-preenchida {
+    width: 0;
+}

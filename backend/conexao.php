@@ -1,49 +1,33 @@
 <?php
 
-$envFile = __DIR__ . '/../.env';
+function configuracao(string $nome, string $padrao = ''): string
+{
+    static $arquivo;
+    $arquivo ??= is_file(__DIR__ . '/../.env')
+        ? (parse_ini_file(__DIR__ . '/../.env', false, INI_SCANNER_RAW) ?: [])
+        : [];
 
-if (!file_exists($envFile)) {
-    die("Arquivo .env não encontrado.");
+    $valor = getenv($nome);
+    return $valor === false ? ($arquivo[$nome] ?? $padrao) : $valor;
 }
 
-$lines = file(
-    $envFile,
-    FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES
-);
-
-foreach ($lines as $line) {
-
-    $line = trim($line);
-
-    if ($line === '' || str_starts_with($line, '#')) {
-        continue;
+function banco(): PDO
+{
+    static $pdo;
+    if ($pdo === null) {
+        $host = configuracao('DB_HOST', 'db');
+        $porta = configuracao('DB_PORT', '3306');
+        $nome = configuracao('DB_NAME', 'quiz_time_db');
+        $socket = configuracao('DB_SOCKET');
+        $endereco = $socket === '' ? "host=$host;port=$porta" : "unix_socket=$socket";
+        $pdo = new PDO(
+            "mysql:$endereco;dbname=$nome;charset=utf8mb4",
+            configuracao('DB_USER', 'quiz_time_user'),
+            configuracao('DB_PASS'),
+            [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => false]
+        );
+        $pdo->exec("SET time_zone = '+00:00'");
     }
 
-    [$name, $value] = explode('=', $line, 2);
-
-    $_ENV[trim($name)] = trim($value);
-}
-
-try {
-
-    $host = $_ENV['DB_HOST'];
-    $dbname = $_ENV['DB_NAME'];
-    $username = $_ENV['DB_USER'];
-    $password = $_ENV['DB_PASS'];
-
-    $pdo = new PDO(
-        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-        $username,
-        $password,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]
-    );
-
-} catch (PDOException $e) {
-
-    error_log($e->getMessage());
-
-    die("Não foi possível conectar ao banco de dados.");
+    return $pdo;
 }

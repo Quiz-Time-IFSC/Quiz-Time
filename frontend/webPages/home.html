@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meus quizzes | QuizTime IFSC</title>
-
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/professor.css">
+    <link rel="stylesheet" href="../css/global.css?v=2">
+    <link rel="stylesheet" href="../css/professor.css?v=2">
 </head>
-
 <body>
     <header class="app-header">
         <a href="home.html" class="app-logo">
@@ -18,45 +15,30 @@
         </a>
         <span class="tag">Instrutor</span>
         <div class="app-header-direita">
-            <span id="nomeProfessor" class="app-usuario-nome">Prof. Marcos André</span>
-            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">MA</span>
-            <button id="logout" type="button" class="btn btn-outline">Sair</button>
+            <span class="app-usuario-nome"></span>
+            <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">P</span>
+            <button type="button" class="btn btn-outline" data-logout>Sair</button>
         </div>
     </header>
 
     <div class="app-layout">
         <nav class="app-sidebar" aria-label="Menu do instrutor">
-            <ul>
-                <li><a href="home.html" aria-current="page">Dashboard</a></li>
-                <li><a href="home.html">Meus Quizzes</a></li>
-                <li><a href="#">Alunos</a></li>
-                <li><a href="#">Perfil</a></li>
-            </ul>
+            <ul><li><a href="home.html" aria-current="page">Meus quizzes</a></li></ul>
         </nav>
 
         <main class="professor-content">
             <h1>Meus quizzes</h1>
             <p class="text-muted">Gerencie os quizzes que você criou, organizados por curso.</p>
-
             <a href="quiz-creator.html" class="btn btn-primary btn-criar">+ Criar novo quiz</a>
 
-            <nav class="filtros-cursos" aria-label="Filtrar quizzes por curso">
-                <button type="button" class="aba-curso ativo" aria-pressed="true">Todos os cursos</button>
-                <button type="button" class="aba-curso" aria-pressed="false">ADS</button>
-                <button type="button" class="aba-curso" aria-pressed="false">Ciência da Computação</button>
-                <button type="button" class="aba-curso" aria-pressed="false">Informática para Internet</button>
-                <button type="button" class="aba-curso" aria-pressed="false">Gestão da TI</button>
-            </nav>
-
-            <div id="listaQuizzes">
-                <p id="carregando" class="mensagem-vazia">Carregando quizzes...</p>
-            </div>
-
-            <p id="mensagemHome" class="mensagem-vazia" role="alert"></p>
+            <nav id="filtrosCursos" class="filtros-cursos" aria-label="Filtrar quizzes por curso"></nav>
+            <p id="mensagemHome" class="mensagem-vazia" role="status">Carregando quizzes...</p>
+            <p id="mensagemLogout" class="mensagem-vazia" role="alert"></p>
+            <div id="listaQuizzes"></div>
         </main>
     </div>
 
-    <script src="../js/home.js"></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/home.js" defer></script>
 </body>
-
 </html>

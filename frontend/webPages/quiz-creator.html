@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +9,6 @@
     <link rel="stylesheet" href="../css/professor.css">
     <link rel="stylesheet" href="../css/wizard.css">
 </head>
-
 <body>
     <header class="app-header">
         <a href="home.html" class="app-logo">
@@ -23,65 +21,218 @@
             <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">P</span>
         </div>
     </header>
-
     <main class="professor-content wizard">
-        <a href="home.html" class="wizard-cancelar">&larr; Cancelar criação</a>
-
+        <a href="home.html" class="wizard-cancelar">Cancelar criação</a>
         <ol class="wizard-etapas" aria-label="Etapas da criação do quiz">
-            <li class="etapa-item etapa-atual" aria-current="step"><span class="etapa-numero">1</span> Informações
-            </li>
-            <li class="etapa-item"><span class="etapa-numero">2</span> Perguntas</li>
-            <li class="etapa-item"><span class="etapa-numero">3</span> Pré-visualização</li>
+            <li class="etapa-item etapa-atual" aria-current="step"><span class="etapa-numero">1</span> Curso e disciplina</li>
+            <li class="etapa-item"><span class="etapa-numero">2</span> Informações</li>
+            <li class="etapa-item"><span class="etapa-numero">3</span> Perguntas</li>
         </ol>
-
-        <section class="wizard-etapa">
+        <section id="wizard-step-1" class="wizard-etapa">
             <h1>Criar novo quiz</h1>
-            <p class="text-muted">Dê um título ao quiz e adicione as atividades que os alunos deverão responder.</p>
+            <p id="aviso-catalogo" class="wizard-erro" role="alert"></p>
+            <p class="text-muted">Selecione o curso e a disciplina para os quais este quiz será criado.</p>
 
-            <div class="campo">
-                <label for="titulo">Título do quiz</label>
-                <input type="text" id="titulo" name="titulo" maxlength="100" autocomplete="off"
-                    placeholder="Ex.: Introdução à Programação">
+            <fieldset class="campo-grupo">
+                <legend>Selecione o curso</legend>
+                <div id="lista-cursos" class="opcoes-grade"></div>
+            </fieldset>
+            <fieldset id="grupo-disciplina" class="campo-grupo" hidden>
+                <legend id="legenda-disciplina">Selecione a disciplina</legend>
+                <div id="lista-disciplinas"></div>
 
-                <span id="erro-titulo" class="wizard-erro" role="alert"></span>
-            </div>
+                <button type="button" id="btn-nova-disciplina" class="btn-link-novo">+ Criar nova disciplina para este curso</button>
 
-            <div class="campo">
-                <label for="descricao">Descrição <span class="campo-dica">(opcional)</span></label>
-                <textarea id="descricao" name="descricao" rows="3" maxlength="300"
-                    placeholder="Descreva brevemente este quiz."></textarea>
+                <div id="form-nova-disciplina" class="campo nova-disciplina" hidden>
+                    <label for="campo-nova-disciplina">Nome da nova disciplina</label>
+                    <div class="nova-disciplina-linha">
+                        <input type="text" id="campo-nova-disciplina" maxlength="80" autocomplete="off">
+                        <button type="button" id="btn-salvar-disciplina" class="btn btn-primary">Adicionar</button>
+                        <button type="button" id="btn-cancelar-disciplina" class="btn btn-outline">Cancelar</button>
+                    </div>
+                    <p id="erro-nova-disciplina" class="wizard-erro" role="alert" hidden></p>
+                </div>
+            </fieldset>
+
+            <p id="erro-etapa-1" class="wizard-erro" role="alert" hidden></p>
+
+            <div class="wizard-acoes">
+                <a href="home.html" class="btn btn-outline">Cancelar</a>
+                <button type="button" id="btn-continuar-1" class="btn btn-primary" disabled>Continuar</button>
             </div>
         </section>
+        <section id="wizard-step-2" class="wizard-etapa" hidden>
+            <p class="tag wizard-trilha"></p>
+            <h1>Informações do quiz</h1>
+            <p class="text-muted">Dê um título ao quiz e escolha o nível de dificuldade.</p>
 
-        <section class="wizard-etapa">
+            <div class="campo">
+                <label for="quiz-titulo">Título do quiz</label>
+                <input type="text" id="quiz-titulo" maxlength="150" autocomplete="off">
+            </div>
+
+            <div class="campo">
+                <label for="quiz-descricao">Descrição <span class="campo-dica">(opcional)</span></label>
+                <textarea id="quiz-descricao" rows="3" maxlength="300"></textarea>
+            </div>
+
+            <fieldset class="campo-grupo">
+                <legend>Dificuldade</legend>
+                <div class="dificuldade-opcoes">
+                    <label class="opcao-card"><input type="radio" name="dificuldade" value="facil"> Fácil</label>
+                    <label class="opcao-card"><input type="radio" name="dificuldade" value="medio"> Médio</label>
+                    <label class="opcao-card"><input type="radio" name="dificuldade" value="dificil"> Difícil</label>
+                </div>
+            </fieldset>
+
+            <div class="campo">
+                <label for="quiz-tempo">Tempo limite em minutos <span class="campo-dica">(opcional)</span></label>
+                <input type="number" id="quiz-tempo" min="1" max="1440">
+            </div>
+
+            <p id="erro-etapa-2" class="wizard-erro" role="alert" hidden></p>
+
+            <div class="wizard-acoes">
+                <button type="button" id="btn-voltar-2" class="btn btn-outline">Voltar</button>
+                <button type="button" id="btn-continuar-2" class="btn btn-primary">Continuar</button>
+            </div>
+        </section>
+        <section id="wizard-step-3" class="wizard-etapa" hidden>
+            <p class="tag wizard-trilha"></p>
+            <h1>Perguntas</h1>
+            <p class="text-muted">Adicione questões de múltipla escolha ou de resposta em texto.</p>
             <div class="perguntas-cabecalho">
-                <h2 id="titulo-lista-perguntas">Atividades do quiz</h2>
-                <span id="contagem-perguntas" class="campo-dica">0 atividades cadastradas</span>
+                <h2 id="titulo-lista-perguntas">Perguntas do quiz</h2>
+                <span id="contagem-perguntas" class="campo-dica">0 perguntas cadastradas</span>
+            </div>
+            <p id="mensagem-sem-perguntas" class="text-muted">Nenhuma pergunta adicionada ainda.</p>
+            <ol id="lista-perguntas" class="lista-perguntas"></ol>
+
+
+            <div id="area-nova-pergunta" class="nova-pergunta-centro">
+                <button type="button" id="btn-nova-pergunta" class="btn-link-novo">+ Adicionar pergunta</button>
             </div>
 
-            <p id="semAtividades" class="text-muted">Nenhuma atividade adicionada ainda.</p>
+            <form id="editor-pergunta" hidden>
+                <h2 id="titulo-editor" class="editor-titulo">Nova pergunta</h2>
+                <div class="pergunta-configuracao">
+                    <div class="campo">
+                        <label for="pergunta-tipo">Tipo de questão</label>
+                        <select id="pergunta-tipo">
+                            <option value="multiple_choice">Múltipla escolha</option>
+                            <option value="text">Resposta em texto</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="pergunta-pontos">Pontos</label>
+                        <input type="number" id="pergunta-pontos" min="0.01" max="9999" step="0.01" required>
+                    </div>
+                </div>
+                <div class="campo">
+                    <label for="pergunta-enunciado">Enunciado da pergunta</label>
+                    <textarea id="pergunta-enunciado" rows="3" maxlength="500" required></textarea>
+                </div>
 
-            <button type="button" id="adicionarAtividade" class="btn-link-novo">
-                + Adicionar atividade
-            </button>
+                <fieldset id="grupo-alternativas" class="campo-grupo">
+                    <legend>Alternativas <span class="campo-dica">(marque a correta)</span></legend>
+                    <div id="lista-alternativas"></div>
+                    <button type="button" id="btn-add-alternativa" class="btn btn-outline">+ Adicionar alternativa</button>
+                    <p class="campo-dica wizard-dica">Adicione ao menos duas alternativas.</p>
+                </fieldset>
 
-            <div id="listaAtividades" class="lista-perguntas"></div>
+                <div id="grupo-resposta" class="campo" hidden>
+                    <label for="pergunta-resposta">Resposta esperada</label>
+                    <textarea id="pergunta-resposta" rows="2" maxlength="2000"></textarea>
+                </div>
+
+                <p id="erro-etapa-3" class="wizard-erro" role="alert" hidden></p>
+
+                <div class="editor-acoes">
+                    <button type="button" id="btn-cancelar-edicao" class="btn btn-outline">Cancelar</button>
+                    <button type="submit" id="btn-add-pergunta" class="btn btn-primary">Salvar pergunta</button>
+                </div>
+
+            </form>
+
+            <p id="erro-publicar" class="wizard-erro" role="alert" hidden></p>
+
+
+            <div class="wizard-acoes wizard-acoes-rascunho">
+                <button type="button" id="btn-rascunho" class="btn btn-outline">Salvar rascunho</button>
+                <div class="wizard-acoes-direita">
+                    <button type="button" id="btn-voltar-3" class="btn btn-outline">Voltar</button>
+                    <button type="button" id="btn-preview" class="btn btn-outline">Pré-visualizar</button>
+                    <button type="button" id="btn-continuar-3" class="btn btn-primary">Publicar quiz</button>
+                </div>
+            </div>
         </section>
+        <dialog id="modal-preview" class="modal modal-preview" aria-labelledby="preview-titulo">
+            <h2 id="preview-titulo">Pré-visualização</h2>
+            <div id="preview-quiz"></div>
+            <form method="dialog" class="wizard-acoes">
+                <button class="btn btn-outline">Fechar</button>
+            </form>
+        </dialog>
 
-        <section id="previewSection" class="wizard-etapa">
-            <h2>Pré-visualização</h2>
-            <div id="previewQuiz"></div>
+        <dialog id="modal-publicacao" class="modal" aria-labelledby="modal-titulo">
+            <h2 id="modal-titulo">Publicar quiz</h2>
+            <p class="text-muted">Defina quem pode acessar este quiz</p>
+
+            <fieldset class="campo-grupo">
+                <legend class="visualmente-oculto">Visibilidade do quiz</legend>
+                <label class="opcao-card">
+                    <input type="radio" name="visibilidade" value="publico" checked>
+                    <strong>Público</strong>
+                    <span id="descricao-publico" class="opcao-detalhe"></span>
+                </label>
+                <label class="opcao-card">
+                    <input type="radio" name="visibilidade" value="privado">
+                    <strong>Privado</strong>
+                    <span class="opcao-detalhe">Disponível para os alunos autorizados pelo e-mail da conta.</span>
+                </label>
+            </fieldset>
+
+            <div id="grupo-convites" class="campo" hidden>
+                <label for="quiz-convites">E-mails dos alunos</label>
+                <textarea id="quiz-convites" rows="3" placeholder="Separe os e-mails por vírgulas ou quebras de linha"></textarea>
+            </div>
+
+            <dl class="modal-resumo">
+                <dt>Quiz</dt>
+                <dd id="resumo-titulo"></dd>
+                <dt>Curso · Disciplina</dt>
+                <dd id="resumo-curso-disciplina"></dd>
+                <dt>Perguntas cadastradas</dt>
+                <dd id="resumo-perguntas"></dd>
+            </dl>
+
+            <p id="erro-publicacao" class="wizard-erro" role="alert"></p>
+            <div class="wizard-acoes">
+                <button type="button" id="btn-cancelar-publicacao" class="btn btn-outline">Cancelar</button>
+                <button type="button" id="btn-confirmar-publicacao" class="btn btn-primary">Confirmar publicação</button>
+            </div>
+        </dialog>
+        <section id="wizard-confirmacao" class="wizard-etapa confirmacao" hidden>
+            <div class="confirmacao-icone" aria-hidden="true">✓</div>
+            <h1>Quiz publicado com sucesso!</h1>
+            <p id="confirmacao-titulo" class="confirmacao-quiz"></p>
+
+            <dl class="confirmacao-resumo">
+                <dt>Curso</dt>
+                <dd id="confirmacao-curso"></dd>
+                <dt>Disciplina</dt>
+                <dd id="confirmacao-disciplina"></dd>
+                <dt>Perguntas</dt>
+                <dd id="confirmacao-perguntas"></dd>
+                <dt>Visibilidade</dt>
+                <dd><span id="confirmacao-visibilidade" class="pill-visibilidade"></span></dd>
+            </dl>
+            <a id="confirmacao-link" href="home.html" class="btn btn-primary btn-bloco">Ver quiz publicado</a>
+            <a href="home.html" class="btn btn-outline btn-bloco">Voltar para Meus Quizzes</a>
         </section>
-
-        <span id="mensagemQuiz" class="wizard-erro" role="alert"></span>
-
-        <div class="wizard-acoes">
-            <button type="button" id="visualizarQuiz" class="btn btn-outline">Visualizar</button>
-            <button type="button" id="salvarQuiz" class="btn btn-primary">Salvar quiz</button>
-        </div>
     </main>
 
-    <script src="../js/quiz-creator.js"></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/quiz-creator.js" defer></script>
 </body>
-
 </html>

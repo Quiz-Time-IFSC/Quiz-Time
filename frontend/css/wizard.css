@@ -666,3 +666,51 @@
    height: 1.25rem;
    flex: 0 0 auto;
 }
+.pergunta-configuracao {
+   display: grid;
+   grid-template-columns: 2fr 1fr;
+   gap: 1rem;
+}
+
+.campo select,
+.campo input[type="number"] {
+   width: 100%;
+   padding: 0.625rem 0.75rem;
+   border: 1px solid var(--color-border-strong);
+   border-radius: 8px;
+   background-color: var(--color-surface);
+   color: var(--color-text-main);
+   font: inherit;
+}
+
+#editor-pergunta {
+   margin-top: 1.25rem;
+   padding: 1rem;
+   border: 1px solid var(--color-border);
+   border-radius: 8px;
+   background-color: var(--color-surface);
+}
+
+.wizard-acoes,
+.pergunta-acoes {
+   flex-wrap: wrap;
+}
+
+.modal-preview {
+   width: min(90vw, 38rem);
+}
+
+.modal-preview fieldset {
+   margin: 1rem 0;
+}
+
+#preview-quiz textarea {
+   width: 100%;
+}
+
+@media (max-width: 480px) {
+   .pergunta-configuracao {
+      grid-template-columns: 1fr;
+      gap: 0;
+   }
+}

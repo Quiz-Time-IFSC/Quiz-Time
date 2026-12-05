@@ -1,14 +1,9 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/app.php';
 
-$_SESSION = [];
-
-session_destroy();
-
-header("Content-Type: application/json; charset=UTF-8");
-
-echo json_encode([
-    "sucesso" => true,
-    "mensagem" => "Logout realizado com sucesso."
-]);
+api('POST', function (): array {
+    $_SESSION = [];
+    session_destroy();
+    return [];
+});

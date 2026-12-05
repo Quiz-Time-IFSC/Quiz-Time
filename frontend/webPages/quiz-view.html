@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Visualizar Quiz - QuizTime IFSC</title>
-
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/professor.css">
     <link rel="stylesheet" href="../css/wizard.css">
 </head>
-
 <body>
     <header class="app-header">
         <a href="home.html" class="app-logo">
@@ -19,59 +16,44 @@
         </a>
         <span class="tag">Instrutor</span>
         <div class="app-header-direita">
-            <span class="app-usuario-nome">Professor</span>
+            <span class="app-usuario-nome"></span>
             <span class="avatar-usuario avatar-escuro" role="img" aria-label="Professor">P</span>
         </div>
     </header>
 
     <main class="professor-content wizard">
-        <a href="home.html" class="wizard-cancelar">&larr; Voltar para meus quizzes</a>
+        <a href="home.html" class="wizard-cancelar">Voltar para meus quizzes</a>
+        <p id="mensagemQuiz" class="wizard-erro" role="alert"></p>
 
-        <h1 id="tituloPagina">Visualizar Quiz</h1>
-
-        <section id="visualizacaoQuiz" class="wizard-etapa">
-            <h2 id="tituloQuiz"></h2>
+        <section id="visualizacaoQuiz" class="wizard-etapa" hidden>
+            <p id="trilhaQuiz" class="tag"></p>
+            <h1 id="tituloQuiz"></h1>
             <p id="descricaoQuiz" class="text-muted"></p>
+            <p id="estadoQuiz" class="text-muted"></p>
 
-            <div id="listaAtividades"></div>
+            <h2>Atividades</h2>
+            <ol id="listaAtividades" class="lista-perguntas"></ol>
+            <p id="edicaoBloqueada" class="quiz-bloqueado" hidden>Este quiz já tem tentativas. As atividades estão bloqueadas para edição.</p>
 
             <div class="wizard-acoes">
-                <button type="button" id="editarQuiz" class="btn btn-outline">Editar Quiz</button>
-                <button type="button" id="excluirQuiz" class="btn btn-danger">Excluir Quiz</button>
+                <a id="resultadoQuiz" class="btn btn-outline" hidden>Ver resultados</a>
+                <a id="editarQuiz" class="btn btn-outline" hidden>Editar quiz</a>
+                <button type="button" id="excluirQuiz" class="btn btn-danger" hidden>Desativar quiz</button>
             </div>
         </section>
 
-        <section id="edicaoQuiz" class="wizard-etapa" hidden>
-            <h2>Editar Quiz</h2>
-
-            <form id="formQuiz">
-                <div class="campo">
-                    <label for="titulo">Título</label>
-                    <input type="text" id="titulo" required>
-                </div>
-
-                <div class="campo">
-                    <label for="descricao">Descrição</label>
-                    <textarea id="descricao" rows="3"></textarea>
-                </div>
-
-                <h3>Atividades</h3>
-                <div id="editorAtividades"></div>
-
-                <div class="wizard-acoes">
-                    <button type="button" id="adicionarAtividade" class="btn btn-outline">
-                        Adicionar atividade
-                    </button>
-                    <button type="submit" class="btn btn-primary">Salvar alterações</button>
-                    <button type="button" id="cancelarEdicao" class="btn btn-outline">Cancelar</button>
-                </div>
+        <dialog id="confirmarExclusao" class="modal" aria-labelledby="tituloExclusao">
+            <h2 id="tituloExclusao">Desativar quiz</h2>
+            <p>O quiz sai da lista de quizzes disponíveis. Os resultados já registrados continuam no histórico.</p>
+            <p id="erroExclusao" class="wizard-erro" role="alert"></p>
+            <form method="dialog" class="wizard-acoes">
+                <button class="btn btn-outline">Cancelar</button>
+                <button type="button" id="desativar" class="btn btn-danger">Desativar</button>
             </form>
-        </section>
-
-        <p id="mensagemQuiz" class="wizard-erro" role="alert"></p>
+        </dialog>
     </main>
 
-    <script src="../js/quiz-view.js"></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/quiz-view.js" defer></script>
 </body>
-
 </html>

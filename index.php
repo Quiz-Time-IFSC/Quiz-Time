@@ -1,3 +1,5 @@
 <?php
-header('Location: login.php'); /*manda o navegador para a tela de login*/
-exit; /*encerra o script aqui, para nada abaixo ser executado*/
+
+$consulta = http_build_query($_GET);
+header('Location: frontend/webPages/login.html' . ($consulta ? '?' . $consulta : ''), true, 307);
+exit;

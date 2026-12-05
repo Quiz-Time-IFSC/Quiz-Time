@@ -1,152 +1,34 @@
 <?php
 
-header("Content-Type: application/json; charset=UTF-8");
+require_once __DIR__ . '/autenticacao.php';
 
-require_once "conexao.php";
+api('POST', function (array $dados): array {
+    $nome = texto($dados['nome'] ?? null);
+    $email = texto($dados['email'] ?? null);
+    $tipo = $dados['tipo'] ?? null;
+    $senha = $dados['senha'] ?? null;
 
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-
-    http_response_code(405);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Método não permitido."
-    ]);
-
-    exit;
-}
-
-
-$dados = json_decode(
-    file_get_contents("php://input"),
-    true
-);
-
-
-$nome = trim($dados["nome"] ?? "");
-$email = trim($dados["email"] ?? "");
-$senha = $dados["senha"] ?? "";
-$tipo = $dados["tipo"] ?? "";
-
-
-if ($nome === "" || $email === "" || $senha === "" || $tipo === "") {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Preencha todos os campos."
-    ]);
-
-    exit;
-}
-
-
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Informe um e-mail válido."
-    ]);
-
-    exit;
-}
-
-
-if (!in_array($tipo, ["aluno", "professor"], true)) {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Tipo de usuário inválido."
-    ]);
-
-    exit;
-}
-
-
-if (strlen($senha) < 6) {
-
-    http_response_code(400);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "A senha deve ter pelo menos 6 caracteres."
-    ]);
-
-    exit;
-}
-
-
-try {
-
-    $sql = "
-        SELECT id
-        FROM Clientes
-        WHERE email = :email
-        LIMIT 1
-    ";
-
-    $stmt = $pdo->prepare($sql);
-
-    $stmt->execute([
-        ":email" => $email
-    ]);
-
-    if ($stmt->fetch()) {
-
-        http_response_code(409);
-
-        echo json_encode([
-            "sucesso" => false,
-            "mensagem" => "Este e-mail já está cadastrado."
-        ]);
-
-        exit;
+    if ($nome === '' || tamanho($nome) > 150 || strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        throw new ErroAplicacao('Informe um nome e um e-mail válidos.', 400);
+    }
+    if (!in_array($tipo, ['aluno', 'professor'], true) || ($dados['aceite_termos'] ?? null) !== true) {
+        throw new ErroAplicacao('Selecione o tipo de conta e aceite os termos de uso.', 400);
+    }
+    if (is_string($senha) && strlen($senha) > 72) {
+        throw new ErroAplicacao('A senha excede o limite de 72 bytes.', 400);
+    }
+    if (!senhaValida($senha)) {
+        throw new ErroAplicacao('A senha precisa ter no mínimo 8 caracteres, com maiúscula, minúscula, número e caractere especial.', 400);
     }
 
-
-    $senhaHash = password_hash(
-        $senha,
-        PASSWORD_DEFAULT
-    );
-
-
-    $sql = "
-        INSERT INTO Clientes
-        (nome, email, senha, tipo)
-        VALUES
-        (:nome, :email, :senha, :tipo)
-    ";
-
-    $stmt = $pdo->prepare($sql);
-
-    $stmt->execute([
-        ":nome" => $nome,
-        ":email" => $email,
-        ":senha" => $senhaHash,
-        ":tipo" => $tipo
-    ]);
-
-
-    echo json_encode([
-        "sucesso" => true,
-        "mensagem" => "Cadastro realizado com sucesso."
-    ]);
-
-
-} catch (PDOException $e) {
-
-    error_log($e->getMessage());
-
-    http_response_code(500);
-
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Erro interno do servidor."
-    ]);
-}
+    try {
+        consulta('INSERT INTO clientes (nome, email, senha_hash, tipo) VALUES (?, ?, ?, ?)',
+            [$nome, $email, password_hash($senha, PASSWORD_DEFAULT), $tipo]);
+    } catch (PDOException $erro) {
+        if (($erro->errorInfo[1] ?? null) === 1062) {
+            throw new ErroAplicacao('Este e-mail já está cadastrado.', 409);
+        }
+        throw $erro;
+    }
+    return ['destino' => 'login.html'];
+});

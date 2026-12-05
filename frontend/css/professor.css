@@ -133,3 +133,13 @@
 .quiz-confirmar .btn {
    margin-right: 0.5rem;
 }
+.quiz-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.quiz-acoes .btn {
+    margin-left: 0;
+}

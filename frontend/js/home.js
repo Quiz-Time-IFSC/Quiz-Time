@@ -1,93 +1,74 @@
-const botaoLogout = document.getElementById("logout");
-const listaQuizzes = document.getElementById("listaQuizzes");
+const lista = document.getElementById("listaQuizzes");
+const filtros = document.getElementById("filtrosCursos");
 const mensagemHome = document.getElementById("mensagemHome");
-const nomeProfessor = document.getElementById("nomeProfessor");
 
-// Carrega os quizzes do professor
-async function carregarQuizzes() {
-
-    try {
-
-        const resposta = await fetch("../../backend/listar-quizzes.php", {
-            method: "GET",
-            credentials: "same-origin"
-        });
-
-        const dados = await resposta.json();
-
-        if (!resposta.ok || !dados.sucesso) {
-            throw new Error(dados.mensagem || "Não foi possível carregar os quizzes.");
-        }
-
-        nomeProfessor.textContent = `Olá, ${dados.usuario.nome}!`;
-
-        listaQuizzes.innerHTML = "";
-
-        if (dados.quizzes.length === 0) {
-            listaQuizzes.textContent = "Você ainda não criou nenhum quiz.";
-            return;
-        }
-
-        dados.quizzes.forEach(quiz => {
-
-            const card = document.createElement("article");
-
-            const titulo = document.createElement("h3");
-            titulo.textContent = quiz.titulo;
-
-            const descricao = document.createElement("p");
-            descricao.textContent = quiz.descricao || "Sem descrição.";
-
-            const quantidade = document.createElement("p");
-            quantidade.textContent =
-                `${quiz.quantidade_atividades} atividade(s)`;
-
-            const botaoVisualizar = document.createElement("a");
-            botaoVisualizar.textContent = "Visualizar";
-            botaoVisualizar.href =
-                `quiz-view.html?id=${encodeURIComponent(quiz.id)}`;
-
-            card.appendChild(titulo);
-            card.appendChild(descricao);
-            card.appendChild(quantidade);
-            card.appendChild(botaoVisualizar);
-
-            listaQuizzes.appendChild(card);
-
-        });
-
-    } catch (erro) {
-
-        listaQuizzes.innerHTML = "";
-        mensagemHome.textContent = erro.message;
-
-    }
+function link(texto, href) {
+    const item = elemento("a", "btn btn-outline", texto);
+    item.href = href;
+    return item;
 }
 
-// Logout
-botaoLogout.addEventListener("click", async function () {
+function cardQuiz(quiz) {
+    const card = elemento("article", "quiz-item");
+    const titulo = elemento("h3", "", quiz.titulo);
+    if (quiz.disciplina) titulo.prepend(elemento("span", "quiz-sigla", quiz.disciplina), " ");
+    const acoes = elemento("div", "quiz-acoes");
+    const situacao = !quiz.ativo ? "Desativado" : quiz.status === "publicado" ? "Publicado" : "Rascunho";
+    acoes.append(elemento("span", `badge badge-${quiz.ativo ? quiz.status : "rascunho"}`, situacao));
+    acoes.append(link("Visualizar", `quiz-view.html?id=${quiz.id}`));
+    if (quiz.ativo && !Number(quiz.tentativas)) {
+        acoes.append(link(quiz.status === "rascunho" ? "Continuar editando" : "Editar", `quiz-creator.html?id=${quiz.id}`));
+    }
+    if (Number(quiz.concluidas)) acoes.append(link("Ver resultados", `ranking.php?id=${quiz.id}`));
+    card.append(titulo, elemento("p", "quiz-meta",
+        `${quiz.quantidade_atividades} atividade(s) · ${quiz.concluidas} tentativa(s) finalizada(s) · ${quiz.visibilidade === "privado" ? "Privado" : "Público"}`), acoes);
+    return card;
+}
 
-    try {
+function desenharGrupos(quizzes) {
+    const grupos = new Map();
+    for (const quiz of quizzes) {
+        const chave = quiz.curso_id ?? "";
+        if (!grupos.has(chave)) grupos.set(chave, []);
+        grupos.get(chave).push(quiz);
+    }
+    const abas = elemento("button", "aba-curso ativo", "Todos os cursos");
+    abas.type = "button";
+    abas.setAttribute("aria-pressed", "true");
+    abas.dataset.curso = "todos";
+    filtros.replaceChildren(abas);
 
-        const resposta = await fetch("../../backend/logout.php", {
-            method: "POST",
-            credentials: "same-origin"
-        });
-
-        const dados = await resposta.json();
-
-        if (dados.sucesso) {
-            window.location.href = "login.html";
-        } else {
-            mensagemHome.textContent = dados.mensagem;
-        }
-
-    } catch (erro) {
-
-        mensagemHome.textContent = "Não foi possível sair da conta.";
-
+    for (const [chave, itens] of grupos) {
+        const nome = itens[0].curso || "Sem curso";
+        const aba = elemento("button", "aba-curso", nome);
+        aba.type = "button";
+        aba.dataset.curso = chave;
+        aba.setAttribute("aria-pressed", "false");
+        filtros.append(aba);
+        const secao = elemento("section", "grupo-curso");
+        secao.dataset.curso = chave;
+        const titulo = elemento("h2", "", nome);
+        titulo.append(" ", elemento("span", "grupo-contagem", `${itens.length} quiz(zes)`));
+        secao.append(titulo, ...itens.map(cardQuiz));
+        lista.append(secao);
     }
 
+    filtros.hidden = grupos.size < 2;
+    mensagemHome.textContent = quizzes.length ? "" : "Você ainda não criou nenhum quiz.";
+}
+
+filtros.addEventListener("click", evento => {
+    const selecionada = evento.target.closest("button");
+    if (!selecionada) return;
+    for (const aba of filtros.children) {
+        aba.classList.toggle("ativo", aba === selecionada);
+        aba.setAttribute("aria-pressed", String(aba === selecionada));
+    }
+    const curso = selecionada.dataset.curso;
+    for (const grupo of lista.children) grupo.hidden = curso !== "todos" && grupo.dataset.curso !== curso;
 });
 
-carregarQuizzes();
+api("listar-quizzes.php").then(dados => {
+    preencherUsuario(dados.usuario);
+    desenharGrupos(dados.quizzes);
+}).catch(erro => erroProfessor(erro, mensagemHome));

@@ -1,46 +1,29 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Criar conta - QuizTime IFSC</title>
+    <title>Criar Conta - QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/auth.css">
 </head>
-
 <body>
-
     <main class="auth-wrap">
-
         <div class="auth-card">
-
             <div class="auth-logo">
                 <span class="auth-logo-mark">Q</span>
                 <span class="auth-logo-text">QuizTime IFSC</span>
             </div>
 
             <h1 class="auth-title">Criar sua conta</h1>
+            <p class="auth-subtitle">Preencha os dados abaixo para acessar os quizzes.</p>
 
-            <p class="auth-subtitle">
-                Preencha os dados abaixo para acessar os quizzes.
-            </p>
+            <p class="alert-security">O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS. Sua conta é pessoal e intransferível. Não reutilize senhas de outros serviços.</p>
 
-            <p class="alert-security">
-                O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS.
-                Sua conta é pessoal e intransferível. Não reutilize senhas de outros serviços.
-            </p>
-
-            <form id="cadastroForm">
-
+            <form id="form-cadastro" method="post" data-api="cadastro.php">
                 <div class="form-group">
-
-                    <label for="nome">
-                        Nome completo
-                    </label>
-
+                    <label for="nome">Nome completo</label>
                     <input
                         type="text"
                         id="nome"
@@ -49,21 +32,10 @@
                         required
                         placeholder="Seu nome completo"
                     >
-
-                    <span
-                        id="erro-nome"
-                        class="mensagem-erro"
-                    ></span>
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label for="email">
-                        E-mail institucional
-                    </label>
-
+                    <label for="email">E-mail institucional</label>
                     <input
                         type="email"
                         id="email"
@@ -72,21 +44,10 @@
                         required
                         placeholder="seu.nome@ifsc.edu.br"
                     >
-
-                    <span
-                        id="erro-email"
-                        class="mensagem-erro"
-                    ></span>
-
                 </div>
 
-
                 <div class="form-group">
-
-                    <label for="senha">
-                        Senha
-                    </label>
-
+                    <label for="senha">Senha</label>
                     <input
                         type="password"
                         id="senha"
@@ -95,85 +56,49 @@
                         required
                         placeholder="Crie uma senha forte"
                     >
-
-                    <span class="dica-campo">
-                        Mínimo de 8 caracteres, com letra maiúscula, letra minúscula,
-                        número e caractere especial.
-                    </span>
-
-                    <span
-                        id="erro-senha"
-                        class="mensagem-erro"
-                    ></span>
-
+                    <span class="dica-campo">Mínimo de 8 caracteres, com letra maiúscula, letra minúscula, número e caractere especial (como ! @ # $).</span>
                 </div>
-
 
                 <div class="form-group">
-
-                    <label for="tipo">
-                        Tipo de conta
-                    </label>
-
-                    <select
-                        id="tipo"
-                        name="tipo"
+                    <label for="confirmar-senha">Confirmar senha</label>
+                    <input
+                        type="password"
+                        id="confirmar-senha"
+                        name="confirmar_senha"
+                        autocomplete="new-password"
                         required
+                        placeholder="Digite a senha novamente"
                     >
-                        <option value="">
-                            Selecione
-                        </option>
-
-                        <option value="aluno">
-                            Aluno
-                        </option>
-
-                        <option value="professor">
-                            Professor
-                        </option>
-
-                    </select>
-
-                    <span
-                        id="erro-tipo"
-                        class="mensagem-erro"
-                    ></span>
-
                 </div>
 
+                <div class="form-group">
+                    <label for="tipo">Tipo de conta</label>
+                    <select id="tipo" name="tipo" required>
+                        <option value="">Selecione</option>
+                        <option value="aluno">Aluno</option>
+                        <option value="professor">Professor</option>
+                    </select>
+                </div>
 
-                <span
-                    id="mensagem-cadastro"
-                    class="mensagem-erro"
-                    role="alert"
-                ></span>
+                <div class="grupo-aceite">
+                    <div class="campo-aceite">
+                        <input type="checkbox" id="aceite-termos" name="aceite_termos" required>
+                        <label for="aceite-termos">Li e aceito os <a href="termos.php" target="_blank" rel="noopener">Termos de uso e a Política de Privacidade</a></label>
+                    </div>
+                </div>
 
-
-                <button
-                    type="submit"
-                    class="btn btn-primary auth-submit"
-                >
-                    Criar conta
-                </button>
-
+                <button type="submit" class="btn btn-primary auth-submit" disabled>Criar conta</button>
+                <p id="mensagemAuth" class="mensagem-erro" role="alert"></p>
             </form>
 
-
             <div class="auth-links">
-
-                <a href="login.html">
-                    Já tem uma conta? Entrar
-                </a>
-
+                <a href="login.html">Já tem uma conta? Entrar</a>
             </div>
-
         </div>
-
     </main>
 
-
-    <script src="../js/cadastro.js"></script>
-
+    <script src="../js/api.js" defer></script>
+    <script src="../js/senha-forte.js" defer></script>
+    <script src="../js/auth-validation.js" defer></script>
 </body>
-
 </html>

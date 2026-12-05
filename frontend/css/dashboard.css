@@ -56,7 +56,7 @@
 /*grade de cards: o navegador encaixa quantas colunas de pelo menos 260px couberem*/
 #container-quizzes {
     display: grid; /*liga o layout em grade*/
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); /*cada coluna tem no mínimo 260px e divide o espaço que sobra por igual; o navegador decide quantas colunas cabem*/
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); /*cada coluna tem no mínimo 260px e divide o espaço que sobra por igual; o navegador decide quantas colunas cabem*/
     gap: 1rem; /*espaço entre os cards, na horizontal e na vertical*/
     max-width: 900px; /*limita a 3 colunas em tela larga, como no protótipo*/
 }

@@ -130,3 +130,6 @@
 .medalha-bronze {
     background-color: #fdba74; /*laranja claro*/
 }
+.ranking-tabela-area {
+    overflow-x: auto;
+}

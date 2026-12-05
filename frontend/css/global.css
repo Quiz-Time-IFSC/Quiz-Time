@@ -395,3 +395,14 @@ summary:focus-visible {
 [tabindex="-1"]:focus {
     outline: none;
 }
+[hidden] {
+    display: none !important;
+}
+
+.app-header-direita .btn-outline {
+    color: inherit;
+}
+
+.app-header-direita .btn-outline:hover {
+    color: var(--color-text-main);
+}

@@ -1,54 +1,26 @@
 <?php
 
-session_start();
+require_once __DIR__ . '/autenticacao.php';
 
-header("Content-Type: application/json; charset=UTF-8");
+api('POST', function (array $dados): array {
+    $email = texto($dados['email'] ?? null);
+    $senha = $dados['senha'] ?? null;
+    $conta = consulta('SELECT id, nome, email, senha_hash, tipo FROM clientes WHERE email = ? AND ativo = 1', [$email])->fetch();
 
-require_once "conexao.php";
+    if (!$conta || !is_string($senha) || !password_verify($senha, $conta['senha_hash'])) {
+        throw new ErroAplicacao('E-mail ou senha inválidos.', 401);
+    }
 
-$dados = json_decode(file_get_contents("php://input"), true);
+    if ($conta['tipo'] === 'professor' && configuracao('PROFESSOR_MFA') === '1') {
+        $anterior = $_SESSION['verificacao'] ?? null;
+        if ($anterior && $anterior['conta'] === (int) $conta['id'] && time() - $anterior['enviado_em'] < 60) {
+            return ['destino' => 'verificar-codigo.php'];
+        }
+        session_regenerate_id(true);
+        $_SESSION = [];
+        enviarCodigo($conta);
+        return ['destino' => 'verificar-codigo.php'];
+    }
 
-$email = trim($dados["email"] ?? "");
-$senha = $dados["senha"] ?? "";
-
-if ($email === "" || $senha === "") {
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "Preencha todos os campos."
-    ]);
-    exit;
-}
-
-$sql = "
-    SELECT id, nome, email, senha
-    FROM Clientes
-    WHERE email = :email
-    LIMIT 1
-";
-
-$stmt = $pdo->prepare($sql);
-
-$stmt->execute([
-    ":email" => $email
-]);
-
-$usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-
-if (!$usuario || !password_verify($senha, $usuario["senha"])) {//(!$usuario || $senha !== $usuario["senha"]) {
-    echo json_encode([
-        "sucesso" => false,
-        "mensagem" => "E-mail ou senha inválidos."
-    ]);
-    exit;
-}
-
-session_regenerate_id(true);
-
-$_SESSION["usuario_id"] = $usuario["id"];
-$_SESSION["usuario_nome"] = $usuario["nome"];
-$_SESSION["usuario_email"] = $usuario["email"];
-
-echo json_encode([
-    "sucesso" => true,
-    "mensagem" => "Login realizado com sucesso!"
-]);
+    return iniciarLogin($conta);
+});

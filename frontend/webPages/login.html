@@ -3,69 +3,74 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login - QuizTime IFSC</title>
 
     <link rel="stylesheet" href="../css/global.css">
+
     <link rel="stylesheet" href="../css/auth.css">
 </head>
 
 <body>
     <main class="auth-wrap">
-        <div class="auth-card">
-            <div class="auth-logo">
-                <span class="auth-logo-mark">Q</span>
-                <span class="auth-logo-text">QuizTime IFSC</span>
-            </div>
 
-            <h1 class="auth-title">Entrar na sua conta</h1>
-            <p class="auth-subtitle">Acesse com seu e-mail institucional e sua senha.</p>
+    <div class="auth-card">
+        <div class="auth-logo">
+            <span class="auth-logo-mark">Q</span>
+            <span class="auth-logo-text">QuizTime IFSC</span>
+        </div>
 
-            <p class="alert-security">
-                O QuizTime IFSC nunca solicita sua senha por e-mail, WhatsApp ou SMS.
-                Sua conta é pessoal e intransferível: não compartilhe sua senha.
-            </p>
+        <h1 class="auth-title"> Entrar na sua conta</h1>
+        <p class="auth-subtitle"> Acesse com seu e-mail institucional e sua senha.</p>
+        <p class="alert-security">
+            O QuizTime IFSC nunca solicita sua senha por e-mail, whatsapp ou SMS. Sua conta é pessoal e intransferível: não compartilhe sua senha.
+        </p>
 
-            <form id="loginForm" method="post" novalidate>
-                <div class="form-group">
-                    <label for="email">E-mail institucional</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        autocomplete="username"
-                        required
-                        placeholder="seu.nome@ifsc.edu.br"
-                    >
-                    <span id="erro-email" class="mensagem-erro"></span>
-                </div>
+        <p id="mensagem-enviado" class="aviso-enviado" role="status">Senha alterada. Entre com sua nova senha.</p>
+        <form id="form-login" method="post" data-api="login.php">
 
-                <div class="form-group">
-                    <label for="senha">Senha</label>
-                    <input
-                        type="password"
-                        id="senha"
-                        name="senha"
-                        autocomplete="current-password"
-                        required
-                        placeholder="Digite sua senha"
-                    >
-                    <span id="erro-senha" class="mensagem-erro"></span>
-                </div>
+        <div class="form-group">
+            <label for="email">E-mail institucional</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="username"
+                required
+                placeholder="seu.nome@ifsc.edu.br"
+                >
+        </div>
+        <div class="form-group">
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                autocomplete="current-password"
+                required
+                placeholder="Digite sua senha"
+            >
+        </div>
 
-                <span id="mensagem-login" class="mensagem-erro" role="alert"></span>
+        <button type="submit" class="btn btn-primary auth-submit" disabled>Entrar</button>
 
-                <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
+            <p id="mensagemAuth" class="mensagem-erro" role="alert"></p>
             </form>
 
-            <div class="auth-links">
-                <p class="auth-links-cadastro">
-                    Não tem conta? <a href="cadastro.html">Criar conta</a>
-                </p>
-            </div>
+        <div class="auth-links">
+            <a href="recuperar-senha.php">Esqueci minha senha</a>
+            <p class="auth-links-cadastro">
+                Não tem conta? <a href="cadastro.html">Criar conta</a>
+            </p>
         </div>
-    </main>
+    </div>
+  </main>
 
-    <script src="../js/login.js"></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/senha-forte.js" defer></script>
+    <script src="../js/auth-validation.js" defer></script>
 </body>
+
 </html>

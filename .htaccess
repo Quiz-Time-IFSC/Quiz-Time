@@ -1,0 +1,5 @@
+<FilesMatch "^\.|\.(sql|mwb|docx)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

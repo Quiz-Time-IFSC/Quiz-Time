@@ -69,6 +69,7 @@ $dados = ['questoes' => $questoes, 'respostas' => (object) $gravadas,
             <p id="contador-respondidas" class="text-muted"></p>
             <div class="barra-trilho" aria-hidden="true"><div id="barra-progresso" class="barra-preenchida"></div></div>
             <nav id="questao-nav" class="questao-nav" aria-label="Navegação entre as questões"></nav>
+            <div id="aviso-tempo" class="aviso-tempo" role="alert" aria-live="assertive"></div>
         </section>
 
         <form id="form-quiz" autocomplete="off">

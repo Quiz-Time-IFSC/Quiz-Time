@@ -41,7 +41,7 @@
 }
 
 .ranking-destaque-pct {/*percentual de acertos*/
-    color: var(--badge-facil-text); /*verde escuro*/
+    color: #166534; /*verde escuro: contraste 6,2:1 sobre o fundo azul claro (o verde do badge dava 4,37:1, abaixo do AA)*/
 }
 
 .avatar {/*círculo com as iniciais do aluno (vai ser reaproveitado na tabela)*/

@@ -12,6 +12,9 @@ let lotesEmCurso = 0;
 let fila = Promise.resolve();
 let envioProgramado;
 let finalizando = false;
+let tempoEsgotado = false; // vira true quando o relógio chega a 00:00
+let confirmouEnvio = false; // true depois que o aluno viu o aviso de questões em branco
+const avisoTempo = document.getElementById("aviso-tempo");
 
 function respondida(questao) {
     return String(respostas[questao.id] ?? "").trim() !== "";
@@ -23,7 +26,9 @@ function abrirQuestao(novoIndice, focar = true) {
     const titulo = elemento("h2", "", questao.enunciado);
     titulo.id = "titulo-questao";
     titulo.tabIndex = -1;
-    container.replaceChildren(elemento("p", "text-muted", `Questão ${indice + 1} de ${questoes.length}`), titulo);
+    const indicador = elemento("p", "text-muted", `Questão ${indice + 1} de ${questoes.length}`);
+    indicador.id = "indicador-questao";
+    container.replaceChildren(indicador, titulo);
 
     if (questao.tipo === "text") {
         const entrada = document.createElement("textarea");
@@ -58,7 +63,16 @@ function abrirQuestao(novoIndice, focar = true) {
     anterior.disabled = indice === 0;
     proxima.disabled = indice === questoes.length - 1;
     atualizarProgresso();
+    if (tempoEsgotado) travarTela(); // mesmo trocando de questão, nada pode ser editado depois do 00:00
     if (focar) titulo.focus();
+}
+
+function travarTela() { // 00:00: ninguém mais seleciona nem digita (regra do projeto: pointer-events none)
+    document.getElementById("form-quiz").classList.add("tempo-esgotado");
+    for (const item of container.querySelectorAll("input, textarea")) item.disabled = true;
+    anterior.disabled = true;
+    proxima.disabled = true;
+    for (const chip of nav.children) chip.disabled = true;
 }
 
 function atualizarProgresso() {
@@ -78,6 +92,12 @@ function atualizarProgresso() {
 }
 
 function guardar(questao, resposta, imediato = false) {
+    if (tempoEsgotado) return;
+    if (confirmouEnvio) { // mudou uma resposta depois do aviso: o aviso deixa de valer
+        confirmouEnvio = false;
+        enviar.textContent = "Enviar respostas";
+        aviso.textContent = "";
+    }
     respostas[questao] = resposta;
     pendentes[questao] = resposta;
     atualizarProgresso();
@@ -116,6 +136,14 @@ function enviarPendentes() {
     });
 }
 
+function tempoAcabou() { // chamado pelo timer.js quando o relógio zera
+    if (tempoEsgotado) return;
+    tempoEsgotado = true;
+    travarTela();
+    avisoTempo.textContent = "Tempo esgotado! Enviando suas respostas...";
+    finalizar();
+}
+
 async function finalizar() {
     if (finalizando) return;
     clearTimeout(envioProgramado);
@@ -132,16 +160,15 @@ async function finalizar() {
         irParaResultado();
     } catch (erro) {
         aviso.textContent = erro.message;
+        if (tempoEsgotado) avisoTempo.textContent = "Tempo esgotado! Não foi possível enviar. Clique em Enviar respostas para tentar de novo.";
         enviar.disabled = false;
         finalizando = false;
     }
 }
 
-function antesDeSair(evento) {
-    if (lotesEmCurso || Object.keys(pendentes).length) {
-        evento.preventDefault();
-        evento.returnValue = true;
-    }
+function antesDeSair(evento) { // quiz em andamento: o navegador pergunta antes de fechar ou atualizar a aba
+    evento.preventDefault();
+    evento.returnValue = true;
 }
 
 questoes.forEach((questao, posicao) => {
@@ -155,9 +182,14 @@ proxima.addEventListener("click", () => abrirQuestao(indice + 1));
 document.getElementById("form-quiz").addEventListener("submit", evento => {
     evento.preventDefault();
     const faltam = questoes.filter(questao => !respondida(questao)).length;
-    if (faltam && !window.confirm(`Há ${faltam} questão(ões) sem resposta. Deseja enviar mesmo assim?`)) return;
+    if (faltam && !confirmouEnvio && !tempoEsgotado) { // aviso na própria página, sem janela que trava a tela
+        confirmouEnvio = true;
+        aviso.textContent = `Há ${faltam} questão(ões) sem resposta. Clique em "Enviar mesmo assim" para enviar assim mesmo ou continue respondendo.`;
+        enviar.textContent = "Enviar mesmo assim";
+        return;
+    }
     finalizar();
 });
 window.addEventListener("beforeunload", antesDeSair);
 abrirQuestao(0, false);
-iniciarTimer(dados.tempo, finalizar);
+iniciarTimer(dados.tempo, tempoAcabou);

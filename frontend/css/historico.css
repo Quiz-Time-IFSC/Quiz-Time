@@ -2,6 +2,7 @@
 .historico {/*coluna central que guarda todo o conteúdo da tela*/
     flex: 1; /*ocupa o espaço que sobra ao lado do menu*/
     min-width: 0; /*deixa a coluna encolher sem estourar a tela*/
+    width: 100%; /*em coluna, margin auto + max-width faziam a coluna ficar do tamanho do conteúdo e estourar o celular*/
     max-width: 960px;
     margin: 0 auto;
     padding: 1.5rem 1rem;
